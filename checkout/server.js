@@ -98,7 +98,7 @@ app.post("/api/checkout/top-tier", async (req, res) => {
       mode: "payment",
       line_items: [{ price, quantity: 1 }],
       success_url: `${SITE_URL}/products/trisecure-success.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${SITE_URL}/products/trisecure.html?canceled=1`,
+      cancel_url: `${SITE_URL}/trisecure.html?canceled=1`,
       customer_email: email,
       metadata: {
         product: "trisecure",
