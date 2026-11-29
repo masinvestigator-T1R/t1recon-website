@@ -10,7 +10,7 @@ Request:
 
 ```json
 {
-  "product": "the-artifact",
+  "product": "trisecure-assess",
   "order_id": "ord_123",
   "customer_label": "Acme Inc",
   "email": "buyer@example.com",
@@ -25,9 +25,9 @@ Response `201`:
 {
   "license_id": "uuid",
   "token": "base64url.payload.base64url.sig",
-  "product": "the-artifact",
+  "product": "trisecure-assess",
   "expires_at": 1827527022,
-  "download_url": "/api/v1/downloads/the-artifact?license_id=uuid"
+  "download_url": "/api/v1/downloads/trisecure-assess?license_id=uuid"
 }
 ```
 
@@ -57,6 +57,6 @@ Response: `{ "status": "valid"|"expired"|"revoked"|"invalid_signature", "message
 
 1. Customer purchases on site (commerce TBD; no price shown yet).
 2. Server issues signed token via `/issue` and emails it.
-3. Customer downloads artifact from `/api/v1/downloads/the-artifact` (or static `/downloads/the-artifact/`).
-4. Customer pastes token into The Artifact → Activate license (offline verify with embedded public key).
+3. Customer downloads the package from `/api/v1/downloads/trisecure-assess` (or static `/downloads/trisecure-assess/`).
+4. Customer pastes token into TriSecure Assess → Activate license (offline verify with embedded public key).
 5. Optional later: periodic `/validate` for revocation.

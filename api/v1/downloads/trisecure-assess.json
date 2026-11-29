@@ -1,0 +1,39 @@
+{
+  "product": "trisecure-assess",
+  "version": "1.0.0",
+  "updated_note": "Static metadata for the download portal. Wire authz to license_id when commerce goes live.",
+  "require_license_for_download": false,
+  "packages": [
+    {
+      "id": "linux-secure-gui",
+      "filename": "TriSecureAssess-linux-x86_64",
+      "path": "/downloads/trisecure-assess/TriSecureAssess-linux-x86_64",
+      "platform": "linux",
+      "arch": "x86_64",
+      "variant": "secure-gui",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "id": "linux-tri-secure-cli",
+      "filename": "TriSecureAssess-cli-linux-x86_64",
+      "path": "/downloads/trisecure-assess/TriSecureAssess-cli-linux-x86_64",
+      "platform": "linux",
+      "arch": "x86_64",
+      "variant": "tri-secure-cli",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "id": "checksums",
+      "filename": "SHA256SUMS.txt",
+      "path": "/downloads/trisecure-assess/SHA256SUMS.txt",
+      "content_type": "text/plain"
+    }
+  ],
+  "flow": [
+    "User opens /products/trisecure-assess.html",
+    "User obtains a license token after purchase (issuance stub documented under /api/v1/licenses/)",
+    "User downloads the Linux secure GUI or tri-secure CLI package",
+    "User verifies SHA256SUMS.txt",
+    "User runs TriSecure Assess and activates the license token offline"
+  ]
+}

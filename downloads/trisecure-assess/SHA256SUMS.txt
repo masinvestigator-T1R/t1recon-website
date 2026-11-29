@@ -1,0 +1,2 @@
+572365bd011f35fa1f491d390b76f8dc320dcbfbde6e324adea54df840d5bfe2  TriSecureAssess-linux-x86_64
+dfa842b078aaf02738f730cdd59f6b0d398b40e846d0c9bc255a844e4bcc3b14  TriSecureAssess-cli-linux-x86_64

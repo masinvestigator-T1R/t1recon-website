@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriSecure Top Tier | Spot fraud &amp; hacking attempts | Tier 1 Recon Corp</title>
+<meta name="description" content="TriSecure — Tier 1 Recon flagship program that teaches you to spot phishing, social engineering, and hacking attempts. Defensive education. Downloadable trainer.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap head-inner">
+    <a href="../index.html" class="brand" aria-label="Tier 1 Recon, home"><img src="../assets/logo.png" alt="Tier 1 Recon, Investigative Solutions" width="1019" height="430"></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../services.html" aria-current="page">Services</a></li><li><a href="../rates.html">Rates</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../licensing.html">Licensing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Flagship &middot; Top Tier</p>
+      <h1>TriSecure</h1>
+      <p class="sub">Learn to spot fraud, phishing, social engineering, and common hacking attempts — before they cost you. Interactive defensive training with a downloadable Linux trainer and offline courseware.</p>
+      <div class="btns" style="margin-top:28px">
+        <button type="button" class="btn btn-primary" id="buy-top-tier">Buy Top Tier</button>
+        <a class="btn btn-secondary" href="#includes">See what&#8217;s included</a>
+      </div>
+      <p class="small" id="price-display" style="margin-top:16px">Amount: <span id="display-amount">Set in Stripe</span> <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
+      <p class="small" id="checkout-msg" hidden></p>
+    </div>
+  </section>
+
+  <section class="block" id="includes">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Top Tier includes</p>
+        <h2>Trainer, courseware, license</h2>
+      </div>
+      <div class="prose">
+        <ul class="checks" style="grid-template-columns:1fr">
+          <li>Interactive TriSecure trainer (Linux GUI + CLI) with recognition scenarios</li>
+          <li>Offline courseware package (<code>TriSecure-courseware.zip</code>)</li>
+          <li>Modules: phishing, social engineering, fake logins, payment scams, account-takeover signs, everyday hygiene</li>
+          <li>Signed license token after successful Stripe Checkout</li>
+          <li>Defensive education only — no exploit or attack tooling</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block light">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">After you buy</p>
+        <h2>Download flow</h2>
+      </div>
+      <div class="prose">
+        <ol>
+          <li>Checkout opens on Stripe&#8217;s hosted page (card data never touches this site).</li>
+          <li>On success, Stripe notifies our webhook; we issue your TriSecure license.</li>
+          <li>The success page shows your license token and links to <a class="link" href="../downloads/trisecure/">/downloads/trisecure/</a>.</li>
+          <li>Download the trainer and courseware, verify <code>SHA256SUMS.txt</code>, activate the license in the app.</li>
+        </ol>
+        <p>Cancel returns you to this page with no charge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Also available</p>
+        <h2>Preventative assessment</h2>
+      </div>
+      <div class="prose">
+        <p>Looking for the local posture scanner? See <a class="link" href="trisecure-assess.html">preventative data assessment software</a> (TriSecure Assess).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="../assets/logo.png" alt="Tier 1 Recon, Investigative Solutions" width="1019" height="430">
+        <p>Tier 1 Recon Corp<br>Licensed private investigation agency<br>Toronto, Ontario</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Email: <a class="mail" href="mailto:info@t1recon.com">info@t1recon.com</a></li>
+          <li>Hours: By appointment</li>
+          <li>Toronto, Ontario</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../rates.html">Rates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../licensing.html">Licensing</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Licensed private investigation agency, Ontario. Licence no. 30000595, issued to Tier 1 Recon Corp., valid Nov 18 2026 to Nov 18 2029</span>
+      <span>&copy; 2026 Tier 1 Recon Corp. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Checkout API origin — override via ?api= or meta; default local checkout server
+  var params = new URLSearchParams(location.search);
+  var API = params.get("api") || localStorage.getItem("trisecureCheckoutApi") || "http://127.0.0.1:4242";
+  var msg = document.getElementById("checkout-msg");
+  var amountEl = document.getElementById("display-amount");
+  var modeEl = document.getElementById("stripe-mode");
+  var buyBtn = document.getElementById("buy-top-tier");
+
+  if (params.get("canceled") === "1") {
+    msg.hidden = false;
+    msg.textContent = "Checkout canceled — no charge was made.";
+  }
+
+  fetch(API + "/api/config")
+    .then(function (r) { return r.json(); })
+    .then(function (cfg) {
+      if (cfg.displayAmount) amountEl.textContent = cfg.displayAmount;
+      if (cfg.mode) modeEl.textContent = "(" + cfg.mode + " mode)";
+      if (!cfg.priceConfigured) {
+        msg.hidden = false;
+        msg.textContent = "Checkout API is up, but STRIPE_PRICE_ID_TOP_TIER is not set yet.";
+      }
+    })
+    .catch(function () {
+      modeEl.textContent = "(checkout API offline — start checkout/ server)";
+    });
+
+  buyBtn.addEventListener("click", function () {
+    buyBtn.disabled = true;
+    fetch(API + "/api/checkout/top-tier", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({})
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.url) {
+          window.location.href = res.j.url;
+          return;
+        }
+        msg.hidden = false;
+        msg.textContent = (res.j && res.j.message) || "Could not start Checkout. Check Stripe env configuration.";
+        buyBtn.disabled = false;
+      })
+      .catch(function () {
+        msg.hidden = false;
+        msg.textContent = "Could not reach checkout API at " + API;
+        buyBtn.disabled = false;
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
