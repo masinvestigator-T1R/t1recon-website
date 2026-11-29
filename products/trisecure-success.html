@@ -31,7 +31,7 @@
     <div class="wrap">
       <p class="eyebrow">TriSecure</p>
       <h1>Payment received</h1>
-      <p class="sub">Your one-time purchase is confirmed. Your license is being issued — including one preventative assessment scan. Download the trainer packages below once your token appears.</p>
+      <p class="sub">Your $29.99 payment is confirmed. Your one-sweep access key is being issued — activate it in TriSecure, run the sweep, unlock results, and keep the report forever. Download the trainer packages below once your token appears.</p>
     </div>
   </section>
   <section class="block light">
@@ -63,7 +63,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.token) {
-          status.textContent = "License ready (id " + res.j.license_id + "). Paste this token into TriSecure → Activate license:";
+          status.textContent = "Access key ready (id " + res.j.license_id + "). Paste into TriSecure → Activate access key, then run one paid sweep. Report kept forever.";
           tokenEl.style.display = "block";
           tokenEl.textContent = res.j.token;
           return;

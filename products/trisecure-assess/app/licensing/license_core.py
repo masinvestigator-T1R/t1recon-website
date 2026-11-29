@@ -39,6 +39,8 @@ class LicenseStatus(str, Enum):
 
 
 PRODUCT_ID = "trisecure-assess"
+# Website + TriSecure app issue product="trisecure" for the shared $29.99 Price.
+ACCEPTED_PRODUCT_IDS = frozenset({"trisecure", "trisecure-assess"})
 LICENSE_FILENAME = "license.dat"
 
 # Demo public key (DER SubjectPublicKeyInfo, base64). Paired with tools/gen_license.py demo private key.
@@ -108,7 +110,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
             message="License signature could not be verified.",
         )
 
-    if claims.get("product") != PRODUCT_ID:
+    if claims.get("product") not in ACCEPTED_PRODUCT_IDS:
         return LicenseInfo(status=LicenseStatus.WRONG_PRODUCT, message="License is for a different product.")
 
     expires = int(claims.get("exp", 0))
@@ -120,7 +122,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
             issued_at=int(claims.get("iat", 0)),
             expires_at=expires,
             seats=int(claims.get("seats", 1)),
-            message="License has expired. Contact Tier 1 Recon for renewal.",
+            message="License has expired. Buy TriSecure ($29.99) for another sweep.",
         )
 
     return LicenseInfo(
@@ -130,7 +132,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
         issued_at=int(claims.get("iat", 0)),
         expires_at=expires,
         seats=int(claims.get("seats", 1)),
-        message="License active.",
+        message="Sweep access key active — $29.99 unlocks one sweep; report kept forever.",
     )
 
 
@@ -168,6 +170,42 @@ class LicenseManager:
         try:
             os.chmod(self.path, 0o600)
         except OSError:
+            pass
+        # Shared ledger with TriSecure app — one $29.99 payment → one sweep credit
+        try:
+            import sys
+            from pathlib import Path
+
+            trisecure_root = Path(__file__).resolve().parents[3] / "trisecure"
+            if trisecure_root.is_dir() and str(trisecure_root) not in sys.path:
+                sys.path.insert(0, str(trisecure_root))
+            from app.billing.credits import SweepCreditStore  # type: ignore
+
+            sweeps = 1
+            try:
+                parts = token.strip().split(".")
+                if len(parts) == 2:
+                    pad = "=" * (-len(parts[0]) % 4)
+                    claims = json.loads(base64.urlsafe_b64decode(parts[0] + pad))
+                    sweeps = int(claims.get("sweeps", claims.get("scans", 1)))
+            except Exception:  # noqa: BLE001
+                sweeps = 1
+            added = SweepCreditStore().grant_from_license(
+                license_id=info.license_id,
+                label=info.customer_label,
+                sweeps=sweeps,
+                source="activate",
+            )
+            if added:
+                info.message = (
+                    f"Access key activated — {added} sweep credit ready ($29.99). "
+                    "Run one sweep; keep the report forever."
+                )
+            else:
+                info.message = (
+                    "Access key already redeemed. Buy TriSecure again ($29.99) for another sweep."
+                )
+        except Exception:  # noqa: BLE001
             pass
         return info
 

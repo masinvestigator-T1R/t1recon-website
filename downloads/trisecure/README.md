@@ -1,6 +1,6 @@
 # TriSecure download packages
 
-One-time purchase product. One scan per purchase. No subscriptions or multiple tiers.
+**$29.99** one-time per sweep (same Stripe Price website + in-app). One payment unlocks one sweep; keep the report forever. No subscriptions.
 
 | Package | Description |
 |---------|-------------|

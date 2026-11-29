@@ -1,29 +1,36 @@
-"""TriSecure trainer UI — defensive fraud-awareness education."""
+"""TriSecure trainer UI — awareness lessons + $29.99 per-sweep paywall."""
 
 from __future__ import annotations
 
+import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 from typing import Any, Dict, List, Optional
 
 from .. import __product__, __version__
+from ..billing import SweepCreditStore, checkout_config_from_env, open_buy_trisecure
+from ..billing.checkout import CTA_LABEL, PRICE_DISPLAY
 from ..lessons import list_lessons, load_lesson
 from ..licensing import LicenseManager, LicenseStatus
+from ..sweep import SweepGateError, run_paid_sweep
 from .theme import COLORS, FONTS
 
 
 class TriSecureApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"{__product__} — Top Tier Fraud Awareness")
+        self.title(f"{__product__} — Fraud Awareness & Preventative Sweep")
         self.geometry("980x720")
         self.minsize(860, 620)
         self.configure(bg=COLORS["bg"])
         self.license_mgr = LicenseManager()
+        self.credits = SweepCreditStore()
+        self._cfg = checkout_config_from_env()
         self._lesson: Optional[Dict[str, Any]] = None
         self._scenario_idx = 0
         self._score_correct = 0
         self._score_total = 0
+        self._sweeping = False
         self._style()
         self._build()
         self.after(80, self._status_license)
@@ -65,15 +72,15 @@ class TriSecureApp(tk.Tk):
         outer.pack(fill="both", expand=True, padx=28, pady=22)
 
         ttk.Label(outer, text="TRISECURE", style="Accent.TLabel").pack(anchor="w")
-        ttk.Label(outer, text="Top Tier — Spot fraud & hacking attempts", style="Head.TLabel").pack(
+        ttk.Label(outer, text="Spot fraud & run one paid preventative sweep", style="Head.TLabel").pack(
             anchor="w", pady=(4, 0)
         )
         ttk.Label(
             outer,
             text=(
-                "Interactive defensive training: recognize phishing, social engineering, "
-                "credential traps, payment scams, and account-takeover warning signs. "
-                "Education only — no offensive tooling."
+                f"{PRICE_DISPLAY} per sweep (same Stripe product as the website). "
+                "One payment unlocks one sweep’s results; you keep the report forever. "
+                "No subscription. Awareness lessons stay available for practice."
             ),
             style="Sub.TLabel",
             wraplength=900,
@@ -91,7 +98,7 @@ class TriSecureApp(tk.Tk):
         inner_l.pack(fill="both", padx=12, pady=12)
         ttk.Label(inner_l, text="Lessons", style="Card.TLabel").pack(anchor="w", pady=(0, 8))
 
-        self.tree = ttk.Treeview(inner_l, columns=("title",), show="headings", height=18, selectmode="browse")
+        self.tree = ttk.Treeview(inner_l, columns=("title",), show="headings", height=14, selectmode="browse")
         self.tree.heading("title", text="Module")
         self.tree.column("title", width=280)
         self.tree.pack(fill="y")
@@ -102,7 +109,14 @@ class TriSecureApp(tk.Tk):
         btns = ttk.Frame(inner_l, style="Card.TFrame")
         btns.pack(fill="x", pady=(10, 0))
         ttk.Button(btns, text="Start lesson", style="Accent.TButton", command=self._start_lesson).pack(fill="x")
-        ttk.Button(btns, text="Activate license", style="Ghost.TButton", command=self._activate).pack(
+        ttk.Button(btns, text=CTA_LABEL, style="Accent.TButton", command=self._buy).pack(fill="x", pady=(8, 0))
+        ttk.Button(btns, text="Activate access key", style="Ghost.TButton", command=self._activate).pack(
+            fill="x", pady=(8, 0)
+        )
+        ttk.Button(btns, text="Run preventative sweep", style="Accent.TButton", command=self._run_sweep).pack(
+            fill="x", pady=(8, 0)
+        )
+        ttk.Button(btns, text="Past reports (kept forever)", style="Ghost.TButton", command=self._list_reports).pack(
             fill="x", pady=(8, 0)
         )
 
@@ -123,8 +137,9 @@ class TriSecureApp(tk.Tk):
         self.content.pack(fill="both", expand=True)
         self.content.insert(
             "1.0",
-            "Select a lesson to learn how to spot fraud and hacking attempts.\n\n"
-            "TriSecure never teaches how to attack others — only how to recognize and refuse scams.",
+            "Select a lesson to practice spotting fraud and hacking attempts.\n\n"
+            f"To run a preventative sweep: {CTA_LABEL} ({PRICE_DISPLAY}) → activate your access key → "
+            "Run preventative sweep. Each payment unlocks one sweep; reports stay on this device forever.",
         )
         self.content.configure(state="disabled")
 
@@ -143,19 +158,41 @@ class TriSecureApp(tk.Tk):
 
         foot = ttk.Label(
             outer,
-            text=f"{__product__} v{__version__}  ·  Tier 1 Recon Corp  ·  Defensive awareness education",
+            text=f"{__product__} v{__version__}  ·  Tier 1 Recon Corp  ·  {PRICE_DISPLAY}/sweep · Defensive only",
             style="Sub.TLabel",
         )
         foot.pack(anchor="w", pady=(12, 0))
 
     def _status_license(self) -> None:
+        self.credits = SweepCreditStore()
+        unused = self.credits.unused_count
+        reports = len(self.credits.list_reports())
+        amount = self._cfg.display_amount
+        currency = self._cfg.currency_label
         lic = self.license_mgr.current()
+        parts = [f"{amount} {currency} per sweep (same Stripe Price as website)"]
+        parts.append(f"unused credits: {unused}")
+        parts.append(f"saved reports: {reports} (kept forever)")
         if lic.ok:
-            self.status_var.set(f"License active — {lic.customer_label or lic.license_id}")
+            parts.append(f"last key: {lic.customer_label or lic.license_id}")
         elif lic.status == LicenseStatus.MISSING:
-            self.status_var.set("Demo mode — activate your TriSecure license after purchase.")
+            parts.append("no access key yet — Buy TriSecure to purchase one sweep")
         else:
-            self.status_var.set(f"License: {lic.message}")
+            parts.append(lic.message)
+        self.status_var.set(" · ".join(parts))
+
+    def _buy(self) -> None:
+        ok, msg = open_buy_trisecure(config=self._cfg)
+        if ok:
+            messagebox.showinfo(
+                CTA_LABEL,
+                f"Stripe Checkout opened for {self._cfg.display_amount} {self._cfg.currency_label} "
+                "(one sweep). After payment, paste your access key via Activate access key.\n\n"
+                f"{msg}",
+            )
+        else:
+            messagebox.showerror(CTA_LABEL, msg)
+        self._status_license()
 
     def _on_select(self, _evt=None) -> None:
         sel = self.tree.selection()
@@ -238,15 +275,19 @@ class TriSecureApp(tk.Tk):
 
     def _activate(self) -> None:
         win = tk.Toplevel(self)
-        win.title("Activate TriSecure")
+        win.title("Activate sweep access key")
         win.configure(bg=COLORS["bg"])
-        win.geometry("560x220")
+        win.geometry("560x240")
         win.transient(self)
         win.grab_set()
-        ttk.Label(win, text="Paste your TriSecure license token", style="Head.TLabel").pack(
-            anchor="w", padx=20, pady=(20, 8)
+        ttk.Label(
+            win,
+            text=f"Paste the access key from your {PRICE_DISPLAY} TriSecure purchase",
+            style="Head.TLabel",
+        ).pack(anchor="w", padx=20, pady=(20, 8))
+        text = tk.Text(
+            win, height=4, bg=COLORS["bg2"], fg=COLORS["white"], insertbackground=COLORS["white"], relief="flat"
         )
-        text = tk.Text(win, height=4, bg=COLORS["bg2"], fg=COLORS["white"], insertbackground=COLORS["white"], relief="flat")
         text.pack(fill="x", padx=20, pady=8)
 
         def submit() -> None:
@@ -259,6 +300,68 @@ class TriSecureApp(tk.Tk):
                 messagebox.showerror("Activation failed", info.message)
 
         ttk.Button(win, text="Activate", style="Accent.TButton", command=submit).pack(anchor="e", padx=20, pady=12)
+
+    def _run_sweep(self) -> None:
+        if self._sweeping:
+            return
+        if self.credits.unused_count < 1:
+            if messagebox.askyesno(
+                "Payment required",
+                f"No unused sweep credit.\n\n"
+                f"{CTA_LABEL} for {PRICE_DISPLAY} (same Stripe Price as the website) "
+                "unlocks one sweep. Reports from past sweeps stay forever.\n\n"
+                "Open Stripe Checkout now?",
+            ):
+                self._buy()
+            return
+
+        self._sweeping = True
+        self.status_var.set("Running paid preventative sweep…")
+
+        def work() -> None:
+            try:
+                out = run_paid_sweep(store=self.credits)
+                self.after(0, lambda: self._sweep_done(out, None))
+            except SweepGateError as err:
+                self.after(0, lambda: self._sweep_done(None, str(err)))
+            except Exception as err:  # noqa: BLE001
+                self.after(0, lambda: self._sweep_done(None, str(err)))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _sweep_done(self, out: Optional[dict], err: Optional[str]) -> None:
+        self._sweeping = False
+        self._status_license()
+        if err:
+            messagebox.showerror("Sweep blocked", err)
+            return
+        assert out is not None
+        path = out["report_path"]
+        summary = (out.get("result") or {}).get("summary") or {}
+        self.content.configure(state="normal")
+        self.content.delete("1.0", "end")
+        self.content.insert(
+            "1.0",
+            "Sweep complete — results unlocked by your $29.99 payment.\n\n"
+            f"Report saved forever at:\n{path}\n\n"
+            f"Summary: {summary}\n\n"
+            "Buy TriSecure again for another sweep. Past reports remain available.",
+        )
+        self.content.configure(state="disabled")
+        messagebox.showinfo("Sweep unlocked", f"Report kept forever:\n{path}")
+
+    def _list_reports(self) -> None:
+        reports = self.credits.list_reports()
+        self.content.configure(state="normal")
+        self.content.delete("1.0", "end")
+        if not reports:
+            self.content.insert("1.0", "No saved sweep reports yet. Reports are kept forever after each paid sweep.")
+        else:
+            lines = ["Past preventative sweep reports (kept forever):", ""]
+            for r in reports:
+                lines.append(f"• {r.get('path')}  (license {r.get('license_id', '')})")
+            self.content.insert("1.0", "\n".join(lines))
+        self.content.configure(state="disabled")
 
 
 def run_app() -> None:

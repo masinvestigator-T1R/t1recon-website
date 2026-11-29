@@ -1,6 +1,9 @@
 /**
  * Issue TriSecure license tokens (Ed25519) for Stripe fulfillment.
- * Uses Node crypto — private key from TRISECURE_LICENSE_PRIVATE_KEY_PATH.
+ *
+ * Product model: $29.99 one-time buys one sweep’s access key.
+ * Unlocking that sweep’s results; the customer keeps the report forever
+ * (exp=0 → no expiry; verifier treats falsy exp as perpetual).
  */
 const crypto = require("crypto");
 const fs = require("fs");
@@ -16,10 +19,6 @@ function b64url(buf) {
     .replace(/=+$/g, "");
 }
 
-function canonicalPayload(claims) {
-  return Buffer.from(JSON.stringify(claims, Object.keys(claims).sort()), "utf8");
-}
-
 function loadPrivateKey() {
   const path = process.env.TRISECURE_LICENSE_PRIVATE_KEY_PATH;
   if (!path) {
@@ -30,19 +29,21 @@ function loadPrivateKey() {
 }
 
 /**
- * @param {{ label?: string, email?: string, days?: number, seats?: number, orderId?: string }} opts
+ * @param {{ label?: string, email?: string, seats?: number, orderId?: string, sweeps?: number }} opts
  */
 function issueLicense(opts = {}) {
-  const days = opts.days ?? 365;
   const now = Math.floor(Date.now() / 1000);
+  const sweeps = opts.sweeps ?? 1;
   const claims = {
-    exp: now + days * 86400,
+    // 0 = perpetual — report/access key does not expire; no resubscription
+    exp: 0,
     iat: now,
     label: opts.label || opts.email || "Customer",
     lid: opts.orderId || randomUUID(),
     product: PRODUCT_ID,
     seats: opts.seats ?? 1,
-    tier: "top",
+    sweeps,
+    purchase_model: "one_time_sweep_key",
   };
   // Stable key order for signing (match Python sort_keys)
   const ordered = {};
@@ -55,9 +56,11 @@ function issueLicense(opts = {}) {
     license_id: claims.lid,
     token,
     product: PRODUCT_ID,
-    expires_at: claims.exp,
+    expires_at: 0,
+    sweeps,
+    purchase_model: "one_time_sweep_key",
+    note: "One sweep access key; report kept forever (no expiry).",
     download_url: "/downloads/trisecure/",
-    tier: "top",
   };
 }
 

@@ -2,27 +2,40 @@
   "id": "trisecure",
   "slug": "trisecure",
   "name": "TriSecure",
-  "purchase_model": "one_time",
+  "purchase_model": "one_time_sweep_key",
+  "sweeps_per_purchase": 1,
   "scans_per_purchase": 1,
+  "price": {
+    "amount": "29.99",
+    "currency_preferred": "CAD",
+    "currency_fallback": "USD",
+    "note": "CAD preferred; USD if Canadian Stripe account cannot present CAD."
+  },
+  "report_expires": false,
   "subscriptions": false,
   "multiple_tiers": false,
   "flagship": true,
   "short_name": "fraud and hacking-attempt awareness training",
   "vendor": "Tier 1 Recon Corp",
   "version": "1.0.0",
-  "description": "Defensive education program: interactive trainer and courseware that teach recognition of phishing, social engineering, credential traps, payment scams, and account-takeover warning signs. One-time purchase; one preventative assessment scan per purchase. No subscriptions or multiple tiers. Not offensive tooling.",
+  "description": "Defensive education plus preventative sweep. $29.99 one-time buys one sweep access key (website and in-app share the same Stripe Price). Unlock that sweep’s results; keep the report forever. No subscriptions.",
   "pricing": {
     "status": "stripe_price_id",
-    "env": "STRIPE_PRICE_ID_TOP_TIER",
-    "display_env": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
-    "note": "Amount is configured in Stripe as a one-time price; optional runtime display via env. No permanent marketing price in committed HTML. No subscriptions."
+    "amount_display": "$29.99",
+    "env": "STRIPE_PRICE_ID",
+    "env_compat": "STRIPE_PRICE_ID_TOP_TIER",
+    "display_env": "STRIPE_DISPLAY_AMOUNT",
+    "payment_link_env": "STRIPE_PAYMENT_LINK_URL",
+    "note": "Same one-time Price for website Checkout/Payment Link and in-app Buy TriSecure."
   },
   "checkout": {
-    "create_session": "/api/checkout/top-tier",
+    "create_session": "/api/checkout/trisecure",
+    "create_session_compat": "/api/checkout/top-tier",
     "webhook": "/api/webhooks/stripe",
     "success_page": "/products/trisecure-success.html",
     "cancel_page": "/trisecure.html?canceled=1",
-    "cta_label": "Buy TriSecure"
+    "cta_label": "Buy TriSecure",
+    "mode": "payment"
   },
   "download": {
     "endpoint": "/api/v1/downloads/trisecure",
@@ -34,7 +47,9 @@
     "product_id": "trisecure",
     "issue_endpoint": "/api/v1/licenses/issue",
     "token_alg": "ed25519",
-    "offline_capable": true
+    "offline_capable": true,
+    "expires": false,
+    "sweeps_claim": 1
   },
   "platforms": [
     {"os": "linux", "arch": "x86_64", "package": "TriSecure-linux-x86_64", "variant": "gui-trainer"},

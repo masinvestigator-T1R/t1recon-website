@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue a signed TriSecure license token. No pricing embedded."""
+"""Issue a signed TriSecure one-sweep access key (exp=0 — report kept forever)."""
 
 from __future__ import annotations
 
@@ -18,10 +18,10 @@ from app.licensing.license_core import PRODUCT_ID, sign_license  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sign a TriSecure license token")
+    parser = argparse.ArgumentParser(description="Sign a TriSecure one-sweep access key")
     parser.add_argument("--private-key", required=True)
     parser.add_argument("--label", default="Customer")
-    parser.add_argument("--days", type=int, default=365)
+    parser.add_argument("--sweeps", type=int, default=1, help="Sweep credits (default 1)")
     parser.add_argument("--seats", type=int, default=1)
     parser.add_argument("--lid", default="")
     parser.add_argument("--out")
@@ -33,9 +33,10 @@ def main() -> int:
         "lid": args.lid or str(uuid.uuid4()),
         "label": args.label,
         "iat": now,
-        "exp": now + args.days * 86400,
+        "exp": 0,  # perpetual — unlocked report kept forever; extra sweeps need new payment
         "seats": args.seats,
-        "tier": "top",
+        "sweeps": args.sweeps,
+        "purchase_model": "one_time_sweep_key",
     }
     token = sign_license(private, claims)
     if args.out:

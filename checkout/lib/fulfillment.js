@@ -1,6 +1,6 @@
 /**
- * Persist fulfillment records after checkout.session.completed.
- * Stub: writes JSON under FULFILLMENT_DIR; production would email the token.
+ * Persist fulfillment after checkout.session.completed.
+ * One payment → one sweep access key; report kept forever (no expiry).
  */
 const fs = require("fs");
 const path = require("path");
@@ -23,8 +23,8 @@ function fulfillCheckoutSession(session) {
     label,
     email,
     orderId,
-    days: 365,
     seats: 1,
+    sweeps: 1,
   });
 
   const record = {
@@ -34,7 +34,9 @@ function fulfillCheckoutSession(session) {
     email,
     label,
     product: "trisecure",
-    tier: "top",
+    purchase_model: "one_time_sweep_key",
+    sweeps: 1,
+    report_expires: false,
     license,
     packages: [
       "TriSecure-linux-x86_64",
@@ -43,7 +45,8 @@ function fulfillCheckoutSession(session) {
     ],
     download_path: "/downloads/trisecure/",
     success_page: "/products/trisecure-success.html",
-    note: "Email delivery is a stub — token stored for operator retrieval / future mailer.",
+    note:
+      "One $29.99 payment → one sweep access key. Activate in TriSecure; run the sweep; keep the report forever. Email delivery is a stub.",
   };
 
   const file = path.join(fulfillmentDir(), `${session.id}.json`);

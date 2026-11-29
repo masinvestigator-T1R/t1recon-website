@@ -1,4 +1,8 @@
-"""Signed license tokens for TriSecure (Ed25519, offline-capable)."""
+"""Signed license tokens for TriSecure (Ed25519, offline-capable).
+
+Each paid token is one sweep’s access key ($29.99). exp=0 means perpetual —
+the unlocked report is kept forever; additional sweeps need a new payment.
+"""
 
 from __future__ import annotations
 
@@ -43,6 +47,7 @@ class LicenseInfo:
     issued_at: int = 0
     expires_at: int = 0
     seats: int = 1
+    sweeps: int = 1
     message: str = ""
 
     @property
@@ -85,7 +90,10 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
         public_key.verify(signature, payload)
         claims = json.loads(payload.decode("utf-8"))
     except (InvalidSignature, ValueError, json.JSONDecodeError, UnicodeDecodeError):
-        return LicenseInfo(status=LicenseStatus.INVALID_SIGNATURE, message="License signature could not be verified.")
+        return LicenseInfo(
+            status=LicenseStatus.INVALID_SIGNATURE,
+            message="License signature could not be verified.",
+        )
 
     if claims.get("product") != PRODUCT_ID:
         return LicenseInfo(status=LicenseStatus.WRONG_PRODUCT, message="License is for a different product.")
@@ -99,6 +107,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
             issued_at=int(claims.get("iat", 0)),
             expires_at=expires,
             seats=int(claims.get("seats", 1)),
+            sweeps=int(claims.get("sweeps", 1)),
             message="License expired.",
         )
 
@@ -109,7 +118,8 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
         issued_at=int(claims.get("iat", 0)),
         expires_at=expires,
         seats=int(claims.get("seats", 1)),
-        message="License active.",
+        sweeps=int(claims.get("sweeps", claims.get("scans", 1))),
+        message="Sweep access key active — one payment unlocks one sweep; report kept forever.",
     )
 
 
@@ -131,7 +141,7 @@ class LicenseManager:
 
     def current(self) -> LicenseInfo:
         if not self.path.exists():
-            return LicenseInfo(status=LicenseStatus.MISSING, message="No license key installed.")
+            return LicenseInfo(status=LicenseStatus.MISSING, message="No sweep access key installed.")
         try:
             token = self.path.read_text(encoding="utf-8").strip()
         except OSError:
@@ -147,6 +157,28 @@ class LicenseManager:
         try:
             os.chmod(self.path, 0o600)
         except OSError:
+            pass
+        # Grant one sweep credit per unique license_id (idempotent)
+        try:
+            from ..billing.credits import SweepCreditStore
+
+            added = SweepCreditStore().grant_from_license(
+                license_id=info.license_id,
+                label=info.customer_label,
+                sweeps=info.sweeps or 1,
+                source="activate",
+            )
+            if added:
+                info.message = (
+                    f"Access key activated — {added} sweep credit ready. "
+                    "Run the sweep to unlock results; the report is kept forever."
+                )
+            else:
+                info.message = (
+                    "Access key already redeemed for a sweep credit. "
+                    "Buy TriSecure again ($29.99) for another sweep."
+                )
+        except Exception:  # noqa: BLE001
             pass
         return info
 

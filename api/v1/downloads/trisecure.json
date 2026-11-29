@@ -2,6 +2,10 @@
   "product": "trisecure",
   "purchase_model": "one_time",
   "scans_per_purchase": 1,
+  "price": "$29.99",
+  "purchase_model": "one_time_sweep_key",
+  "sweeps_per_purchase": 1,
+  "report_expires": false,
   "subscriptions": false,
   "multiple_tiers": false,
   "version": "1.0.0",
@@ -28,8 +32,8 @@
     }
   ],
   "flow": [
-    "Buy TriSecure on /trisecure.html (Stripe Checkout, one-time purchase)",
-    "Webhook checkout.session.completed issues license token (one scan per purchase)",
+    "Buy TriSecure on /trisecure.html or in-app (same Stripe $29.99 Price)",
+    "Webhook checkout.session.completed issues one-sweep access key; report kept forever",
     "Success page shows token + links under /downloads/trisecure/",
     "Customer activates token in TriSecure app"
   ]

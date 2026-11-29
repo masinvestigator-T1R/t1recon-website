@@ -55,8 +55,8 @@ Response: `{ "status": "valid"|"expired"|"revoked"|"invalid_signature", "message
 
 ## Client behaviour
 
-1. Customer purchases on site (commerce TBD; no price shown yet).
-2. Server issues signed token via `/issue` and emails it.
-3. Customer downloads the package from `/api/v1/downloads/trisecure-assess` (or static `/downloads/trisecure-assess/`).
-4. Customer pastes token into TriSecure Assess → Activate license (offline verify with embedded public key).
-5. Optional later: periodic `/validate` for revocation.
+1. Customer clicks **Buy TriSecure** ($29.99) on site or in-app — same Stripe Price.
+2. Server issues signed one-sweep access key (`exp=0`, report kept forever) via `/issue` / webhook.
+3. Customer downloads packages from `/downloads/trisecure/` (and assess binaries as needed).
+4. Customer pastes token → Activate access key → Run preventative sweep (consumes one credit).
+5. Results unlock for that sweep; report stays on device forever. Another sweep requires another payment.

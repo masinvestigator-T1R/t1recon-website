@@ -1,14 +1,16 @@
 /**
- * TriSecure — Stripe Checkout API (one-time purchase; no subscriptions)
+ * TriSecure — Stripe Checkout API (one-time $29.99; one sweep per payment)
+ *
+ * Same Stripe Product/Price as the in-app paywall and static Payment Link.
  *
  * Endpoints:
- *   GET  /api/config              — publishable key + display amount (no secrets)
- *   POST /api/checkout/top-tier   — create Checkout Session for STRIPE_PRICE_ID_TOP_TIER
- *                                    (route/env names kept for compatibility)
- *   POST /api/webhooks/stripe     — checkout.session.completed → license + download record
- *   GET  /api/fulfillment/:id     — fetch fulfillment stub by session id (success page)
+ *   GET  /api/config                 — publishable key + display ($29.99); no secrets
+ *   POST /api/checkout/trisecure     — create Checkout Session (mode=payment)
+ *   POST /api/checkout/top-tier      — alias (compat)
+ *   POST /api/webhooks/stripe        — checkout.session.completed → one-sweep access key
+ *   GET  /api/fulfillment/:id        — fetch fulfillment by session id
  *
- * Secrets only via environment variables. Default docs = test mode.
+ * Secrets only via environment. Prefer CAD; document USD if CA account unavailable.
  */
 require("dotenv").config();
 const express = require("express");
@@ -17,8 +19,13 @@ const Stripe = require("stripe");
 const { fulfillCheckoutSession, readFulfillment } = require("./lib/fulfillment");
 
 const PORT = Number(process.env.PORT || 4242);
-const SITE_URL = (process.env.SITE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://t1recon.com").replace(/\/$/, "");
 const MODE = process.env.STRIPE_MODE || "test";
+const DISPLAY_AMOUNT =
+  (process.env.STRIPE_DISPLAY_AMOUNT ||
+    process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT ||
+    "$29.99").trim() || "$29.99";
+const CURRENCY_LABEL = (process.env.STRIPE_CURRENCY_LABEL || "CAD").trim() || "CAD";
 
 function requireEnv(name) {
   const v = process.env[name];
@@ -26,14 +33,18 @@ function requireEnv(name) {
   return v;
 }
 
-const app = express();
-app.use(
-  cors({
-    origin: true,
-  })
-);
+/** Shared Price ID — website + in-app use the same one-time $29.99 Price. */
+function priceId() {
+  return (
+    process.env.STRIPE_PRICE_ID ||
+    process.env.STRIPE_PRICE_ID_TOP_TIER ||
+    ""
+  );
+}
 
-// Stripe webhook needs raw body
+const app = express();
+app.use(cors({ origin: true }));
+
 app.post(
   "/api/webhooks/stripe",
   express.raw({ type: "application/json" }),
@@ -56,7 +67,11 @@ app.post(
       const session = event.data.object;
       try {
         const record = fulfillCheckoutSession(session);
-        console.log("Fulfilled TriSecure:", session.id, record.license.license_id);
+        console.log(
+          "Fulfilled TriSecure one-sweep key:",
+          session.id,
+          record.license.license_id
+        );
       } catch (err) {
         console.error("Fulfillment failed:", err);
         return res.status(500).json({ error: "fulfillment_failed" });
@@ -70,30 +85,45 @@ app.post(
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, product: "trisecure", mode: MODE });
-});
-
-app.get("/api/config", (_req, res) => {
-  const display =
-    process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT &&
-    process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT.trim()
-      ? process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT.trim()
-      : "Set in Stripe";
   res.json({
+    ok: true,
     product: "trisecure",
-    tier: "top",
     mode: MODE,
-    publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || "",
-    displayAmount: display,
-    priceConfigured: Boolean(process.env.STRIPE_PRICE_ID_TOP_TIER),
+    amount: DISPLAY_AMOUNT,
+    currency: CURRENCY_LABEL,
+    purchase_model: "one_time_sweep_key",
   });
 });
 
-app.post("/api/checkout/top-tier", async (req, res) => {
+app.get("/api/config", (_req, res) => {
+  const price = priceId();
+  res.json({
+    product: "trisecure",
+    mode: MODE,
+    publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || "",
+    displayAmount: DISPLAY_AMOUNT,
+    currencyLabel: CURRENCY_LABEL,
+    priceConfigured: Boolean(price),
+    priceIdHint: price ? price.slice(0, 8) + "…" : "",
+    purchaseModel: "one_time_sweep_key",
+    sweepsPerPurchase: 1,
+    reportExpires: false,
+    paymentLinkUrl: process.env.STRIPE_PAYMENT_LINK_URL || "",
+    ctaLabel: "Buy TriSecure",
+  });
+});
+
+async function createTrisecureSession(req, res) {
   try {
     const stripe = new Stripe(requireEnv("STRIPE_SECRET_KEY"));
-    const price = requireEnv("STRIPE_PRICE_ID_TOP_TIER");
+    const price = priceId();
+    if (!price) {
+      throw new Error(
+        "Missing STRIPE_PRICE_ID (or STRIPE_PRICE_ID_TOP_TIER). Create the $29.99 one-time Price first."
+      );
+    }
     const email = (req.body && req.body.email) || undefined;
+    const source = (req.body && req.body.source) || "website";
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -103,12 +133,17 @@ app.post("/api/checkout/top-tier", async (req, res) => {
       customer_email: email,
       metadata: {
         product: "trisecure",
-        tier: "top",
+        purchase_model: "one_time_sweep_key",
+        sweeps: "1",
+        report_expires: "false",
+        source: String(source),
       },
       payment_intent_data: {
         metadata: {
           product: "trisecure",
-          tier: "top",
+          purchase_model: "one_time_sweep_key",
+          sweeps: "1",
+          source: String(source),
         },
       },
     });
@@ -117,35 +152,42 @@ app.post("/api/checkout/top-tier", async (req, res) => {
       id: session.id,
       url: session.url,
       mode: MODE,
+      amount: DISPLAY_AMOUNT,
+      currency: CURRENCY_LABEL,
     });
   } catch (err) {
     console.error("Checkout session error:", err.message);
     res.status(500).json({ error: "checkout_session_failed", message: err.message });
   }
-});
+}
+
+app.post("/api/checkout/trisecure", createTrisecureSession);
+app.post("/api/checkout/top-tier", createTrisecureSession);
 
 app.get("/api/fulfillment/:sessionId", (req, res) => {
   const record = readFulfillment(req.params.sessionId);
   if (!record) {
     return res.status(404).json({
       error: "not_ready",
-      message: "Fulfillment not found yet — webhook may still be processing. Refresh shortly.",
+      message:
+        "Fulfillment not found yet — webhook may still be processing. Refresh shortly.",
     });
   }
-  // Return license token + download pointers (success page)
   res.json({
     product: record.product,
-    tier: record.tier,
+    purchase_model: record.purchase_model,
+    sweeps: record.sweeps,
+    report_expires: record.report_expires,
     email: record.email,
     license_id: record.license.license_id,
     token: record.license.token,
     expires_at: record.license.expires_at,
     download_path: record.download_path,
     packages: record.packages,
+    note: record.note,
   });
 });
 
-// Align with api/v1 license issue stub shape (server-side only)
 app.post("/api/v1/licenses/issue", (req, res) => {
   try {
     const { issueLicense } = require("./lib/license");
@@ -157,8 +199,8 @@ app.post("/api/v1/licenses/issue", (req, res) => {
       label: body.customer_label,
       email: body.email,
       orderId: body.order_id,
-      days: body.days || 365,
       seats: body.seats || 1,
+      sweeps: body.sweeps || 1,
     });
     res.status(201).json(license);
   } catch (err) {
@@ -168,5 +210,6 @@ app.post("/api/v1/licenses/issue", (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`TriSecure checkout API on :${PORT} (mode=${MODE})`);
-  console.log(`SITE_URL=${SITE_URL}`);
+  console.log(`SITE_URL=${SITE_URL} amount=${DISPLAY_AMOUNT} ${CURRENCY_LABEL}`);
+  console.log(`Price configured: ${Boolean(priceId())}`);
 });

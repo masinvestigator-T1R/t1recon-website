@@ -19,6 +19,23 @@ from ..licensing import LicenseManager, LicenseStatus
 from ..scanner import ScanEngine, ScanProgress, ScanResult
 from .theme import COLORS, FONTS, SEVERITY_COLORS
 
+PRICE_DISPLAY = "$29.99"
+CTA_LABEL = "Buy TriSecure"
+
+
+def _credit_store():
+    """Shared sweep credit ledger with TriSecure (same $29.99 Stripe Price)."""
+    import sys
+    from pathlib import Path
+
+    trisecure_root = Path(__file__).resolve().parents[3] / "trisecure"
+    if trisecure_root.is_dir() and str(trisecure_root) not in sys.path:
+        sys.path.insert(0, str(trisecure_root))
+    from app.billing.credits import SweepCreditStore  # type: ignore
+    from app.billing.checkout import open_buy_trisecure, checkout_config_from_env  # type: ignore
+
+    return SweepCreditStore(), open_buy_trisecure, checkout_config_from_env
+
 
 MODULE_LABELS = [
     ("system", "System & OS posture"),
@@ -43,6 +60,12 @@ class AssessApp(tk.Tk):
         self.scan_result: Optional[ScanResult] = None
         self._module_vars: dict[str, tk.BooleanVar] = {}
         self._scanning = False
+        try:
+            self._credits, self._open_buy, self._checkout_cfg_fn = _credit_store()
+        except Exception:  # noqa: BLE001
+            self._credits = None
+            self._open_buy = None
+            self._checkout_cfg_fn = None
 
         self._style()
         self._build()
@@ -101,10 +124,9 @@ class AssessApp(tk.Tk):
         ttk.Label(
             outer,
             text=(
-                "Linux-ready secure assessment of your own device. "
-                "Tri-secure posture checks stay local — no passwords, personal files, or secrets are collected. "
-                "Results stay on this computer unless you export the report. "
-                "A matching tri-secure CLI is available for scripted runs."
+                f"{PRICE_DISPLAY} per sweep — same Stripe product as the website and TriSecure app. "
+                "One payment unlocks one sweep’s results; you keep the report forever. No subscription. "
+                "Scans stay local — no passwords, personal files, or secrets are collected."
             ),
             style="Sub.TLabel",
             wraplength=900,
@@ -130,9 +152,12 @@ class AssessApp(tk.Tk):
         # Actions
         actions = ttk.Frame(outer, style="TFrame")
         actions.pack(fill="x", pady=(4, 10))
-        self.scan_btn = ttk.Button(actions, text="Start local scan", style="Accent.TButton", command=self._start_scan)
+        self.scan_btn = ttk.Button(actions, text="Start paid sweep", style="Accent.TButton", command=self._start_scan)
         self.scan_btn.pack(side="left")
-        ttk.Button(actions, text="Activate license", style="Ghost.TButton", command=self._activate_dialog).pack(
+        ttk.Button(actions, text=CTA_LABEL, style="Accent.TButton", command=self._buy).pack(
+            side="left", padx=(10, 0)
+        )
+        ttk.Button(actions, text="Activate access key", style="Ghost.TButton", command=self._activate_dialog).pack(
             side="left", padx=(10, 0)
         )
         ttk.Button(actions, text="Export report", style="Ghost.TButton", command=self._export).pack(side="left", padx=(10, 0))
@@ -180,16 +205,34 @@ class AssessApp(tk.Tk):
             self.scan_btn.configure(state="disabled")
             return
 
+        unused = self._credits.unused_count if self._credits else 0
+        reports = len(self._credits.list_reports()) if self._credits else 0
         lic = self.license_mgr.current()
-        if lic.ok:
-            label = lic.customer_label or lic.license_id or "licensed"
-            self.status_var.set(f"Integrity OK ({integrity.checked} files). License active — {label}.")
-        elif lic.status == LicenseStatus.MISSING:
-            self.status_var.set(
-                f"Integrity OK ({integrity.checked} files). Demo mode — activate a license key for full use."
+        self.status_var.set(
+            f"Integrity OK ({integrity.checked} files). "
+            f"{PRICE_DISPLAY}/sweep · unused credits: {unused} · saved reports: {reports} (forever). "
+            + (
+                f"Key: {lic.customer_label or lic.license_id}"
+                if lic.ok
+                else "Buy TriSecure for one sweep access key."
+            )
+        )
+
+    def _buy(self) -> None:
+        if not self._open_buy:
+            messagebox.showerror(CTA_LABEL, "Billing module unavailable.")
+            return
+        cfg = self._checkout_cfg_fn() if self._checkout_cfg_fn else None
+        ok, msg = self._open_buy(config=cfg)
+        if ok:
+            messagebox.showinfo(
+                CTA_LABEL,
+                f"Stripe Checkout opened for {PRICE_DISPLAY} (one sweep, same Price as the website).\n"
+                "After payment, Activate access key with your token.\n\n" + msg,
             )
         else:
-            self.status_var.set(f"Integrity OK. License issue: {lic.message}")
+            messagebox.showerror(CTA_LABEL, msg)
+        self._startup_checks()
 
     def _selected_modules(self) -> Set[str]:
         return {k for k, v in self._module_vars.items() if v.get()}
@@ -202,12 +245,19 @@ class AssessApp(tk.Tk):
             messagebox.showinfo("Select modules", "Choose at least one inventory area to scan.")
             return
 
-        lic = self.license_mgr.current()
-        # Allow scans in demo/missing license so customers can evaluate; watermark in export
+        if not self._credits or self._credits.unused_count < 1:
+            if messagebox.askyesno(
+                "Payment required",
+                f"No unused sweep credit.\n\n{CTA_LABEL} ({PRICE_DISPLAY}) — same Stripe Price as "
+                "the website — unlocks one sweep. Past reports stay forever.\n\nOpen Checkout now?",
+            ):
+                self._buy()
+            return
+
         self._scanning = True
         self.scan_btn.configure(state="disabled")
         self.progress["value"] = 0
-        self.phase_var.set("Starting local scan…")
+        self.phase_var.set("Starting paid preventative sweep…")
         for item in self.tree.get_children():
             self.tree.delete(item)
 
@@ -219,10 +269,30 @@ class AssessApp(tk.Tk):
 
             try:
                 result = engine.run(modules=modules, on_progress=on_progress)
+                payload = result.to_dict()
+                payload["purchase_model"] = "one_time_sweep_key"
+                payload["price"] = PRICE_DISPLAY
+                payload["report_kept_forever"] = True
+                report_path = self._credits.save_report_json(payload, license_id="pending")
+                used = self._credits.consume_for_sweep(str(report_path), summary=payload.get("summary") or {})
+                if used is None:
+                    try:
+                        report_path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+                    self.after(
+                        0,
+                        lambda: self._scan_failed(
+                            f"Sweep credit unavailable. {CTA_LABEL} ({PRICE_DISPLAY}) for one sweep."
+                        ),
+                    )
+                    return
+                payload["sweep_license_id"] = used.get("license_id", "")
+                report_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
             except Exception as exc:  # noqa: BLE001 — surface to UI
                 self.after(0, lambda: self._scan_failed(str(exc)))
                 return
-            self.after(0, lambda: self._scan_done(result, lic.ok))
+            self.after(0, lambda: self._scan_done(result, True, str(report_path)))
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -237,18 +307,19 @@ class AssessApp(tk.Tk):
         self.phase_var.set("Scan failed.")
         messagebox.showerror("Scan failed", err)
 
-    def _scan_done(self, result: ScanResult, licensed: bool) -> None:
+    def _scan_done(self, result: ScanResult, licensed: bool, report_path: str = "") -> None:
         self._scanning = False
         self.scan_btn.configure(state="normal")
         self.scan_result = result
         self.progress["value"] = 100
         counts = result.summary.get("finding_counts", {})
-        mode = "" if licensed else " (demo mode)"
+        kept = f" Report kept forever: {report_path}" if report_path else ""
         self.phase_var.set(
-            f"Scan complete{mode}. {result.summary.get('total_findings', 0)} findings — "
+            f"Sweep unlocked ({PRICE_DISPLAY}). {result.summary.get('total_findings', 0)} findings — "
             f"critical {counts.get('critical', 0)}, high {counts.get('high', 0)}, "
-            f"medium {counts.get('medium', 0)}."
+            f"medium {counts.get('medium', 0)}.{kept}"
         )
+        self._startup_checks()
         for f in result.findings:
             self.tree.insert(
                 "",
@@ -267,12 +338,12 @@ class AssessApp(tk.Tk):
         win.transient(self)
         win.grab_set()
 
-        ttk.Label(win, text="Enter your TriSecure Assess license key", style="Head.TLabel").pack(
+        ttk.Label(win, text=f"Paste your {PRICE_DISPLAY} TriSecure access key", style="Head.TLabel").pack(
             anchor="w", padx=20, pady=(20, 8)
-        )  # product display name
+        )
         ttk.Label(
             win,
-            text="Paste the signed license token from your purchase email or the Tier 1 Recon download portal.",
+            text="Same key as website Checkout — unlocks one sweep; report kept forever.",
             style="Sub.TLabel",
             wraplength=500,
         ).pack(anchor="w", padx=20)

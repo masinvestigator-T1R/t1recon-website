@@ -2,7 +2,7 @@
 
 Defensive awareness program from Tier 1 Recon: teaches people to **spot fraud, phishing, social engineering, and common hacking attempts** — recognition and prevention only.
 
-**Purchase model:** one-time purchase only; one preventative assessment scan per purchase; no subscriptions; no multiple tiers. Checkout CTA: **Buy TriSecure**.
+**Purchase model:** **$29.99** one-time per sweep (same Stripe Price as the website). One payment → one sweep access key → unlock results → **keep the report forever**. No subscriptions. CTA: **Buy TriSecure**.
 
 ## Includes
 

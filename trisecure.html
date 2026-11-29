@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TriSecure | Fraud awareness &amp; preventative assessment | Tier 1 Recon Corp</title>
-<meta name="description" content="TriSecure from Tier 1 Recon — spot fraud and hacking attempts, plus preventative data assessment software. One-time purchase, one scan per purchase. No subscriptions.">
+<meta name="description" content="TriSecure from Tier 1 Recon — $29.99 one-time per sweep. One payment unlocks one preventative sweep’s results; keep the report forever. No subscriptions.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="assets/trisecure-checkout-config.js"></script>
 </head>
 <body>
 
@@ -40,8 +41,8 @@
         <button type="button" class="btn btn-primary" id="buy-trisecure">Buy TriSecure</button>
         <a class="btn btn-secondary" href="#includes">What&#8217;s included</a>
       </div>
-      <p class="small" id="price-display" style="margin-top:16px">Amount: <span id="display-amount">Set in Stripe</span> <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
-      <p class="small" style="margin-top:8px">One-time purchase only. One scan per purchase. No subscriptions and no multiple tiers.</p>
+      <p class="small" id="price-display" style="margin-top:16px"><span id="display-amount">$29.99</span> <span id="currency-label">CAD</span> one-time — one sweep access key <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
+      <p class="small" style="margin-top:8px">One payment unlocks one sweep’s results. You keep the report forever. No subscriptions and no resubscription to retain results. Website and in-app Checkout use the same Stripe Price.</p>
       <p class="small" id="checkout-msg" hidden></p>
     </div>
   </section>
@@ -57,7 +58,7 @@
           <li>Interactive TriSecure trainer (Linux GUI + CLI) with recognition scenarios</li>
           <li>Offline courseware (<code>TriSecure-courseware.zip</code>)</li>
           <li>Modules: phishing, social engineering, fake logins, payment scams, account-takeover signs, everyday hygiene</li>
-          <li>Signed license after Stripe Checkout (one-time purchase)</li>
+          <li>Signed access key after Stripe Checkout ($29.99 → one sweep)</li>
         </ul>
         <p style="margin-top:20px"><a class="link" href="downloads/trisecure/">Download packages</a> (after purchase) · <a class="link" href="products/trisecure-success.html">Success / license page</a></p>
       </div>
@@ -71,8 +72,8 @@
         <h2>Preventative data assessment</h2>
       </div>
       <div class="prose">
-        <p>TriSecure Assess is the local posture scanner: inventories systems you own or administer and lists hardening actions. Scans stay on your device.</p>
-        <p>Each TriSecure purchase includes <strong style="font-weight:600">one scan</strong>. There are no subscriptions and no multiple product tiers — buy again only if you need another scan.</p>
+        <p>The scanning tool is finished: each <strong style="font-weight:600">$29.99</strong> payment buys one sweep’s access key. The installed app requires payment before a sweep runs and delivers results.</p>
+        <p>Unlock that sweep’s results once — then <strong style="font-weight:600">keep the report forever</strong> (no expiry). Need another sweep? Buy TriSecure again. Same Stripe product/price in-app and on this page.</p>
         <p><a class="link" href="products/trisecure-assess.html">preventative data assessment software</a> — product page and downloads.</p>
       </div>
     </div>
@@ -86,10 +87,10 @@
       </div>
       <div class="prose">
         <ol>
-          <li>Buy TriSecure opens Stripe&#8217;s hosted Checkout (card data never touches this site).</li>
-          <li>Webhook issues your TriSecure license token for this one-time purchase.</li>
-          <li>Success page shows the token and links under <code>/downloads/trisecure/</code>.</li>
-          <li>Cancel returns here with no charge.</li>
+          <li>Buy TriSecure opens Stripe&#8217;s hosted Checkout for this $29.99 one-time Price only (card data never touches this site).</li>
+          <li>Payment issues one sweep access key (website or in-app — same Price).</li>
+          <li>Activate the key in TriSecure, run the sweep, unlock results; the report is kept forever under your account on device.</li>
+          <li>Cancel returns here with no charge. Success page: <code>/products/trisecure-success.html</code>.</li>
         </ol>
       </div>
     </div>
@@ -132,38 +133,41 @@
 
 <script>
 (function () {
+  var cfg = window.TRISECURE_CHECKOUT || {};
   var params = new URLSearchParams(location.search);
-  var API = params.get("api") || localStorage.getItem("trisecureCheckoutApi") || "http://127.0.0.1:4242";
+  var API = params.get("api") || localStorage.getItem("trisecureCheckoutApi") || cfg.checkoutApiUrl || "";
+  var paymentLink = (cfg.paymentLinkUrl || "").trim();
   var msg = document.getElementById("checkout-msg");
   var amountEl = document.getElementById("display-amount");
+  var currencyEl = document.getElementById("currency-label");
   var modeEl = document.getElementById("stripe-mode");
   var buyBtn = document.getElementById("buy-trisecure");
+
+  amountEl.textContent = cfg.displayAmount || "$29.99";
+  currencyEl.textContent = cfg.currencyLabel || "CAD";
 
   if (params.get("canceled") === "1") {
     msg.hidden = false;
     msg.textContent = "Checkout canceled — no charge was made.";
   }
 
-  fetch(API + "/api/config")
-    .then(function (r) { return r.json(); })
-    .then(function (cfg) {
-      if (cfg.displayAmount) amountEl.textContent = cfg.displayAmount;
-      if (cfg.mode) modeEl.textContent = "(" + cfg.mode + " mode)";
-      if (!cfg.priceConfigured) {
-        msg.hidden = false;
-        msg.textContent = "Checkout API is up, but STRIPE_PRICE_ID_TOP_TIER is not set yet.";
-      }
-    })
-    .catch(function () {
-      modeEl.textContent = "(checkout API offline — start checkout/ server)";
-    });
-
-  buyBtn.addEventListener("click", function () {
+  function startCheckout() {
     buyBtn.disabled = true;
-    fetch(API + "/api/checkout/top-tier", {
+    // Prefer Payment Link (works on GitHub Pages without a Node server)
+    if (paymentLink) {
+      window.location.href = paymentLink;
+      return;
+    }
+    if (!API) {
+      msg.hidden = false;
+      msg.textContent = "Stripe Payment Link not configured yet. Set paymentLinkUrl in assets/trisecure-checkout-config.js (same $29.99 Price as in-app), or start checkout/ with STRIPE_PRICE_ID.";
+      buyBtn.disabled = false;
+      return;
+    }
+    fetch(API + "/api/checkout/trisecure", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({})
+      body: JSON.stringify({ source: "website" })
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
@@ -177,10 +181,32 @@
       })
       .catch(function () {
         msg.hidden = false;
-        msg.textContent = "Could not reach checkout API at " + API;
+        msg.textContent = "Could not reach checkout API at " + API + ". Prefer setting paymentLinkUrl for static hosting.";
         buyBtn.disabled = false;
       });
-  });
+  }
+
+  if (API) {
+    fetch(API + "/api/config")
+      .then(function (r) { return r.json(); })
+      .then(function (remote) {
+        if (remote.displayAmount) amountEl.textContent = remote.displayAmount;
+        if (remote.currencyLabel) currencyEl.textContent = remote.currencyLabel;
+        if (remote.mode) modeEl.textContent = "(" + remote.mode + " mode)";
+        if (remote.paymentLinkUrl && !paymentLink) paymentLink = remote.paymentLinkUrl;
+        if (!remote.priceConfigured && !paymentLink) {
+          msg.hidden = false;
+          msg.textContent = "Checkout API is up, but STRIPE_PRICE_ID is not set yet.";
+        }
+      })
+      .catch(function () {
+        if (!paymentLink) modeEl.textContent = "(optional checkout API offline — Payment Link preferred)";
+      });
+  } else if (!paymentLink) {
+    modeEl.textContent = "(awaiting Stripe Payment Link)";
+  }
+
+  buyBtn.addEventListener("click", startCheckout);
 })();
 </script>
 
