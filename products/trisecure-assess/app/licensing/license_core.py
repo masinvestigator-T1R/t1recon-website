@@ -1,5 +1,5 @@
 """
-Signed license tokens for TriSecure Assess.
+Purchase-code verification for TriSecure Assess.
 
 Offline validation: the app embeds a public key and verifies Ed25519
 signatures over a compact JSON license payload. Online activation against
@@ -97,7 +97,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
     try:
         parts = token.strip().split(".")
         if len(parts) != 2:
-            return LicenseInfo(status=LicenseStatus.TAMPERED, message="Malformed license token.")
+            return LicenseInfo(status=LicenseStatus.TAMPERED, message="That purchase code looks incomplete. Paste the whole code.")
         payload = _b64url_decode(parts[0])
         signature = _b64url_decode(parts[1])
         public_key.verify(signature, payload)
@@ -105,11 +105,11 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
     except (InvalidSignature, ValueError, json.JSONDecodeError, UnicodeDecodeError):
         return LicenseInfo(
             status=LicenseStatus.INVALID_SIGNATURE,
-            message="License signature could not be verified.",
+            message="That purchase code is not valid. Check your email and try again.",
         )
 
     if claims.get("product") != PRODUCT_ID:
-        return LicenseInfo(status=LicenseStatus.WRONG_PRODUCT, message="License is for a different product.")
+        return LicenseInfo(status=LicenseStatus.WRONG_PRODUCT, message="That code is for a different product.")
 
     expires = int(claims.get("exp", 0))
     if expires and now > expires:
@@ -120,7 +120,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
             issued_at=int(claims.get("iat", 0)),
             expires_at=expires,
             seats=int(claims.get("seats", 1)),
-            message="License has expired. Contact Tier 1 Recon for renewal.",
+            message="This purchase code has expired. Buy TriSecure again for a new scan.",
         )
 
     return LicenseInfo(
@@ -130,7 +130,7 @@ def verify_token(token: str, public_key: Ed25519PublicKey, now: Optional[int] = 
         issued_at=int(claims.get("iat", 0)),
         expires_at=expires,
         seats=int(claims.get("seats", 1)),
-        message="License active.",
+        message="Purchase unlocked.",
     )
 
 
@@ -152,11 +152,11 @@ class LicenseManager:
 
     def current(self) -> LicenseInfo:
         if not self.path.exists():
-            return LicenseInfo(status=LicenseStatus.MISSING, message="No license key installed.")
+            return LicenseInfo(status=LicenseStatus.MISSING, message="No purchase code yet.")
         try:
             token = self.path.read_text(encoding="utf-8").strip()
         except OSError:
-            return LicenseInfo(status=LicenseStatus.TAMPERED, message="Could not read license file.")
+            return LicenseInfo(status=LicenseStatus.TAMPERED, message="Could not read your saved purchase code.")
         return verify_token(token, self.public_key)
 
     def activate(self, token: str) -> LicenseInfo:

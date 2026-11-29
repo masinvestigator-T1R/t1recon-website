@@ -29,9 +29,9 @@
     }
   ],
   "flow": [
-    "Buy TriSecure on /trisecure.html (Stripe Checkout, one-time $29.99)",
-    "Webhook checkout.session.completed issues license token (one scan per purchase)",
-    "Success page shows token + links under /downloads/trisecure/",
-    "Customer activates token in TriSecure app"
+    "Buy TriSecure on /trisecure.html (Stripe Checkout, pay $29.99 once)",
+    "After payment: one scan unlocked; report is yours to keep forever",
+    "Success page shows purchase code + links under /downloads/trisecure/",
+    "Customer pastes purchase code in TriSecure app"
   ]
 }

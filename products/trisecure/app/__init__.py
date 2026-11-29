@@ -3,4 +3,4 @@
 __version__ = "1.0.0"
 __product__ = "TriSecure"
 __vendor__ = "Tier 1 Recon Corp"
-__tier__ = "top"
+__sku__ = "trisecure"

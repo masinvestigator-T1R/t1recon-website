@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TriSecure | Fraud awareness &amp; preventative assessment | Tier 1 Recon Corp</title>
-<meta name="description" content="TriSecure from Tier 1 Recon — spot fraud and hacking attempts, plus preventative data assessment software. One-time purchase, one scan per purchase. No subscriptions.">
+<meta name="description" content="TriSecure from Tier 1 Recon — learn to spot scams, then pay $29.99 once for one computer scan. See your results and keep them forever. No subscription.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,15 +33,15 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">Tier 1 Recon &middot; Defensive software</p>
+      <p class="eyebrow">Tier 1 Recon &middot; Simple security tools</p>
       <h1>TriSecure</h1>
-      <p class="sub">Defensive software from Tier 1 Recon: learn to spot fraud, phishing, social engineering, and hacking attempts — and run a local preventative data assessment on systems you own. Recognition and hardening only. No offensive tooling.</p>
+      <p class="sub">Learn how to spot scams and fake messages. Then check a computer you own for common weak spots. Pay once. Get one scan. See your results. Keep them forever.</p>
       <div class="btns" style="margin-top:28px">
         <button type="button" class="btn btn-primary" id="buy-trisecure">Buy TriSecure</button>
         <a class="btn btn-secondary" href="#includes">What&#8217;s included</a>
       </div>
-      <p class="small" id="price-display" style="margin-top:16px">Amount: <span id="display-amount">$29.99</span> <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
-      <p class="small" style="margin-top:8px">One-time purchase of $29.99. One scan per purchase. No subscriptions and no multiple tiers.</p>
+      <p class="small" id="price-display" style="margin-top:16px">Price: <span id="display-amount">$29.99</span> <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
+      <p class="small" style="margin-top:8px">Pay $29.99 once. Get one scan. No monthly plan. No extra tiers.</p>
       <p class="small" id="checkout-msg" hidden></p>
     </div>
   </section>
@@ -50,16 +50,16 @@
     <div class="wrap two-col">
       <div>
         <p class="eyebrow">Included</p>
-        <h2>Awareness trainer + courseware</h2>
+        <h2>Lessons that teach you to spot scams</h2>
       </div>
       <div class="prose">
         <ul class="checks" style="grid-template-columns:1fr">
-          <li>Interactive TriSecure trainer (Linux GUI + CLI) with recognition scenarios</li>
-          <li>Offline courseware (<code>TriSecure-courseware.zip</code>)</li>
-          <li>Modules: phishing, social engineering, fake logins, payment scams, account-takeover signs, everyday hygiene</li>
-          <li>Signed license after Stripe Checkout (one-time purchase)</li>
+          <li>A simple trainer app (Linux) with practice examples</li>
+          <li>Offline lessons you can keep (<code>TriSecure-courseware.zip</code>)</li>
+          <li>Covers fake emails, fake login pages, payment scams, and account-takeover warning signs</li>
+          <li>Pay $29.99 once — get one computer scan; your report is yours to keep forever</li>
         </ul>
-        <p style="margin-top:20px"><a class="link" href="downloads/trisecure/">Download packages</a> (after purchase) · <a class="link" href="products/trisecure-success.html">Success / license page</a></p>
+        <p style="margin-top:20px"><a class="link" href="downloads/trisecure/">Download after you buy</a> · <a class="link" href="products/trisecure-success.html">After-payment page</a></p>
       </div>
     </div>
   </section>
@@ -68,12 +68,12 @@
     <div class="wrap two-col">
       <div>
         <p class="eyebrow">Also included</p>
-        <h2>Preventative data assessment</h2>
+        <h2>One computer scan</h2>
       </div>
       <div class="prose">
-        <p>TriSecure Assess is the local posture scanner: inventories systems you own or administer and lists hardening actions. Scans stay on your device.</p>
-        <p>Each TriSecure purchase includes <strong style="font-weight:600">one scan</strong>. There are no subscriptions and no multiple product tiers — buy again only if you need another scan.</p>
-        <p><a class="link" href="products/trisecure-assess.html">preventative data assessment software</a> — product page and downloads.</p>
+        <p>TriSecure Assess checks a computer you own and shows plain-language tips to make it safer. The scan stays on your device.</p>
+        <p>Your $29.99 purchase includes <strong style="font-weight:600">one scan</strong>. See the results. Keep the report forever. Buy again only if you want another scan.</p>
+        <p><a class="link" href="products/trisecure-assess.html">Computer scan product page</a> — details and downloads.</p>
       </div>
     </div>
   </section>
@@ -81,15 +81,15 @@
   <section class="block">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Checkout</p>
-        <h2>How purchase works</h2>
+        <p class="eyebrow">Buying</p>
+        <h2>How it works</h2>
       </div>
       <div class="prose">
         <ol>
-          <li>Buy TriSecure opens Stripe&#8217;s hosted Checkout (card data never touches this site).</li>
-          <li>Webhook issues your TriSecure license token for this one-time purchase.</li>
-          <li>Success page shows the token and links under <code>/downloads/trisecure/</code>.</li>
-          <li>Cancel returns here with no charge.</li>
+          <li>Click Buy TriSecure. Stripe takes your payment (your card details never touch this website).</li>
+          <li>Pay $29.99 once. That unlocks one scan. Your report is yours to keep forever.</li>
+          <li>The next page shows your purchase code and download links.</li>
+          <li>If you cancel, you are not charged.</li>
         </ol>
       </div>
     </div>
@@ -151,16 +151,16 @@
       if (cfg.mode) modeEl.textContent = "(" + cfg.mode + " mode)";
       if (!cfg.priceConfigured) {
         msg.hidden = false;
-        msg.textContent = "Checkout API is up, but STRIPE_PRICE_ID_TOP_TIER is not set yet.";
+        msg.textContent = "Payments are almost ready — the TriSecure price is not set on the server yet.";
       }
     })
     .catch(function () {
-      modeEl.textContent = "(checkout API offline — start checkout/ server)";
+      modeEl.textContent = "(payment server offline)";
     });
 
   buyBtn.addEventListener("click", function () {
     buyBtn.disabled = true;
-    fetch(API + "/api/checkout/top-tier", {
+    fetch(API + "/api/checkout/trisecure", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({})
@@ -172,12 +172,12 @@
           return;
         }
         msg.hidden = false;
-        msg.textContent = (res.j && res.j.message) || "Could not start Checkout. Check Stripe env configuration.";
+        msg.textContent = (res.j && res.j.message) || "Could not start payment. Please try again.";
         buyBtn.disabled = false;
       })
       .catch(function () {
         msg.hidden = false;
-        msg.textContent = "Could not reach checkout API at " + API;
+        msg.textContent = "Could not reach the payment server at " + API;
         buyBtn.disabled = false;
       });
   });

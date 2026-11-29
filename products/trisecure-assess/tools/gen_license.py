@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue a signed TriSecure Assess license token (ops / demo). No pricing embedded."""
+"""Issue a TriSecure Assess purchase code (ops / demo). No pricing embedded."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from app.licensing.license_core import PRODUCT_ID, sign_license  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sign a TriSecure Assess license token")
+    parser = argparse.ArgumentParser(description="Issue a TriSecure Assess purchase code")
     parser.add_argument("--private-key", required=True, help="Path to PEM private key")
     parser.add_argument("--label", default="Customer", help="Customer label (non-secret)")
     parser.add_argument("--days", type=int, default=365, help="Validity period in days")

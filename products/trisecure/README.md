@@ -1,14 +1,14 @@
 # TriSecure
 
-Defensive awareness program from Tier 1 Recon: teaches people to **spot fraud, phishing, social engineering, and common hacking attempts** — recognition and prevention only.
+Simple lessons from Tier 1 Recon that teach people to **spot scams and fake messages**.
 
-**Purchase model:** one-time purchase **$29.99**; one preventative assessment scan per purchase; no subscriptions; no multiple tiers. Checkout CTA: **Buy TriSecure**.
+**Buy once:** **$29.99**. Get one computer scan. See results. Keep the report forever. No monthly plan. Checkout button: **Buy TriSecure**.
 
 ## Includes
 
-- Interactive trainer (Linux GUI + CLI)
-- Offline courseware (`TriSecure-courseware.zip` / `content/lessons.json`)
-- Signed license activation after Stripe Checkout
+- Trainer app (Linux)
+- Offline lessons (`TriSecure-courseware.zip` / `content/lessons.json`)
+- After Stripe payment: one scan unlocked; report is yours to keep
 
 ## Build
 

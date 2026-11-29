@@ -1,6 +1,6 @@
 # TriSecure download packages
 
-One-time purchase **$29.99**. One scan per purchase. No subscriptions or multiple tiers.
+Pay **$29.99** once. Get one scan. See results. Keep them forever. No monthly plan.
 
 | Package | Description |
 |---------|-------------|

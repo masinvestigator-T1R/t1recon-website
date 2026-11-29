@@ -1,5 +1,5 @@
 /**
- * Issue TriSecure license tokens (Ed25519) for Stripe fulfillment.
+ * Issue TriSecure purchase codes for Stripe fulfillment.
  * Uses Node crypto — private key from TRISECURE_LICENSE_PRIVATE_KEY_PATH.
  */
 const crypto = require("crypto");
@@ -42,7 +42,6 @@ function issueLicense(opts = {}) {
     lid: opts.orderId || randomUUID(),
     product: PRODUCT_ID,
     seats: opts.seats ?? 1,
-    tier: "top",
   };
   // Stable key order for signing (match Python sort_keys)
   const ordered = {};
@@ -57,7 +56,6 @@ function issueLicense(opts = {}) {
     product: PRODUCT_ID,
     expires_at: claims.exp,
     download_url: "/downloads/trisecure/",
-    tier: "top",
   };
 }
 

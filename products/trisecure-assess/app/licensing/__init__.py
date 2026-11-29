@@ -1,4 +1,4 @@
-"""Offline-capable signed license validation for TriSecure Assess."""
+"""Offline-capable purchase-code validation for TriSecure Assess."""
 
 from .license_core import LicenseManager, LicenseStatus, LicenseInfo
 

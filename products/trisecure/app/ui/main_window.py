@@ -15,7 +15,7 @@ from .theme import COLORS, FONTS
 class TriSecureApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"{__product__} — Top Tier Fraud Awareness")
+        self.title(f"{__product__} — Fraud Awareness")
         self.geometry("980x720")
         self.minsize(860, 620)
         self.configure(bg=COLORS["bg"])
@@ -65,7 +65,7 @@ class TriSecureApp(tk.Tk):
         outer.pack(fill="both", expand=True, padx=28, pady=22)
 
         ttk.Label(outer, text="TRISECURE", style="Accent.TLabel").pack(anchor="w")
-        ttk.Label(outer, text="Top Tier — Spot fraud & hacking attempts", style="Head.TLabel").pack(
+        ttk.Label(outer, text="TriSecure — Spot fraud & hacking attempts", style="Head.TLabel").pack(
             anchor="w", pady=(4, 0)
         )
         ttk.Label(
@@ -102,7 +102,7 @@ class TriSecureApp(tk.Tk):
         btns = ttk.Frame(inner_l, style="Card.TFrame")
         btns.pack(fill="x", pady=(10, 0))
         ttk.Button(btns, text="Start lesson", style="Accent.TButton", command=self._start_lesson).pack(fill="x")
-        ttk.Button(btns, text="Activate license", style="Ghost.TButton", command=self._activate).pack(
+        ttk.Button(btns, text="Enter purchase code", style="Ghost.TButton", command=self._activate).pack(
             fill="x", pady=(8, 0)
         )
 
@@ -151,11 +151,11 @@ class TriSecureApp(tk.Tk):
     def _status_license(self) -> None:
         lic = self.license_mgr.current()
         if lic.ok:
-            self.status_var.set(f"License active — {lic.customer_label or lic.license_id}")
+            self.status_var.set(f"Purchase unlocked — {lic.customer_label or lic.license_id}")
         elif lic.status == LicenseStatus.MISSING:
-            self.status_var.set("Demo mode — activate your TriSecure license after purchase.")
+            self.status_var.set("Try it free — after you pay $29.99, enter your purchase code for one scan.")
         else:
-            self.status_var.set(f"License: {lic.message}")
+            self.status_var.set(lic.message)
 
     def _on_select(self, _evt=None) -> None:
         sel = self.tree.selection()
@@ -238,27 +238,33 @@ class TriSecureApp(tk.Tk):
 
     def _activate(self) -> None:
         win = tk.Toplevel(self)
-        win.title("Activate TriSecure")
+        win.title("Enter purchase code")
         win.configure(bg=COLORS["bg"])
-        win.geometry("560x220")
+        win.geometry("560x240")
         win.transient(self)
         win.grab_set()
-        ttk.Label(win, text="Paste your TriSecure license token", style="Head.TLabel").pack(
+        ttk.Label(win, text="Paste the code from your purchase email", style="Head.TLabel").pack(
             anchor="w", padx=20, pady=(20, 8)
         )
+        ttk.Label(
+            win,
+            text="Pay $29.99 once. Get one scan. See results. Keep them forever.",
+            style="Sub.TLabel",
+            wraplength=500,
+        ).pack(anchor="w", padx=20)
         text = tk.Text(win, height=4, bg=COLORS["bg2"], fg=COLORS["white"], insertbackground=COLORS["white"], relief="flat")
         text.pack(fill="x", padx=20, pady=8)
 
         def submit() -> None:
             info = self.license_mgr.activate(text.get("1.0", "end").strip())
             if info.ok:
-                messagebox.showinfo("Activated", info.message)
+                messagebox.showinfo("Unlocked", "You are all set. Your one scan is ready.")
                 self._status_license()
                 win.destroy()
             else:
-                messagebox.showerror("Activation failed", info.message)
+                messagebox.showerror("Could not unlock", info.message)
 
-        ttk.Button(win, text="Activate", style="Accent.TButton", command=submit).pack(anchor="e", padx=20, pady=12)
+        ttk.Button(win, text="Unlock", style="Accent.TButton", command=submit).pack(anchor="e", padx=20, pady=12)
 
 
 def run_app() -> None:

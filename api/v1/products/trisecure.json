@@ -7,19 +7,21 @@
   "subscriptions": false,
   "multiple_tiers": false,
   "flagship": true,
-  "short_name": "fraud and hacking-attempt awareness training",
+  "short_name": "scam awareness lessons plus one computer scan",
   "vendor": "Tier 1 Recon Corp",
   "version": "1.0.0",
-  "description": "Defensive education program: interactive trainer and courseware that teach recognition of phishing, social engineering, credential traps, payment scams, and account-takeover warning signs. One-time purchase; one preventative assessment scan per purchase. No subscriptions or multiple tiers. Not offensive tooling.",
+  "description": "Pay $29.99 once. Get one computer scan. See results. Keep them forever. Also includes simple lessons to spot scams. No monthly plan. Not hacking software.",
   "pricing": {
     "status": "stripe_price_id",
-    "env": "STRIPE_PRICE_ID_TOP_TIER",
-    "display_env": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
+    "env": "STRIPE_PRICE_ID_TRISECURE",
+    "env_legacy": "STRIPE_PRICE_ID_TOP_TIER",
+    "display_env": "STRIPE_TRISECURE_DISPLAY_AMOUNT",
+    "display_env_legacy": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
     "display_amount": "$29.99",
-    "note": "One-time purchase $29.99; one scan per purchase; no subscriptions or multiple tiers. Stripe Price ID via STRIPE_PRICE_ID_TOP_TIER (env). Site/API default display is $29.99; override with STRIPE_TOP_TIER_DISPLAY_AMOUNT if needed."
+    "note": "Pay $29.99 once; one scan; keep the report forever. Stripe Price ID via STRIPE_PRICE_ID_TRISECURE (legacy STRIPE_PRICE_ID_TOP_TIER still accepted)."
   },
   "checkout": {
-    "create_session": "/api/checkout/top-tier",
+    "create_session": "/api/checkout/trisecure",
     "webhook": "/api/webhooks/stripe",
     "success_page": "/products/trisecure-success.html",
     "cancel_page": "/trisecure.html?canceled=1",
