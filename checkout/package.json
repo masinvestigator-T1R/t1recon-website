@@ -2,7 +2,7 @@
   "name": "trisecure-checkout",
   "version": "1.0.0",
   "private": true,
-  "description": "Stripe Checkout + webhook fulfillment for TriSecure Top Tier",
+  "description": "Stripe Checkout + webhook fulfillment for TriSecure (one-time purchase)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

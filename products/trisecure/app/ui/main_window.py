@@ -153,7 +153,7 @@ class TriSecureApp(tk.Tk):
         if lic.ok:
             self.status_var.set(f"License active — {lic.customer_label or lic.license_id}")
         elif lic.status == LicenseStatus.MISSING:
-            self.status_var.set("Demo mode — activate your TriSecure Top Tier license after purchase.")
+            self.status_var.set("Demo mode — activate your TriSecure license after purchase.")
         else:
             self.status_var.set(f"License: {lic.message}")
 

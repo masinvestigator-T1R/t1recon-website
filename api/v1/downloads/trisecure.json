@@ -1,6 +1,9 @@
 {
   "product": "trisecure",
-  "tier": "top",
+  "purchase_model": "one_time",
+  "scans_per_purchase": 1,
+  "subscriptions": false,
+  "multiple_tiers": false,
   "version": "1.0.0",
   "packages": [
     {
@@ -25,8 +28,8 @@
     }
   ],
   "flow": [
-    "Buy Top Tier on /products/trisecure.html (Stripe Checkout)",
-    "Webhook checkout.session.completed issues license token",
+    "Buy TriSecure on /trisecure.html (Stripe Checkout, one-time purchase)",
+    "Webhook checkout.session.completed issues license token (one scan per purchase)",
     "Success page shows token + links under /downloads/trisecure/",
     "Customer activates token in TriSecure app"
   ]
