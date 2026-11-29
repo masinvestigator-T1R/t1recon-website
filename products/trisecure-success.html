@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriSecure purchase success | Tier 1 Recon Corp</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap head-inner">
+    <a href="../index.html" class="brand" aria-label="Tier 1 Recon, home"><img src="../assets/logo.png" alt="Tier 1 Recon, Investigative Solutions" width="1019" height="430"></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../rates.html">Rates</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../licensing.html">Licensing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">TriSecure Top Tier</p>
+      <h1>Payment received</h1>
+      <p class="sub">Your license is being issued. Download the trainer packages below once your token appears.</p>
+    </div>
+  </section>
+  <section class="block light">
+    <div class="wrap prose">
+      <p id="status">Confirming fulfillment…</p>
+      <pre id="token" style="display:none;white-space:pre-wrap;background:#fff;border:1px solid var(--light-line);padding:16px;color:var(--ink);font-size:.9rem"></pre>
+      <ul>
+        <li><a class="link" href="../downloads/trisecure/TriSecure-linux-x86_64">TriSecure-linux-x86_64</a> (GUI trainer)</li>
+        <li><a class="link" href="../downloads/trisecure/TriSecure-cli-linux-x86_64">TriSecure-cli-linux-x86_64</a> (CLI)</li>
+        <li><a class="link" href="../downloads/trisecure/TriSecure-courseware.zip">TriSecure-courseware.zip</a></li>
+        <li><a class="link" href="../downloads/trisecure/SHA256SUMS.txt">SHA256SUMS.txt</a></li>
+      </ul>
+      <p><a class="link" href="trisecure.html">Back to TriSecure</a></p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var API = new URLSearchParams(location.search).get("api") || localStorage.getItem("trisecureCheckoutApi") || "http://127.0.0.1:4242";
+  var sid = new URLSearchParams(location.search).get("session_id");
+  var status = document.getElementById("status");
+  var tokenEl = document.getElementById("token");
+  if (!sid) {
+    status.textContent = "Missing session_id — open this page from Stripe success redirect.";
+    return;
+  }
+  function poll(n) {
+    fetch(API + "/api/fulfillment/" + encodeURIComponent(sid))
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.token) {
+          status.textContent = "License ready (id " + res.j.license_id + "). Paste this token into TriSecure → Activate license:";
+          tokenEl.style.display = "block";
+          tokenEl.textContent = res.j.token;
+          return;
+        }
+        if (n < 15) {
+          status.textContent = "Waiting for webhook fulfillment… (" + (n + 1) + ")";
+          setTimeout(function () { poll(n + 1); }, 1500);
+        } else {
+          status.textContent = "Fulfillment not ready yet. If payment succeeded, contact support with session " + sid;
+        }
+      })
+      .catch(function () {
+        if (n < 15) setTimeout(function () { poll(n + 1); }, 1500);
+        else status.textContent = "Could not reach fulfillment API.";
+      });
+  }
+  poll(0);
+})();
+</script>
+</body>
+</html>

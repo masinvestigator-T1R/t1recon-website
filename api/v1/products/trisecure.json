@@ -1,0 +1,40 @@
+{
+  "id": "trisecure",
+  "slug": "trisecure",
+  "name": "TriSecure",
+  "tier": "top",
+  "flagship": true,
+  "short_name": "fraud and hacking-attempt awareness training",
+  "vendor": "Tier 1 Recon Corp",
+  "version": "1.0.0",
+  "description": "Flagship defensive education program: interactive trainer and courseware that teach recognition of phishing, social engineering, credential traps, payment scams, and account-takeover warning signs. Not offensive tooling.",
+  "pricing": {
+    "status": "stripe_price_id",
+    "env": "STRIPE_PRICE_ID_TOP_TIER",
+    "display_env": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
+    "note": "Amount is configured in Stripe; optional runtime display via env. No permanent marketing price in committed HTML."
+  },
+  "checkout": {
+    "create_session": "/api/checkout/top-tier",
+    "webhook": "/api/webhooks/stripe",
+    "success_page": "/products/trisecure-success.html",
+    "cancel_page": "/products/trisecure.html?canceled=1"
+  },
+  "download": {
+    "endpoint": "/api/v1/downloads/trisecure",
+    "public_page": "/products/trisecure.html",
+    "package_dir": "/downloads/trisecure/",
+    "checksums": "/downloads/trisecure/SHA256SUMS.txt"
+  },
+  "license": {
+    "product_id": "trisecure",
+    "issue_endpoint": "/api/v1/licenses/issue",
+    "token_alg": "ed25519",
+    "offline_capable": true
+  },
+  "platforms": [
+    {"os": "linux", "arch": "x86_64", "package": "TriSecure-linux-x86_64", "variant": "gui-trainer"},
+    {"os": "linux", "arch": "x86_64", "package": "TriSecure-cli-linux-x86_64", "variant": "cli-trainer"},
+    {"os": "any", "package": "TriSecure-courseware.zip", "variant": "courseware"}
+  ]
+}

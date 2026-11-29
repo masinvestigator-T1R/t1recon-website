@@ -1,0 +1,14 @@
+TriSecure Assess Privacy Notice
+
+TriSecure Assess performs a local preventative data assessment on systems you own or administer.
+
+What we collect locally for the report:
+- Anonymized risk categories and recommended hardening actions
+- OS/platform string and a one-way hostname fingerprint (not the raw hostname in default exports)
+
+What we never collect:
+- Passwords, private keys, cookies, message contents
+- Full filesystem inventories or file payloads
+- Personal documents
+
+Scans stay on your device. Export is optional and under your control.

@@ -1,0 +1,33 @@
+{
+  "product": "trisecure",
+  "tier": "top",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "id": "linux-gui",
+      "filename": "TriSecure-linux-x86_64",
+      "path": "/downloads/trisecure/TriSecure-linux-x86_64"
+    },
+    {
+      "id": "linux-cli",
+      "filename": "TriSecure-cli-linux-x86_64",
+      "path": "/downloads/trisecure/TriSecure-cli-linux-x86_64"
+    },
+    {
+      "id": "courseware",
+      "filename": "TriSecure-courseware.zip",
+      "path": "/downloads/trisecure/TriSecure-courseware.zip"
+    },
+    {
+      "id": "checksums",
+      "filename": "SHA256SUMS.txt",
+      "path": "/downloads/trisecure/SHA256SUMS.txt"
+    }
+  ],
+  "flow": [
+    "Buy Top Tier on /products/trisecure.html (Stripe Checkout)",
+    "Webhook checkout.session.completed issues license token",
+    "Success page shows token + links under /downloads/trisecure/",
+    "Customer activates token in TriSecure app"
+  ]
+}
