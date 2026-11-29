@@ -1,4 +1,6 @@
-# TriSecure download packages (Top Tier)
+# TriSecure download packages
+
+One-time purchase product. One scan per purchase. No subscriptions or multiple tiers.
 
 | Package | Description |
 |---------|-------------|

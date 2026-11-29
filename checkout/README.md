@@ -1,6 +1,6 @@
 # TriSecure Stripe Checkout
 
-Hosted Stripe Checkout for **TriSecure Top Tier** (fraud-awareness trainer).
+Hosted Stripe Checkout for **TriSecure** (fraud-awareness trainer). One-time purchase only; one scan per purchase; no subscriptions or multiple tiers.
 
 ## Quick start (test mode)
 
@@ -8,7 +8,7 @@ Hosted Stripe Checkout for **TriSecure Top Tier** (fraud-awareness trainer).
 cd checkout
 cp .env.example .env
 # Fill STRIPE_SECRET_KEY=sk_test_…  STRIPE_PUBLISHABLE_KEY=pk_test_…
-# STRIPE_WEBHOOK_SECRET=whsec_…  STRIPE_PRICE_ID_TOP_TIER=price_…
+# STRIPE_WEBHOOK_SECRET=whsec_…  STRIPE_PRICE_ID_TOP_TIER=price_…  (one-time Price)
 npm install
 npm start
 ```
@@ -25,11 +25,11 @@ Serve the static site (another terminal):
 cd .. && python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/products/trisecure.html` → **Buy Top Tier**.
+Open `http://127.0.0.1:8000/trisecure.html` → **Buy TriSecure**.
 
 ## Live mode
 
-Replace test keys with `sk_live_…` / `pk_live_…`, set `STRIPE_MODE=live`, create a live Price, and point the webhook endpoint at your deployed `/api/webhooks/stripe`.
+Replace test keys with `sk_live_…` / `pk_live_…`, set `STRIPE_MODE=live`, create a live one-time Price, and point the webhook endpoint at your deployed `/api/webhooks/stripe`.
 
 ## Payouts
 

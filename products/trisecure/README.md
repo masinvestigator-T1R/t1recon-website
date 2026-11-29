@@ -1,6 +1,8 @@
-# TriSecure (Top Tier)
+# TriSecure
 
-Flagship defensive awareness program from Tier 1 Recon: teaches people to **spot fraud, phishing, social engineering, and common hacking attempts** — recognition and prevention only.
+Defensive awareness program from Tier 1 Recon: teaches people to **spot fraud, phishing, social engineering, and common hacking attempts** — recognition and prevention only.
+
+**Purchase model:** one-time purchase only; one preventative assessment scan per purchase; no subscriptions; no multiple tiers. Checkout CTA: **Buy TriSecure**.
 
 ## Includes
 

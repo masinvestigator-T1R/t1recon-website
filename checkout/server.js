@@ -1,9 +1,10 @@
 /**
- * TriSecure Top Tier — Stripe Checkout API
+ * TriSecure — Stripe Checkout API (one-time purchase; no subscriptions)
  *
  * Endpoints:
  *   GET  /api/config              — publishable key + display amount (no secrets)
  *   POST /api/checkout/top-tier   — create Checkout Session for STRIPE_PRICE_ID_TOP_TIER
+ *                                    (route/env names kept for compatibility)
  *   POST /api/webhooks/stripe     — checkout.session.completed → license + download record
  *   GET  /api/fulfillment/:id     — fetch fulfillment stub by session id (success page)
  *
@@ -55,7 +56,7 @@ app.post(
       const session = event.data.object;
       try {
         const record = fulfillCheckoutSession(session);
-        console.log("Fulfilled TriSecure Top Tier:", session.id, record.license.license_id);
+        console.log("Fulfilled TriSecure:", session.id, record.license.license_id);
       } catch (err) {
         console.error("Fulfillment failed:", err);
         return res.status(500).json({ error: "fulfillment_failed" });

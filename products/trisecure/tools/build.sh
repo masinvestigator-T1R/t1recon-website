@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build TriSecure Top Tier distributables (Linux GUI + CLI trainer + courseware zip).
+# Build TriSecure distributables (Linux GUI + CLI trainer + courseware zip).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -33,7 +33,7 @@ rm -f dist/release/TriSecure-courseware.zip
 (
   cd content
   printf '%s\n' \
-    'TriSecure Top Tier — defensive fraud awareness courseware' \
+    'TriSecure — defensive fraud awareness courseware' \
     '' \
     'Recognition and prevention only. No offensive tooling.' \
     'Open lessons.json or use the TriSecure app/CLI trainer.' \

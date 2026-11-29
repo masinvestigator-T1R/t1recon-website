@@ -2,27 +2,31 @@
   "id": "trisecure",
   "slug": "trisecure",
   "name": "TriSecure",
-  "tier": "top",
+  "purchase_model": "one_time",
+  "scans_per_purchase": 1,
+  "subscriptions": false,
+  "multiple_tiers": false,
   "flagship": true,
   "short_name": "fraud and hacking-attempt awareness training",
   "vendor": "Tier 1 Recon Corp",
   "version": "1.0.0",
-  "description": "Flagship defensive education program: interactive trainer and courseware that teach recognition of phishing, social engineering, credential traps, payment scams, and account-takeover warning signs. Not offensive tooling.",
+  "description": "Defensive education program: interactive trainer and courseware that teach recognition of phishing, social engineering, credential traps, payment scams, and account-takeover warning signs. One-time purchase; one preventative assessment scan per purchase. No subscriptions or multiple tiers. Not offensive tooling.",
   "pricing": {
     "status": "stripe_price_id",
     "env": "STRIPE_PRICE_ID_TOP_TIER",
     "display_env": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
-    "note": "Amount is configured in Stripe; optional runtime display via env. No permanent marketing price in committed HTML."
+    "note": "Amount is configured in Stripe as a one-time price; optional runtime display via env. No permanent marketing price in committed HTML. No subscriptions."
   },
   "checkout": {
     "create_session": "/api/checkout/top-tier",
     "webhook": "/api/webhooks/stripe",
     "success_page": "/products/trisecure-success.html",
-    "cancel_page": "/products/trisecure.html?canceled=1"
+    "cancel_page": "/trisecure.html?canceled=1",
+    "cta_label": "Buy TriSecure"
   },
   "download": {
     "endpoint": "/api/v1/downloads/trisecure",
-    "public_page": "/products/trisecure.html",
+    "public_page": "/trisecure.html",
     "package_dir": "/downloads/trisecure/",
     "checksums": "/downloads/trisecure/SHA256SUMS.txt"
   },
