@@ -1,0 +1,43 @@
+{
+  "id": "the-artifact",
+  "slug": "the-artifact",
+  "name": "The Artifact",
+  "short_name": "preventative data assessment software",
+  "vendor": "Tier 1 Recon Corp",
+  "version": "1.0.0",
+  "description": "Secure, tri-secure preventative data assessment for Linux. Local scan of systems you own or administer; risk categories and recommended hardening actions only. No passwords or personal file contents collected.",
+  "category": "preventative-security",
+  "branding": {
+    "secure": true,
+    "tri_secure": true,
+    "linux": true,
+    "tri_secure_cli": true
+  },
+  "pricing": {
+    "status": "undetermined",
+    "note": "Pricing is intentionally omitted. Tier 1 Recon will set commercial terms later."
+  },
+  "download": {
+    "endpoint": "/api/v1/downloads/the-artifact",
+    "public_page": "/products/the-artifact.html",
+    "artifact_dir": "/downloads/the-artifact/",
+    "checksums": "/downloads/the-artifact/SHA256SUMS.txt"
+  },
+  "license": {
+    "product_id": "the-artifact",
+    "activation_endpoint": "/api/v1/licenses/activate",
+    "validate_endpoint": "/api/v1/licenses/validate",
+    "issue_endpoint": "/api/v1/licenses/issue",
+    "token_alg": "ed25519",
+    "offline_capable": true
+  },
+  "platforms": [
+    {"os": "linux", "arch": "x86_64", "artifact": "TheArtifact-linux-x86_64", "variant": "secure-gui"},
+    {"os": "linux", "arch": "x86_64", "artifact": "TheArtifact-tri-secure-cli-linux-x86_64", "variant": "tri-secure-cli"}
+  ],
+  "privacy": {
+    "local_only_scan": true,
+    "collects_secrets": false,
+    "report_contents": "risk categories and recommended actions only"
+  }
+}

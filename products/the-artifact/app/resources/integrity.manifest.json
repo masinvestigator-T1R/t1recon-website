@@ -1,0 +1,7 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README_RESOURCES.txt": "97d8eb376e868a157f73d2869cd5cdb6612101b7917298708cdeafeb35ff97b5",
+    "privacy.txt": "9fa888a444136bfef21a450387aa3ebe2e57362412d513bd136f1a643ba0ba21"
+  }
+}

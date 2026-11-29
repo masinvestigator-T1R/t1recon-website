@@ -1,2 +1,0 @@
-71310799f968674dfbd8ee68005aaf19384300b1ca82c79a0aae06775fffddd8  MaxamGuard-linux-x86_64
-9ce5807db67aa5bc79091ee77e9b5d1a773c3c497e76a5dc8fd59e122a329ef0  MaxamGuard-cli-linux-x86_64
