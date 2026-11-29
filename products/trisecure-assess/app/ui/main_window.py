@@ -110,7 +110,7 @@ class AssessApp(tk.Tk):
             wraplength=900,
         ).pack(anchor="w", pady=(10, 16))
 
-        self.status_var = tk.StringVar(value="Checking integrity and license…")
+        self.status_var = tk.StringVar(value="Checking the app…")
         ttk.Label(outer, textvariable=self.status_var, style="Sub.TLabel").pack(anchor="w", pady=(0, 12))
 
         # Modules card
@@ -132,7 +132,7 @@ class AssessApp(tk.Tk):
         actions.pack(fill="x", pady=(4, 10))
         self.scan_btn = ttk.Button(actions, text="Start local scan", style="Accent.TButton", command=self._start_scan)
         self.scan_btn.pack(side="left")
-        ttk.Button(actions, text="Activate license", style="Ghost.TButton", command=self._activate_dialog).pack(
+        ttk.Button(actions, text="Enter purchase code", style="Ghost.TButton", command=self._activate_dialog).pack(
             side="left", padx=(10, 0)
         )
         ttk.Button(actions, text="Export report", style="Ghost.TButton", command=self._export).pack(side="left", padx=(10, 0))
@@ -173,23 +173,23 @@ class AssessApp(tk.Tk):
         if not integrity.ok:
             self.status_var.set(f"Integrity check failed: {integrity.message}")
             messagebox.showerror(
-                "Integrity check failed",
-                "Bundled files do not match the signed manifest.\n"
-                "Re-download TriSecure Assess from the official Tier 1 Recon site.",
+                "App check failed",
+                "Some app files look wrong.\n"
+                "Please download TriSecure Assess again from the Tier 1 Recon website.",
             )
             self.scan_btn.configure(state="disabled")
             return
 
         lic = self.license_mgr.current()
         if lic.ok:
-            label = lic.customer_label or lic.license_id or "licensed"
-            self.status_var.set(f"Integrity OK ({integrity.checked} files). License active — {label}.")
+            label = lic.customer_label or lic.license_id or "ok"
+            self.status_var.set(f"App OK. Purchase unlocked — {label}.")
         elif lic.status == LicenseStatus.MISSING:
             self.status_var.set(
-                f"Integrity OK ({integrity.checked} files). Demo mode — activate a license key for full use."
+                "App OK. Try it free — after you pay $29.99, enter your purchase code for one scan."
             )
         else:
-            self.status_var.set(f"Integrity OK. License issue: {lic.message}")
+            self.status_var.set(f"App OK. {lic.message}")
 
     def _selected_modules(self) -> Set[str]:
         return {k for k, v in self._module_vars.items() if v.get()}
@@ -261,18 +261,18 @@ class AssessApp(tk.Tk):
 
     def _activate_dialog(self) -> None:
         win = tk.Toplevel(self)
-        win.title("Activate license")
+        win.title("Enter purchase code")
         win.configure(bg=COLORS["bg"])
         win.geometry("560x240")
         win.transient(self)
         win.grab_set()
 
-        ttk.Label(win, text="Enter your TriSecure Assess license key", style="Head.TLabel").pack(
+        ttk.Label(win, text="Paste the code from your purchase email", style="Head.TLabel").pack(
             anchor="w", padx=20, pady=(20, 8)
-        )  # product display name
+        )
         ttk.Label(
             win,
-            text="Paste the signed license token from your purchase email or the Tier 1 Recon download portal.",
+            text="Pay $29.99 once. Get one scan. See results. Keep them forever.",
             style="Sub.TLabel",
             wraplength=500,
         ).pack(anchor="w", padx=20)
@@ -284,13 +284,13 @@ class AssessApp(tk.Tk):
             token = text.get("1.0", "end").strip()
             info = self.license_mgr.activate(token)
             if info.ok:
-                messagebox.showinfo("Activated", f"License active.\n{info.message}")
-                self.status_var.set(f"License active — {info.customer_label or info.license_id}")
+                messagebox.showinfo("Unlocked", "You are all set. Your one scan is ready.")
+                self.status_var.set(f"Purchase unlocked — {info.customer_label or info.license_id}")
                 win.destroy()
             else:
-                messagebox.showerror("Activation failed", info.message)
+                messagebox.showerror("Could not unlock", info.message)
 
-        ttk.Button(win, text="Activate", style="Accent.TButton", command=submit).pack(anchor="e", padx=20, pady=(0, 16))
+        ttk.Button(win, text="Unlock", style="Accent.TButton", command=submit).pack(anchor="e", padx=20, pady=(0, 16))
 
     def _export(self) -> None:
         if not self.scan_result:
@@ -313,13 +313,13 @@ class AssessApp(tk.Tk):
     def _privacy(self) -> None:
         messagebox.showinfo(
             "Privacy",
-            "TriSecure Assess is preventative software for systems you own or administer.\n\n"
-            "• Scans stay local on this device\n"
-            "• No passwords, keys, or file contents are collected\n"
-            "• Findings are risk categories and recommended hardening actions only\n"
-            "• Optional license activation stores a signed token locally\n"
-            "• Export is under your control\n\n"
-            "This is not offensive hacking software.",
+            "TriSecure Assess helps you check computers you own.\n\n"
+            "• The scan stays on this computer\n"
+            "• We do not take passwords or personal files\n"
+            "• You get plain tips on what to fix\n"
+            "• After you pay, your purchase code is saved on this computer\n"
+            "• You choose if and when to save the report\n\n"
+            "This is not hacking software.",
         )
 
 

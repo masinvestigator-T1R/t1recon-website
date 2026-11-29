@@ -34,7 +34,6 @@ function fulfillCheckoutSession(session) {
     email,
     label,
     product: "trisecure",
-    tier: "top",
     license,
     packages: [
       "TriSecure-linux-x86_64",

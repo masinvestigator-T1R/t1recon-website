@@ -31,9 +31,9 @@
   ],
   "flow": [
     "User opens /products/trisecure-assess.html",
-    "User obtains a license token after purchase (issuance stub documented under /api/v1/licenses/)",
-    "User downloads the Linux secure GUI or tri-secure CLI package",
+    "User pays $29.99 once and gets a purchase code for one scan",
+    "User downloads the Linux desktop app or command-line tool",
     "User verifies SHA256SUMS.txt",
-    "User runs TriSecure Assess and activates the license token offline"
+    "User runs TriSecure Assess and pastes the purchase code"
   ]
 }

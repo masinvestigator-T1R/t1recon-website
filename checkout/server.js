@@ -2,13 +2,15 @@
  * TriSecure — Stripe Checkout API (one-time purchase; no subscriptions)
  *
  * Endpoints:
- *   GET  /api/config              — publishable key + display amount (no secrets)
- *   POST /api/checkout/top-tier   — create Checkout Session for STRIPE_PRICE_ID_TOP_TIER
- *                                    (route/env names kept for compatibility)
- *   POST /api/webhooks/stripe     — checkout.session.completed → license + download record
- *   GET  /api/fulfillment/:id     — fetch fulfillment stub by session id (success page)
+ *   GET  /api/config                 — publishable key + display amount (no secrets)
+ *   POST /api/checkout/trisecure     — create Checkout Session for TriSecure Price
+ *   POST /api/webhooks/stripe        — checkout.session.completed → unlock + download record
+ *   GET  /api/fulfillment/:id        — fetch fulfillment stub by session id (success page)
  *
  * Secrets only via environment variables. Default docs = test mode.
+ *
+ * Env (preferred): STRIPE_PRICE_ID_TRISECURE, STRIPE_TRISECURE_DISPLAY_AMOUNT
+ * Legacy aliases still accepted: STRIPE_PRICE_ID_TOP_TIER, STRIPE_TOP_TIER_DISPLAY_AMOUNT
  */
 require("dotenv").config();
 const express = require("express");
@@ -24,6 +26,22 @@ function requireEnv(name) {
   const v = process.env[name];
   if (!v) throw new Error(`Missing required env: ${name}`);
   return v;
+}
+
+function envFirst(...names) {
+  for (const name of names) {
+    const v = process.env[name];
+    if (v && String(v).trim()) return String(v).trim();
+  }
+  return "";
+}
+
+function trisecurePriceId() {
+  return envFirst("STRIPE_PRICE_ID_TRISECURE", "STRIPE_PRICE_ID_TOP_TIER");
+}
+
+function trisecureDisplayAmount() {
+  return envFirst("STRIPE_TRISECURE_DISPLAY_AMOUNT", "STRIPE_TOP_TIER_DISPLAY_AMOUNT") || "$29.99";
 }
 
 const app = express();
@@ -75,27 +93,25 @@ app.get("/api/health", (_req, res) => {
 
 app.get("/api/config", (_req, res) => {
   // Display amount for the product page. Default $29.99 (one-time, single scan).
-  // Stripe Price ID remains env-only (STRIPE_PRICE_ID_TOP_TIER) and must match this amount in Dashboard.
-  const display =
-    process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT &&
-    process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT.trim()
-      ? process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT.trim()
-      : "$29.99";
+  // Stripe Price ID remains env-only and must match this amount in Dashboard.
   res.json({
     product: "trisecure",
     purchase_model: "one_time",
     scans_per_purchase: 1,
     mode: MODE,
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || "",
-    displayAmount: display,
-    priceConfigured: Boolean(process.env.STRIPE_PRICE_ID_TOP_TIER),
+    displayAmount: trisecureDisplayAmount(),
+    priceConfigured: Boolean(trisecurePriceId()),
   });
 });
 
-app.post("/api/checkout/top-tier", async (req, res) => {
+async function createTriSecureCheckout(req, res) {
   try {
     const stripe = new Stripe(requireEnv("STRIPE_SECRET_KEY"));
-    const price = requireEnv("STRIPE_PRICE_ID_TOP_TIER");
+    const price = trisecurePriceId();
+    if (!price) {
+      throw new Error("Missing required env: STRIPE_PRICE_ID_TRISECURE");
+    }
     const email = (req.body && req.body.email) || undefined;
 
     const session = await stripe.checkout.sessions.create({
@@ -106,12 +122,10 @@ app.post("/api/checkout/top-tier", async (req, res) => {
       customer_email: email,
       metadata: {
         product: "trisecure",
-        tier: "top",
       },
       payment_intent_data: {
         metadata: {
           product: "trisecure",
-          tier: "top",
         },
       },
     });
@@ -125,20 +139,21 @@ app.post("/api/checkout/top-tier", async (req, res) => {
     console.error("Checkout session error:", err.message);
     res.status(500).json({ error: "checkout_session_failed", message: err.message });
   }
-});
+}
+
+app.post("/api/checkout/trisecure", createTriSecureCheckout);
 
 app.get("/api/fulfillment/:sessionId", (req, res) => {
   const record = readFulfillment(req.params.sessionId);
   if (!record) {
     return res.status(404).json({
       error: "not_ready",
-      message: "Fulfillment not found yet — webhook may still be processing. Refresh shortly.",
+      message: "Not ready yet — refresh in a moment.",
     });
   }
-  // Return license token + download pointers (success page)
+  // Return purchase code + download pointers (success page)
   res.json({
     product: record.product,
-    tier: record.tier,
     email: record.email,
     license_id: record.license.license_id,
     token: record.license.token,

@@ -58,5 +58,5 @@ Response: `{ "status": "valid"|"expired"|"revoked"|"invalid_signature", "message
 1. Customer purchases on site (commerce TBD; no price shown yet).
 2. Server issues signed token via `/issue` and emails it.
 3. Customer downloads the package from `/api/v1/downloads/trisecure-assess` (or static `/downloads/trisecure-assess/`).
-4. Customer pastes token into TriSecure Assess → Activate license (offline verify with embedded public key).
+4. Customer pastes the purchase code into TriSecure Assess → Unlock (works offline).
 5. Optional later: periodic `/validate` for revocation.

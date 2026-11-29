@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue a signed TriSecure license token. No pricing embedded."""
+"""Issue a TriSecure purchase code. No pricing embedded."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from app.licensing.license_core import PRODUCT_ID, sign_license  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sign a TriSecure license token")
+    parser = argparse.ArgumentParser(description="Issue a TriSecure purchase code")
     parser.add_argument("--private-key", required=True)
     parser.add_argument("--label", default="Customer")
     parser.add_argument("--days", type=int, default=365)
@@ -35,7 +35,6 @@ def main() -> int:
         "iat": now,
         "exp": now + args.days * 86400,
         "seats": args.seats,
-        "tier": "top",
     }
     token = sign_license(private, claims)
     if args.out:
