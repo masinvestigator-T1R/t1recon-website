@@ -1,0 +1,37 @@
+{
+  "id": "maxam-guard",
+  "slug": "maxam-guard",
+  "name": "Maxam Guard",
+  "short_name": "preventative data assessment software",
+  "vendor": "Tier 1 Recon Corp",
+  "version": "1.0.0",
+  "description": "Local preventative data assessment for systems you own or administer. Produces risk categories and recommended hardening actions. Scans stay on the device; no passwords or personal file contents are collected.",
+  "category": "preventative-security",
+  "pricing": {
+    "status": "undetermined",
+    "note": "Pricing is intentionally omitted. Maxam Scott / Tier 1 Recon will set commercial terms later."
+  },
+  "download": {
+    "endpoint": "/api/v1/downloads/maxam-guard",
+    "public_page": "/products/maxam-guard.html",
+    "artifact_dir": "/downloads/maxam-guard/",
+    "checksums": "/downloads/maxam-guard/SHA256SUMS.txt"
+  },
+  "license": {
+    "product_id": "maxam-guard",
+    "activation_endpoint": "/api/v1/licenses/activate",
+    "validate_endpoint": "/api/v1/licenses/validate",
+    "issue_endpoint": "/api/v1/licenses/issue",
+    "token_alg": "ed25519",
+    "offline_capable": true
+  },
+  "platforms": [
+    {"os": "linux", "arch": "x86_64", "artifact": "MaxamGuard-linux-x86_64"},
+    {"os": "linux", "arch": "x86_64", "artifact": "MaxamGuard-cli-linux-x86_64", "variant": "cli"}
+  ],
+  "privacy": {
+    "local_only_scan": true,
+    "collects_secrets": false,
+    "report_contents": "risk categories and recommended actions only"
+  }
+}

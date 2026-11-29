@@ -1,0 +1,37 @@
+{
+  "product": "maxam-guard",
+  "version": "1.0.0",
+  "updated_note": "Static metadata for the download portal. Wire authz to license_id when commerce goes live.",
+  "require_license_for_download": false,
+  "artifacts": [
+    {
+      "id": "linux-gui",
+      "filename": "MaxamGuard-linux-x86_64",
+      "path": "/downloads/maxam-guard/MaxamGuard-linux-x86_64",
+      "platform": "linux",
+      "arch": "x86_64",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "id": "linux-cli",
+      "filename": "MaxamGuard-cli-linux-x86_64",
+      "path": "/downloads/maxam-guard/MaxamGuard-cli-linux-x86_64",
+      "platform": "linux",
+      "arch": "x86_64",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "id": "checksums",
+      "filename": "SHA256SUMS.txt",
+      "path": "/downloads/maxam-guard/SHA256SUMS.txt",
+      "content_type": "text/plain"
+    }
+  ],
+  "flow": [
+    "User opens /products/maxam-guard.html",
+    "User obtains a license token after purchase (issuance stub documented under /api/v1/licenses/)",
+    "User downloads the artifact for their platform",
+    "User verifies SHA256SUMS.txt",
+    "User runs Maxam Guard and activates the license token offline"
+  ]
+}

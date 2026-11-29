@@ -1,0 +1,13 @@
+build/
+dist/
+*.spec.bak
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+.venv/
+venv/
+keys/license_private.pem
+*.pyc
+.mypy_cache/
+# Release binaries for the site live in /downloads/maxam-guard/ (committed there)

@@ -1,0 +1,12 @@
+{
+  "request": {
+    "token": "<signed-license-token>",
+    "machine_fingerprint": "<sha256-prefix-32>"
+  },
+  "response_ok": {
+    "status": "valid",
+    "license_id": "cf010516-030a-4143-a5fe-6bc21a7a1d8c",
+    "expires_at": 1827527022,
+    "product": "maxam-guard"
+  }
+}

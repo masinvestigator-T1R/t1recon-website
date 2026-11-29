@@ -1,0 +1,62 @@
+# License API contract (stub)
+
+Static website today; these JSON shapes document the future license server Maxam can host (Cloudflare Worker, small backend, etc.). **No live issuance server ships in this PR.**
+
+## POST `/api/v1/licenses/issue`
+
+Server-only. Called after a confirmed purchase webhook. Never expose the Ed25519 private key to the browser.
+
+Request:
+
+```json
+{
+  "product": "maxam-guard",
+  "order_id": "ord_123",
+  "customer_label": "Acme Inc",
+  "email": "buyer@example.com",
+  "seats": 1,
+  "days": 365
+}
+```
+
+Response `201`:
+
+```json
+{
+  "license_id": "uuid",
+  "token": "base64url.payload.base64url.sig",
+  "product": "maxam-guard",
+  "expires_at": 1827527022,
+  "download_url": "/api/v1/downloads/maxam-guard?license_id=uuid"
+}
+```
+
+Pricing fields are intentionally absent from this contract.
+
+## POST `/api/v1/licenses/activate`
+
+Optional online bind. Client may still activate offline by pasting the token.
+
+Request:
+
+```json
+{
+  "token": "…",
+  "machine_fingerprint": "hex32"
+}
+```
+
+Response `200`: `{ "status": "valid", "license_id": "…", "expires_at": 0 }`
+
+## POST `/api/v1/licenses/validate`
+
+Request: `{ "token": "…", "machine_fingerprint": "…" }`  
+Response: `{ "status": "valid"|"expired"|"revoked"|"invalid_signature", "message": "…" }`
+
+## Client behaviour
+
+1. Customer purchases on site (commerce TBD; no price shown yet).
+2. Server issues signed token via `/issue` and emails it.
+3. Customer downloads artifact from `/api/v1/downloads/maxam-guard` (or static `/downloads/maxam-guard/`).
+4. Customer pastes token into Maxam Guard → Activate license (offline verify with embedded public key).
+5. Optional later: periodic `/validate` for revocation.
