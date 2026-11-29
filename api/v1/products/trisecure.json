@@ -15,7 +15,8 @@
     "status": "stripe_price_id",
     "env": "STRIPE_PRICE_ID_TOP_TIER",
     "display_env": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
-    "note": "Amount is configured in Stripe as a one-time price; optional runtime display via env. No permanent marketing price in committed HTML. No subscriptions."
+    "display_amount": "$29.99",
+    "note": "One-time purchase $29.99; one scan per purchase; no subscriptions or multiple tiers. Stripe Price ID via STRIPE_PRICE_ID_TOP_TIER (env). Site/API default display is $29.99; override with STRIPE_TOP_TIER_DISPLAY_AMOUNT if needed."
   },
   "checkout": {
     "create_session": "/api/checkout/top-tier",

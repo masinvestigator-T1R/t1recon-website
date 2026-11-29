@@ -1,6 +1,6 @@
 # TriSecure Stripe Checkout
 
-Hosted Stripe Checkout for **TriSecure** (fraud-awareness trainer). One-time purchase only; one scan per purchase; no subscriptions or multiple tiers.
+Hosted Stripe Checkout for **TriSecure** (fraud-awareness trainer). One-time purchase **$29.99**; one scan per purchase; no subscriptions or multiple tiers. CTA: **Buy TriSecure**. Stripe Price ID via `STRIPE_PRICE_ID_TOP_TIER`; display defaults to `$29.99`.
 
 ## Quick start (test mode)
 
