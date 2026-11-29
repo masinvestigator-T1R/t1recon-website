@@ -74,14 +74,17 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.get("/api/config", (_req, res) => {
+  // Display amount for the product page. Default $29.99 (one-time, single scan).
+  // Stripe Price ID remains env-only (STRIPE_PRICE_ID_TOP_TIER) and must match this amount in Dashboard.
   const display =
     process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT &&
     process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT.trim()
       ? process.env.STRIPE_TOP_TIER_DISPLAY_AMOUNT.trim()
-      : "Set in Stripe";
+      : "$29.99";
   res.json({
     product: "trisecure",
-    tier: "top",
+    purchase_model: "one_time",
+    scans_per_purchase: 1,
     mode: MODE,
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || "",
     displayAmount: display,
