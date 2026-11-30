@@ -12,7 +12,9 @@ COLORS = {
     "accent": "#9fb3bf",
     "accent_ink": "#3d5664",
     "ok": "#7d9e87",
+    "warn": "#c4a35a",
     "bad": "#c47a7a",
+    "critical": "#c45c5c",
 }
 
 FONTS = {
@@ -20,4 +22,13 @@ FONTS = {
     "head_lg": ("Arial Narrow", 26, "bold"),
     "body": ("Segoe UI", 11),
     "body_sm": ("Segoe UI", 10),
+    "mono": ("Consolas", 10),
+}
+
+SEVERITY_COLORS = {
+    "critical": COLORS["critical"],
+    "high": COLORS["bad"],
+    "medium": COLORS["warn"],
+    "low": COLORS["accent"],
+    "info": COLORS["grey1"],
 }

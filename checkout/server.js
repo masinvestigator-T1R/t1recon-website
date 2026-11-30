@@ -37,11 +37,29 @@ function envFirst(...names) {
 }
 
 function trisecurePriceId() {
-  return envFirst("STRIPE_PRICE_ID_TRISECURE", "STRIPE_PRICE_ID_TOP_TIER");
+  return envFirst(
+    "STRIPE_PRICE_ID_TRISECURE",
+    "STRIPE_PRICE_ID",
+    "STRIPE_PRICE_ID_TOP_TIER"
+  );
 }
 
 function trisecureDisplayAmount() {
-  return envFirst("STRIPE_TRISECURE_DISPLAY_AMOUNT", "STRIPE_TOP_TIER_DISPLAY_AMOUNT") || "$29.99";
+  return (
+    envFirst(
+      "STRIPE_TRISECURE_DISPLAY_AMOUNT",
+      "STRIPE_DISPLAY_AMOUNT",
+      "STRIPE_TOP_TIER_DISPLAY_AMOUNT"
+    ) || "$29.99"
+  );
+}
+
+function trisecureCurrencyLabel() {
+  return envFirst("STRIPE_CURRENCY_LABEL") || "CAD";
+}
+
+function trisecurePaymentLink() {
+  return envFirst("STRIPE_PAYMENT_LINK_URL");
 }
 
 const app = express();
@@ -94,14 +112,18 @@ app.get("/api/health", (_req, res) => {
 app.get("/api/config", (_req, res) => {
   // Display amount for the product page. Default $29.99 (one-time, single scan).
   // Stripe Price ID remains env-only and must match this amount in Dashboard.
+  // paymentLinkUrl is public (not a secret) and preferred for GitHub Pages.
   res.json({
     product: "trisecure",
     purchase_model: "one_time",
     scans_per_purchase: 1,
+    report_expires: false,
     mode: MODE,
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || "",
     displayAmount: trisecureDisplayAmount(),
-    priceConfigured: Boolean(trisecurePriceId()),
+    currencyLabel: trisecureCurrencyLabel(),
+    paymentLinkUrl: trisecurePaymentLink(),
+    priceConfigured: Boolean(trisecurePriceId() || trisecurePaymentLink()),
   });
 });
 

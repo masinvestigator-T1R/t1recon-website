@@ -1,0 +1,15 @@
+TriSecure — Linux install (x86_64)
+
+1. Download TriSecure-linux-x86_64 (desktop) or TriSecure-cli-linux-x86_64 (terminal).
+2. Make it executable:  chmod +x TriSecure-linux-x86_64
+3. Run it:              ./TriSecure-linux-x86_64
+4. Click Buy TriSecure ($29.99) or paste your purchase code, then Run scan.
+5. Findings appear in the app. Paid reports stay under ~/.config/trisecure/reports/.
+
+CLI paid scan:
+  ./TriSecure-cli-linux-x86_64 --cli --paid --out report.json
+
+Windows and Mac installers are planned. Until then, use Linux x86_64 builds
+or contact info@t1recon.com for platform status.
+
+This product is an installable program — not a script, snippet, or code pack.
