@@ -185,8 +185,9 @@ class AssessApp(tk.Tk):
             label = lic.customer_label or lic.license_id or "ok"
             self.status_var.set(f"App OK. Purchase unlocked — {label}.")
         elif lic.status == LicenseStatus.MISSING:
+            # HARD RULE: never offer TriSecure as free / $0 / complimentary.
             self.status_var.set(
-                "App OK. Try it free — after you pay $29.99, enter your purchase code for one scan."
+                "App OK. Purchase required — after you pay $29.99, enter your purchase code for one scan."
             )
         else:
             self.status_var.set(f"App OK. {lic.message}")
@@ -203,7 +204,14 @@ class AssessApp(tk.Tk):
             return
 
         lic = self.license_mgr.current()
-        # Allow scans in demo/missing license so customers can evaluate; watermark in export
+        # HARD RULE: never offer TriSecure as free / $0 / complimentary.
+        if not lic.ok:
+            messagebox.showinfo(
+                "Purchase required",
+                "A paid purchase code is required before running a scan.\n\n"
+                "Pay $29.99 for TriSecure, then paste your purchase code here.",
+            )
+            return
         self._scanning = True
         self.scan_btn.configure(state="disabled")
         self.progress["value"] = 0

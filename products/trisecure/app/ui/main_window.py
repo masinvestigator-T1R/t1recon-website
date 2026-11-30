@@ -224,8 +224,9 @@ class TriSecureApp(tk.Tk):
                     f"(Buy TriSecure {amount} for another scan). Reports kept: {reports}."
                 )
         elif lic.status == LicenseStatus.MISSING:
+            # HARD RULE: never offer TriSecure as free / $0 / complimentary.
             self.status_var.set(
-                f"Try a free demo scan, or {CTA_LABEL} ({amount}) for one paid scan "
+                f"Purchase required. {CTA_LABEL} ({amount}) for one paid scan "
                 "with a report you keep forever."
             )
         else:
@@ -256,15 +257,14 @@ class TriSecureApp(tk.Tk):
 
         use_paid = self.credits.unused_count > 0
         if not use_paid:
-            # Offer demo without consuming credits
-            proceed = messagebox.askyesno(
-                "Demo scan",
-                "No paid scan credit yet.\n\n"
-                f"Run a free demo scan now, or cancel and click {CTA_LABEL} "
-                f"({PRICE_DISPLAY}) for one paid scan with a forever report?",
+            # HARD RULE: never offer TriSecure as free / $0 / complimentary.
+            messagebox.showinfo(
+                CTA_LABEL,
+                "A paid scan credit is required before running a scan.\n\n"
+                f"Click {CTA_LABEL} ({PRICE_DISPLAY}) to purchase one scan "
+                "with a forever report, then paste your purchase code.",
             )
-            if not proceed:
-                return
+            return
 
         self._scanning = True
         self.scan_btn.configure(state="disabled")

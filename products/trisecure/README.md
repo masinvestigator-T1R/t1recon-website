@@ -2,7 +2,11 @@
 
 Installable preventative security scanner from Tier 1 Recon.
 
-**Buy once:** **$29.99**. Get **one scan**. See findings. Keep the report forever. No monthly plan. Checkout button: **Buy TriSecure**.
+**Public offer: unpublished.** Not sold or advertised on t1recon.com until Maxam authorizes a paid launch.
+
+Hard rule: never show or offer TriSecure as free, $0, complimentary, or a free trial.
+
+**Paid model (when re-published):** **$29.99** once. One scan. Keep the report forever. Checkout button: **Buy TriSecure**.
 
 ## What customers get
 

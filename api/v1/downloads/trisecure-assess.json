@@ -1,39 +1,11 @@
 {
   "product": "trisecure-assess",
-  "version": "1.0.0",
-  "updated_note": "Static metadata for the download portal. Wire authz to license_id when commerce goes live.",
-  "require_license_for_download": false,
-  "packages": [
-    {
-      "id": "linux-secure-gui",
-      "filename": "TriSecureAssess-linux-x86_64",
-      "path": "/downloads/trisecure-assess/TriSecureAssess-linux-x86_64",
-      "platform": "linux",
-      "arch": "x86_64",
-      "variant": "secure-gui",
-      "content_type": "application/octet-stream"
-    },
-    {
-      "id": "linux-tri-secure-cli",
-      "filename": "TriSecureAssess-cli-linux-x86_64",
-      "path": "/downloads/trisecure-assess/TriSecureAssess-cli-linux-x86_64",
-      "platform": "linux",
-      "arch": "x86_64",
-      "variant": "tri-secure-cli",
-      "content_type": "application/octet-stream"
-    },
-    {
-      "id": "checksums",
-      "filename": "SHA256SUMS.txt",
-      "path": "/downloads/trisecure-assess/SHA256SUMS.txt",
-      "content_type": "text/plain"
-    }
-  ],
+  "public_offer": false,
+  "unpublished": true,
+  "status": "unpublished",
+  "packages": [],
   "flow": [
-    "User opens /products/trisecure-assess.html",
-    "User pays $29.99 once and gets a purchase code for one scan",
-    "User downloads the Linux desktop app or command-line tool",
-    "User verifies SHA256SUMS.txt",
-    "User runs TriSecure Assess and pastes the purchase code"
+    "TriSecure Assess public downloads are unpublished until Maxam authorizes a paid TriSecure launch.",
+    "HARD RULE: never offer as free, $0, complimentary, or free trial."
   ]
 }

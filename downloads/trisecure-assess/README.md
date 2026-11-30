@@ -1,11 +1,9 @@
-# TriSecure Assess download packages
+# TriSecure Assess downloads — unpublished
 
-| File | Description |
-|------|-------------|
-| `TriSecureAssess-linux-x86_64` | Secure Linux GUI (PyInstaller one-file) |
-| `TriSecureAssess-cli-linux-x86_64` | Tri-secure CLI |
-| `SHA256SUMS.txt` | SHA-256 checksums |
+**Public offer status: not available.**
 
-Rebuild from `products/trisecure-assess` with `./tools/build.sh`, then copy `dist/release/*` here.
+TriSecure Assess is not offered on the public website until Maxam Scott authorizes a paid TriSecure launch.
 
-Commercial terms are set by Tier 1 Recon at purchase time — not listed in this folder.
+Hard rule: TriSecure / TriSecure Assess must **never** be shown or offered as free, $0, complimentary, or a free trial on any public surface.
+
+Binaries have been removed from this public download path.

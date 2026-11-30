@@ -1,3 +1,0 @@
-cff8d9ca0d3b3bddf0281e615b70cea14c2180ccf479bdb6ddaabc509fb2ff3d  TriSecure-linux-x86_64
-5641d03afdecb8aee11464904c5f43c20e80bfd405086db89ac73f941657a210  TriSecure-cli-linux-x86_64
-f9a22d8544e4cd8c14f9c9b18199458309176edaefab5be195749342fc1d60e2  INSTALL-linux.txt
