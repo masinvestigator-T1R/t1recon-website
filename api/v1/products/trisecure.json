@@ -2,56 +2,26 @@
   "id": "trisecure",
   "slug": "trisecure",
   "name": "TriSecure",
-  "purchase_model": "one_time",
-  "scans_per_purchase": 1,
-  "report_expires": false,
-  "subscriptions": false,
-  "multiple_tiers": false,
-  "flagship": true,
-  "short_name": "installable preventative security scanner",
+  "public_offer": false,
+  "unpublished": true,
+  "status": "unpublished",
   "vendor": "Tier 1 Recon Corp",
-  "version": "1.1.0",
-  "description": "Installable GUI + CLI program that actively scans a computer you own for susceptibility to hacking and scams, then shows findings. Pay $29.99 once for one scan. Keep the report forever. Not a script pack.",
+  "description": "TriSecure is not currently offered on the public website.",
   "pricing": {
-    "status": "stripe_price_id",
-    "env": "STRIPE_PRICE_ID_TRISECURE",
-    "env_legacy": "STRIPE_PRICE_ID_TOP_TIER",
-    "env_compat": "STRIPE_PRICE_ID",
-    "display_env": "STRIPE_TRISECURE_DISPLAY_AMOUNT",
-    "display_env_legacy": "STRIPE_TOP_TIER_DISPLAY_AMOUNT",
-    "payment_link_env": "STRIPE_PAYMENT_LINK_URL",
+    "status": "unpublished",
     "display_amount": "$29.99",
-    "currency_preferred": "CAD",
-    "currency_fallback": "USD",
-    "note": "Pay $29.99 once; one scan; keep the report forever. Prefer Payment Link for GitHub Pages; optional Checkout API via STRIPE_PRICE_ID_TRISECURE."
+    "never_free": true,
+    "note": "HARD RULE: never offer TriSecure as free, $0, complimentary, or free trial. Paid offer only when Maxam authorizes re-publish."
   },
   "checkout": {
-    "create_session": "/api/checkout/trisecure",
-    "webhook": "/api/webhooks/stripe",
-    "success_page": "/products/trisecure-success.html",
-    "cancel_page": "/trisecure.html?canceled=1",
+    "enabled": false,
     "cta_label": "Buy TriSecure",
     "mode": "payment"
   },
   "download": {
-    "endpoint": "/api/v1/downloads/trisecure",
-    "public_page": "/trisecure.html",
-    "package_dir": "/downloads/trisecure/",
-    "checksums": "/downloads/trisecure/SHA256SUMS.txt"
+    "enabled": false,
+    "public_page": null,
+    "package_dir": null
   },
-  "license": {
-    "product_id": "trisecure",
-    "issue_endpoint": "/api/v1/licenses/issue",
-    "token_alg": "ed25519",
-    "offline_capable": true,
-    "expires": false,
-    "scans_claim": 1
-  },
-  "platforms": [
-    {"os": "linux", "arch": "x86_64", "package": "TriSecure-linux-x86_64", "variant": "gui-scanner", "status": "shipped"},
-    {"os": "linux", "arch": "x86_64", "package": "TriSecure-cli-linux-x86_64", "variant": "cli-scanner", "status": "shipped"},
-    {"os": "windows", "arch": "x86_64", "package": null, "variant": "gui-scanner", "status": "planned"},
-    {"os": "macos", "arch": "universal", "package": null, "variant": "gui-scanner", "status": "planned"}
-  ],
-  "not_sold": ["scripts", "code_snippets", "courseware_zip", "non_runnable_material"]
+  "platforms": []
 }

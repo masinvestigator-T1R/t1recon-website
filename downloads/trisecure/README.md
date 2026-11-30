@@ -1,16 +1,9 @@
-# TriSecure download packages
+# TriSecure downloads — unpublished
 
-Pay **$29.99** once. Get one scan. See findings. Keep the report forever. No monthly plan.
+**Public offer status: not available.**
 
-**Product = installable program** (GUI + CLI binaries). Not a script pack.
+TriSecure is not offered on the public website until Maxam Scott authorizes a paid launch.
 
-| Package | Description |
-|---------|-------------|
-| `TriSecure-linux-x86_64` | Desktop scanner (GUI) |
-| `TriSecure-cli-linux-x86_64` | CLI scanner |
-| `INSTALL-linux.txt` | How to run on Linux |
-| `SHA256SUMS.txt` | Checksums |
+Hard rule: TriSecure must **never** be shown or offered as free, $0, complimentary, or a free trial on any public surface.
 
-Linux x86_64 ships now. Windows and Mac installers are planned.
-
-Rebuild from `products/trisecure` with `./tools/build.sh`.
+Binaries and install instructions have been removed from this public download path. Do not re-add public downloads, Payment Links, or Buy CTAs until the paid offer is ready.

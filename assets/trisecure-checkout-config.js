@@ -1,34 +1,31 @@
 /**
- * TriSecure public checkout config (safe to commit).
- * Paste the Stripe Payment Link URL after creating the $29.99 one-time Price.
- * Never put secret keys (sk_… / whsec_…) here.
+ * TriSecure checkout config — PUBLIC OFFER UNPUBLISHED.
  *
- * Currency: prefer CAD on a Canadian Stripe account; use USD only if CAD
- * presentment is unavailable — then set currencyLabel accordingly.
+ * HARD RULE (Maxam Scott / Tier One Recon): TriSecure must NEVER be shown or
+ * offered as free, $0, complimentary, or a free trial on any public surface.
+ * Do not paste a Payment Link, publish a product page, or enable a Buy CTA
+ * until Maxam authorizes the paid offer.
+ *
+ * Never put secret keys (sk_… / whsec_…) here.
  */
 window.TRISECURE_CHECKOUT = {
   productName: "TriSecure",
+  publicOffer: false,
+  unpublished: true,
+  /** Never use free / $0 / complimentary — paid only when re-published */
   ctaLabel: "Buy TriSecure",
-  /** Shown on the product page */
   displayAmount: "$29.99",
   currencyLabel: "CAD",
   currencyNote:
-    "CAD preferred. If the Stripe account cannot present CAD, use USD and update currencyLabel.",
-  /** One-time; unlocks one scan; report kept forever */
+    "CAD preferred when the paid offer is re-enabled. Never set amount to free or $0.",
   purchaseModel: "one_time_scan",
   scansPerPurchase: 1,
   reportExpires: false,
   subscriptions: false,
-  /**
-   * Stripe Payment Link for THIS product/price only (buy.stripe.com/… or
-   * checkout.stripe.com/c/pay/…). Leave empty until the operator pastes the live/test link.
-   * Payment Links are public buy URLs — not secrets.
-   */
+  /** Leave empty while unpublished. Never invent or invent-past a Stripe link. */
   paymentLinkUrl: "",
-  /** Optional hosted Checkout API (Node checkout/). Not required when paymentLinkUrl is set. */
   checkoutApiUrl: "",
-  /** Optional pk_test_… / pk_live_… (publishable; OK in front-end). Not required for Payment Links. */
   publishableKey: "",
-  successPath: "/products/trisecure-success.html",
-  cancelPath: "/trisecure.html?canceled=1",
+  successPath: "",
+  cancelPath: "",
 };

@@ -2,42 +2,19 @@
   "id": "trisecure-assess",
   "slug": "trisecure-assess",
   "name": "TriSecure Assess",
-  "short_name": "preventative data assessment software",
+  "public_offer": false,
+  "unpublished": true,
+  "status": "unpublished",
   "vendor": "Tier 1 Recon Corp",
-  "version": "1.0.0",
-  "description": "Secure, tri-secure preventative data assessment for Linux. Local scan of systems you own or administer; risk categories and recommended hardening actions only. No passwords or personal file contents collected.",
-  "category": "preventative-security",
-  "branding": {
-    "secure": true,
-    "tri_secure": true,
-    "linux": true,
-    "tri_secure_cli": true
-  },
+  "description": "TriSecure Assess is not currently offered on the public website.",
   "pricing": {
-    "status": "undetermined",
-    "note": "Pricing is intentionally omitted. Tier 1 Recon will set commercial terms later."
+    "status": "unpublished",
+    "never_free": true,
+    "note": "HARD RULE: never offer TriSecure / TriSecure Assess as free, $0, complimentary, or free trial."
   },
   "download": {
-    "endpoint": "/api/v1/downloads/trisecure-assess",
-    "public_page": "/products/trisecure-assess.html",
-    "package_dir": "/downloads/trisecure-assess/",
-    "checksums": "/downloads/trisecure-assess/SHA256SUMS.txt"
-  },
-  "license": {
-    "product_id": "trisecure-assess",
-    "activation_endpoint": "/api/v1/licenses/activate",
-    "validate_endpoint": "/api/v1/licenses/validate",
-    "issue_endpoint": "/api/v1/licenses/issue",
-    "token_alg": "ed25519",
-    "offline_capable": true
-  },
-  "platforms": [
-    {"os": "linux", "arch": "x86_64", "package": "TriSecureAssess-linux-x86_64", "variant": "secure-gui"},
-    {"os": "linux", "arch": "x86_64", "package": "TriSecureAssess-cli-linux-x86_64", "variant": "tri-secure-cli"}
-  ],
-  "privacy": {
-    "local_only_scan": true,
-    "collects_secrets": false,
-    "report_contents": "risk categories and recommended actions only"
+    "enabled": false,
+    "public_page": null,
+    "package_dir": null
   }
 }

@@ -1,40 +1,11 @@
 {
   "product": "trisecure",
-  "purchase_model": "one_time",
-  "display_amount": "$29.99",
-  "scans_per_purchase": 1,
-  "report_expires": false,
-  "subscriptions": false,
-  "multiple_tiers": false,
-  "version": "1.1.0",
-  "packages": [
-    {
-      "id": "linux-gui",
-      "filename": "TriSecure-linux-x86_64",
-      "path": "/downloads/trisecure/TriSecure-linux-x86_64",
-      "role": "desktop scanner"
-    },
-    {
-      "id": "linux-cli",
-      "filename": "TriSecure-cli-linux-x86_64",
-      "path": "/downloads/trisecure/TriSecure-cli-linux-x86_64",
-      "role": "CLI scanner"
-    },
-    {
-      "id": "install-linux",
-      "filename": "INSTALL-linux.txt",
-      "path": "/downloads/trisecure/INSTALL-linux.txt",
-      "role": "install instructions"
-    },
-    {
-      "id": "checksums",
-      "filename": "SHA256SUMS.txt",
-      "path": "/downloads/trisecure/SHA256SUMS.txt"
-    }
-  ],
+  "public_offer": false,
+  "unpublished": true,
+  "status": "unpublished",
+  "packages": [],
   "flow": [
-    "Buy TriSecure on /trisecure.html (Stripe Payment Link or Checkout, pay $29.99 once)",
-    "Download installable GUI or CLI binary under /downloads/trisecure/",
-    "Run the program, paste purchase code, run one scan; report kept forever"
+    "TriSecure public downloads are unpublished until Maxam authorizes a paid launch.",
+    "HARD RULE: never offer TriSecure as free, $0, complimentary, or free trial."
   ]
 }
