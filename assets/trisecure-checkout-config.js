@@ -23,6 +23,9 @@ window.TRISECURE_CHECKOUT = {
    * Stripe Payment Link for THIS product/price only (buy.stripe.com/… or
    * checkout.stripe.com/c/pay/…). Leave empty until the operator pastes the live/test link.
    * Payment Links are public buy URLs — not secrets.
+   *
+   * Success URL in Stripe Dashboard / Payment Link settings must be:
+   *   https://t1recon.com/products/trisecure-success.html?session_id={CHECKOUT_SESSION_ID}
    */
   paymentLinkUrl: "",
   /** Optional hosted Checkout API (Node checkout/). Not required when paymentLinkUrl is set. */
