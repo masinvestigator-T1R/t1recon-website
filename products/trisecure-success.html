@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<script src="../assets/trisecure-checkout-config.js"></script>
 </head>
 <body>
 <header class="site">
@@ -31,31 +32,34 @@
     <div class="wrap">
       <p class="eyebrow">TriSecure</p>
       <h1>Payment received</h1>
-      <p class="sub">Thanks — your $29.99 payment went through. You get one scan. See your results. Keep the report forever. Download below once your purchase code shows up.</p>
+      <p class="sub">Thanks — your $29.99 payment went through. Download the installable TriSecure program, paste your purchase code, run one scan, and keep the report forever.</p>
     </div>
   </section>
   <section class="block light">
     <div class="wrap prose">
       <p id="status">Confirming fulfillment…</p>
       <pre id="token" style="display:none;white-space:pre-wrap;background:#fff;border:1px solid var(--light-line);padding:16px;color:var(--ink);font-size:.9rem"></pre>
+      <h2 style="margin-top:24px">Install the program</h2>
       <ul>
-        <li><a class="link" href="../downloads/trisecure/TriSecure-linux-x86_64">TriSecure-linux-x86_64</a> (GUI trainer)</li>
-        <li><a class="link" href="../downloads/trisecure/TriSecure-cli-linux-x86_64">TriSecure-cli-linux-x86_64</a> (CLI)</li>
-        <li><a class="link" href="../downloads/trisecure/TriSecure-courseware.zip">TriSecure-courseware.zip</a></li>
+        <li><a class="link" href="../downloads/trisecure/TriSecure-linux-x86_64">TriSecure-linux-x86_64</a> (desktop scanner)</li>
+        <li><a class="link" href="../downloads/trisecure/TriSecure-cli-linux-x86_64">TriSecure-cli-linux-x86_64</a> (CLI scanner)</li>
+        <li><a class="link" href="../downloads/trisecure/INSTALL-linux.txt">INSTALL-linux.txt</a></li>
         <li><a class="link" href="../downloads/trisecure/SHA256SUMS.txt">SHA256SUMS.txt</a></li>
       </ul>
-      <p><a class="link" href="trisecure.html">Back to TriSecure</a></p>
+      <p>Linux: <code>chmod +x TriSecure-linux-x86_64</code> then run it. Windows and Mac installers are planned.</p>
+      <p><a class="link" href="../trisecure.html">Back to TriSecure</a></p>
     </div>
   </section>
 </main>
 <script>
 (function () {
-  var API = new URLSearchParams(location.search).get("api") || localStorage.getItem("trisecureCheckoutApi") || "http://127.0.0.1:4242";
+  var cfg = window.TRISECURE_CHECKOUT || {};
+  var API = new URLSearchParams(location.search).get("api") || localStorage.getItem("trisecureCheckoutApi") || cfg.checkoutApiUrl || "http://127.0.0.1:4242";
   var sid = new URLSearchParams(location.search).get("session_id");
   var status = document.getElementById("status");
   var tokenEl = document.getElementById("token");
   if (!sid) {
-    status.textContent = "Missing session_id — open this page from Stripe success redirect.";
+    status.textContent = "If Stripe redirected you here without a session id, check your email for the purchase code, then download TriSecure below.";
     return;
   }
   function poll(n) {
@@ -63,7 +67,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.token) {
-          status.textContent = "Ready. Copy this purchase code into TriSecure to turn on your one scan:";
+          status.textContent = "Ready. Copy this purchase code into TriSecure to unlock your one scan:";
           tokenEl.style.display = "block";
           tokenEl.textContent = res.j.token;
           return;
@@ -77,7 +81,7 @@
       })
       .catch(function () {
         if (n < 15) setTimeout(function () { poll(n + 1); }, 1500);
-        else status.textContent = "Could not reach fulfillment API.";
+        else status.textContent = "Could not reach fulfillment API. Download TriSecure below and contact support with session " + sid;
       });
   }
   poll(0);

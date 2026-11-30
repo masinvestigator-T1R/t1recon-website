@@ -1,32 +1,56 @@
-"""TriSecure trainer UI — defensive fraud-awareness education."""
+"""
+TriSecure main window — installable scanner UI.
+
+Download → install/run → scan → see findings. Not a script or code pack.
+"""
 
 from __future__ import annotations
 
+import json
+import threading
 import tkinter as tk
-from tkinter import messagebox, ttk
-from typing import Any, Dict, List, Optional
+from tkinter import filedialog, messagebox, ttk
+from typing import Optional, Set
 
 from .. import __product__, __version__
-from ..lessons import list_lessons, load_lesson
+from ..billing import SweepCreditStore, checkout_config_from_env, open_buy_trisecure
+from ..billing.checkout import CTA_LABEL, PRICE_DISPLAY
 from ..licensing import LicenseManager, LicenseStatus
-from .theme import COLORS, FONTS
+from ..scanner import ScanEngine, ScanProgress, ScanResult
+from ..sweep import SweepGateError, run_paid_sweep
+from .theme import COLORS, FONTS, SEVERITY_COLORS
+
+
+MODULE_LABELS = [
+    ("system", "System & OS posture"),
+    ("accounts", "Account & authentication"),
+    ("network", "Network exposure basics"),
+    ("software", "Software & updates"),
+    ("sharing", "Sharing & remote access"),
+    ("browser", "Browser & phishing readiness"),
+    ("backup", "Backup & recovery"),
+]
 
 
 class TriSecureApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"{__product__} — Fraud Awareness")
+        self.title(f"{__product__} — Preventative security scan")
         self.geometry("980x720")
         self.minsize(860, 620)
         self.configure(bg=COLORS["bg"])
+
         self.license_mgr = LicenseManager()
-        self._lesson: Optional[Dict[str, Any]] = None
-        self._scenario_idx = 0
-        self._score_correct = 0
-        self._score_total = 0
+        self.credits = SweepCreditStore()
+        self._cfg = checkout_config_from_env()
+        self.scan_result: Optional[ScanResult] = None
+        self._last_report_path: str = ""
+        self._module_vars: dict[str, tk.BooleanVar] = {}
+        self._scanning = False
+
         self._style()
         self._build()
-        self.after(80, self._status_license)
+        self.after(80, self._refresh_status)
 
     def _style(self) -> None:
         style = ttk.Style(self)
@@ -41,231 +65,433 @@ class TriSecureApp(tk.Tk):
         style.configure("Sub.TLabel", background=COLORS["bg"], foreground=COLORS["grey2"], font=FONTS["body"])
         style.configure("Accent.TLabel", background=COLORS["bg"], foreground=COLORS["accent"], font=FONTS["head"])
         style.configure("Card.TLabel", background=COLORS["bg2"], foreground=COLORS["text"], font=FONTS["body"])
+        style.configure("TCheckbutton", background=COLORS["bg2"], foreground=COLORS["text"], font=FONTS["body"])
+        style.map("TCheckbutton", background=[("active", COLORS["bg3"])])
         style.configure(
             "Accent.TButton",
             background=COLORS["white"],
             foreground="#0b0a0a",
             font=FONTS["head"],
-            padding=(14, 10),
+            padding=(16, 10),
         )
         style.map("Accent.TButton", background=[("active", COLORS["accent"])])
-        style.configure("Ghost.TButton", background=COLORS["bg3"], foreground=COLORS["white"], padding=(12, 8))
+        style.configure(
+            "Ghost.TButton",
+            background=COLORS["bg3"],
+            foreground=COLORS["white"],
+            font=FONTS["body"],
+            padding=(12, 8),
+        )
+        style.configure(
+            "TProgressbar",
+            troughcolor=COLORS["bg3"],
+            background=COLORS["accent"],
+            bordercolor=COLORS["line"],
+        )
         style.configure(
             "Treeview",
             background=COLORS["bg2"],
             fieldbackground=COLORS["bg2"],
             foreground=COLORS["text"],
-            rowheight=30,
+            rowheight=28,
             font=FONTS["body_sm"],
         )
-        style.configure("Treeview.Heading", background=COLORS["bg3"], foreground=COLORS["white"])
+        style.configure(
+            "Treeview.Heading",
+            background=COLORS["bg3"],
+            foreground=COLORS["white"],
+            font=FONTS["body"],
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", COLORS["accent_ink"])],
+            foreground=[("selected", COLORS["white"])],
+        )
 
     def _build(self) -> None:
-        outer = ttk.Frame(self)
+        outer = ttk.Frame(self, style="TFrame")
         outer.pack(fill="both", expand=True, padx=28, pady=22)
 
         ttk.Label(outer, text="TRISECURE", style="Accent.TLabel").pack(anchor="w")
-        ttk.Label(outer, text="TriSecure — Spot fraud & hacking attempts", style="Head.TLabel").pack(
-            anchor="w", pady=(4, 0)
-        )
+        ttk.Label(
+            outer,
+            text="Installable scanner — find weak spots before scammers do",
+            style="Head.TLabel",
+        ).pack(anchor="w", pady=(4, 0))
         ttk.Label(
             outer,
             text=(
-                "Interactive defensive training: recognize phishing, social engineering, "
-                "credential traps, payment scams, and account-takeover warning signs. "
-                "Education only — no offensive tooling."
+                "This is a real program you download and run. It actively scans a computer "
+                "you own for common susceptibility to hacking and scams, then shows plain "
+                "findings and fixes. The scan stays on your device. Pay "
+                f"{PRICE_DISPLAY} once for one scan — keep the report forever."
             ),
             style="Sub.TLabel",
             wraplength=900,
-        ).pack(anchor="w", pady=(10, 12))
+        ).pack(anchor="w", pady=(10, 16))
 
         self.status_var = tk.StringVar(value="Loading…")
-        ttk.Label(outer, textvariable=self.status_var, style="Sub.TLabel").pack(anchor="w", pady=(0, 10))
+        ttk.Label(outer, textvariable=self.status_var, style="Sub.TLabel").pack(anchor="w", pady=(0, 12))
 
-        paned = ttk.Frame(outer)
-        paned.pack(fill="both", expand=True)
+        card = ttk.Frame(outer, style="Card.TFrame")
+        card.pack(fill="x", pady=(0, 14))
+        inner = ttk.Frame(card, style="Card.TFrame")
+        inner.pack(fill="x", padx=16, pady=14)
+        ttk.Label(inner, text="Choose what to scan", style="Card.TLabel").pack(anchor="w", pady=(0, 8))
 
-        left = ttk.Frame(paned, style="Card.TFrame")
-        left.pack(side="left", fill="y", padx=(0, 14))
-        inner_l = ttk.Frame(left, style="Card.TFrame")
-        inner_l.pack(fill="both", padx=12, pady=12)
-        ttk.Label(inner_l, text="Lessons", style="Card.TLabel").pack(anchor="w", pady=(0, 8))
+        grid = ttk.Frame(inner, style="Card.TFrame")
+        grid.pack(fill="x")
+        for i, (key, label) in enumerate(MODULE_LABELS):
+            var = tk.BooleanVar(value=True)
+            self._module_vars[key] = var
+            ttk.Checkbutton(grid, text=label, variable=var).grid(
+                row=i // 2, column=i % 2, sticky="w", padx=(0, 28), pady=3
+            )
 
-        self.tree = ttk.Treeview(inner_l, columns=("title",), show="headings", height=18, selectmode="browse")
-        self.tree.heading("title", text="Module")
-        self.tree.column("title", width=280)
-        self.tree.pack(fill="y")
-        for L in list_lessons():
-            self.tree.insert("", "end", iid=L["id"], values=(f"{L['title']}  ({L['minutes']} min)",))
-        self.tree.bind("<<TreeviewSelect>>", self._on_select)
-
-        btns = ttk.Frame(inner_l, style="Card.TFrame")
-        btns.pack(fill="x", pady=(10, 0))
-        ttk.Button(btns, text="Start lesson", style="Accent.TButton", command=self._start_lesson).pack(fill="x")
-        ttk.Button(btns, text="Enter purchase code", style="Ghost.TButton", command=self._activate).pack(
-            fill="x", pady=(8, 0)
+        actions = ttk.Frame(outer, style="TFrame")
+        actions.pack(fill="x", pady=(4, 10))
+        self.scan_btn = ttk.Button(
+            actions, text="Run scan", style="Accent.TButton", command=self._start_scan
+        )
+        self.scan_btn.pack(side="left")
+        ttk.Button(actions, text=CTA_LABEL, style="Ghost.TButton", command=self._buy).pack(
+            side="left", padx=(10, 0)
+        )
+        ttk.Button(
+            actions, text="Enter purchase code", style="Ghost.TButton", command=self._activate_dialog
+        ).pack(side="left", padx=(10, 0))
+        ttk.Button(actions, text="Export report", style="Ghost.TButton", command=self._export).pack(
+            side="left", padx=(10, 0)
+        )
+        ttk.Button(actions, text="About privacy", style="Ghost.TButton", command=self._privacy).pack(
+            side="left", padx=(10, 0)
         )
 
-        self.right = ttk.Frame(paned)
-        self.right.pack(side="left", fill="both", expand=True)
+        self.progress = ttk.Progressbar(outer, mode="determinate", maximum=100)
+        self.progress.pack(fill="x", pady=(4, 6))
+        self.phase_var = tk.StringVar(value="Ready.")
+        ttk.Label(outer, textvariable=self.phase_var, style="Sub.TLabel").pack(anchor="w", pady=(0, 10))
 
-        self.content = tk.Text(
-            self.right,
-            wrap="word",
-            bg=COLORS["bg2"],
-            fg=COLORS["text"],
-            insertbackground=COLORS["white"],
-            relief="flat",
-            font=FONTS["body"],
-            padx=16,
-            pady=16,
-        )
-        self.content.pack(fill="both", expand=True)
-        self.content.insert(
-            "1.0",
-            "Select a lesson to learn how to spot fraud and hacking attempts.\n\n"
-            "TriSecure never teaches how to attack others — only how to recognize and refuse scams.",
-        )
-        self.content.configure(state="disabled")
+        cols = ("severity", "category", "title", "recommendation")
+        self.tree = ttk.Treeview(outer, columns=cols, show="headings", selectmode="browse")
+        self.tree.heading("severity", text="Severity")
+        self.tree.heading("category", text="Category")
+        self.tree.heading("title", text="Finding")
+        self.tree.heading("recommendation", text="Recommended action")
+        self.tree.column("severity", width=90, stretch=False)
+        self.tree.column("category", width=140, stretch=False)
+        self.tree.column("title", width=240)
+        self.tree.column("recommendation", width=420)
+        self.tree.pack(fill="both", expand=True)
 
-        self.quiz_frame = ttk.Frame(self.right)
-        self.choice_var = tk.IntVar(value=-1)
-        self.quiz_prompt = ttk.Label(self.quiz_frame, text="", style="Sub.TLabel", wraplength=560)
-        self.quiz_prompt.pack(anchor="w", pady=(8, 8))
-        self.choice_buttons: List[ttk.Radiobutton] = []
-        for i in range(4):
-            rb = ttk.Radiobutton(self.quiz_frame, text="", variable=self.choice_var, value=i)
-            rb.pack(anchor="w", pady=2)
-            self.choice_buttons.append(rb)
-        ttk.Button(self.quiz_frame, text="Check answer", style="Accent.TButton", command=self._check_answer).pack(
-            anchor="w", pady=(12, 0)
-        )
+        scroll = ttk.Scrollbar(self.tree, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
 
-        foot = ttk.Label(
-            outer,
-            text=f"{__product__} v{__version__}  ·  Tier 1 Recon Corp  ·  Defensive awareness education",
+        foot = ttk.Frame(outer, style="TFrame")
+        foot.pack(fill="x", pady=(10, 0))
+        ttk.Label(
+            foot,
+            text=(
+                f"{__product__} v{__version__}  ·  Tier 1 Recon Corp  ·  "
+                "Installable GUI + CLI binary — not a script pack"
+            ),
             style="Sub.TLabel",
-        )
-        foot.pack(anchor="w", pady=(12, 0))
+        ).pack(anchor="w")
 
-    def _status_license(self) -> None:
+    def _refresh_status(self) -> None:
         lic = self.license_mgr.current()
-        if lic.ok:
-            self.status_var.set(f"Purchase unlocked — {lic.customer_label or lic.license_id}")
+        unused = self.credits.unused_count
+        reports = len(self.credits.list_reports())
+        amount = self._cfg.display_amount or PRICE_DISPLAY
+
+        if unused > 0:
+            self.status_var.set(
+                f"Ready. {unused} paid scan credit(s). Past reports kept: {reports}."
+            )
+        elif lic.ok:
+            # Migrated / re-activated licenses grant credit if not already redeemed
+            granted = self.credits.grant_from_license(
+                lic.license_id, label=lic.customer_label or "", sweeps=1
+            )
+            if granted:
+                self.status_var.set(
+                    f"Purchase unlocked — 1 scan credit ready. Past reports kept: {reports}."
+                )
+            else:
+                self.status_var.set(
+                    f"Purchase code on file. No unused credits left "
+                    f"(Buy TriSecure {amount} for another scan). Reports kept: {reports}."
+                )
         elif lic.status == LicenseStatus.MISSING:
-            self.status_var.set("Try it free — after you pay $29.99, enter your purchase code for one scan.")
+            self.status_var.set(
+                f"Try a free demo scan, or {CTA_LABEL} ({amount}) for one paid scan "
+                "with a report you keep forever."
+            )
         else:
             self.status_var.set(lic.message)
 
-    def _on_select(self, _evt=None) -> None:
-        sel = self.tree.selection()
-        if not sel:
-            return
-        lesson = load_lesson(sel[0])
-        self._show_overview(lesson)
+    def _selected_modules(self) -> Set[str]:
+        return {k for k, v in self._module_vars.items() if v.get()}
 
-    def _show_overview(self, lesson: Dict[str, Any]) -> None:
-        self.quiz_frame.pack_forget()
-        self.content.configure(state="normal")
-        self.content.delete("1.0", "end")
-        lines = [
-            lesson["title"],
-            "",
-            lesson["summary"],
-            "",
-            "Objectives:",
-            *[f"• {o}" for o in lesson["objectives"]],
-            "",
-            "Press Start lesson to study the material and practice recognition scenarios.",
-        ]
-        self.content.insert("1.0", "\n".join(lines))
-        self.content.configure(state="disabled")
-
-    def _start_lesson(self) -> None:
-        sel = self.tree.selection()
-        if not sel:
-            messagebox.showinfo("Choose a lesson", "Select a module from the list first.")
-            return
-        self._lesson = load_lesson(sel[0])
-        self._scenario_idx = 0
-        self.content.configure(state="normal")
-        self.content.delete("1.0", "end")
-        for block in self._lesson["content"]:
-            self.content.insert("end", f"{block['heading']}\n\n{block['body']}\n\n")
-        self.content.configure(state="disabled")
-        if self._lesson.get("scenarios"):
-            self._show_scenario()
-
-    def _show_scenario(self) -> None:
-        assert self._lesson is not None
-        scenarios = self._lesson.get("scenarios") or []
-        if self._scenario_idx >= len(scenarios):
-            self.quiz_frame.pack_forget()
+    def _buy(self) -> None:
+        ok, detail = open_buy_trisecure(config=self._cfg)
+        if ok:
             messagebox.showinfo(
-                "Lesson complete",
-                f"Module finished. Practice score this session: {self._score_correct}/{self._score_total}.",
+                CTA_LABEL,
+                f"Opened checkout for {PRICE_DISPLAY}.\n\n"
+                "After payment, paste your purchase code here to unlock one scan.\n"
+                f"({detail})",
             )
-            return
-        sc = scenarios[self._scenario_idx]
-        self.quiz_frame.pack(fill="x", pady=(10, 0))
-        self.quiz_prompt.configure(text=f"Scenario {self._scenario_idx + 1}: {sc['prompt']}")
-        self.choice_var.set(-1)
-        for i, rb in enumerate(self.choice_buttons):
-            if i < len(sc["choices"]):
-                rb.configure(text=sc["choices"][i], state="normal")
-            else:
-                rb.configure(text="", state="disabled")
-
-    def _check_answer(self) -> None:
-        if not self._lesson:
-            return
-        scenarios = self._lesson.get("scenarios") or []
-        if self._scenario_idx >= len(scenarios):
-            return
-        sc = scenarios[self._scenario_idx]
-        choice = self.choice_var.get()
-        if choice < 0:
-            messagebox.showinfo("Pick an answer", "Select one option first.")
-            return
-        self._score_total += 1
-        if choice == sc["answer"]:
-            self._score_correct += 1
-            messagebox.showinfo("Correct", sc["explain"])
         else:
-            messagebox.showinfo("Not quite", sc["explain"])
-        self._scenario_idx += 1
-        self._show_scenario()
+            messagebox.showerror(CTA_LABEL, detail)
 
-    def _activate(self) -> None:
+    def _start_scan(self) -> None:
+        if self._scanning:
+            return
+        modules = self._selected_modules()
+        if not modules:
+            messagebox.showinfo("Select modules", "Choose at least one area to scan.")
+            return
+
+        use_paid = self.credits.unused_count > 0
+        if not use_paid:
+            # Offer demo without consuming credits
+            proceed = messagebox.askyesno(
+                "Demo scan",
+                "No paid scan credit yet.\n\n"
+                f"Run a free demo scan now, or cancel and click {CTA_LABEL} "
+                f"({PRICE_DISPLAY}) for one paid scan with a forever report?",
+            )
+            if not proceed:
+                return
+
+        self._scanning = True
+        self.scan_btn.configure(state="disabled")
+        self.progress["value"] = 0
+        self.phase_var.set("Starting scan…")
+        for item in self.tree.get_children():
+            self.tree.delete(item)
+
+        module_list = sorted(modules)
+
+        def worker() -> None:
+            def on_progress(p: ScanProgress) -> None:
+                self.after(0, lambda: self._on_progress(p))
+
+            try:
+                if use_paid:
+                    outcome = run_paid_sweep(
+                        modules=module_list,
+                        on_progress=on_progress,
+                        store=self.credits,
+                    )
+                    result_dict = outcome["result"]
+                    report_path = outcome["report_path"]
+                    self.after(
+                        0,
+                        lambda: self._scan_done_paid(result_dict, report_path),
+                    )
+                    return
+                result = ScanEngine(product=__product__, version=__version__).run(
+                    modules=module_list, on_progress=on_progress
+                )
+            except SweepGateError as exc:
+                self.after(0, lambda: self._scan_failed(str(exc)))
+                return
+            except Exception as exc:  # noqa: BLE001
+                self.after(0, lambda: self._scan_failed(str(exc)))
+                return
+            self.after(0, lambda: self._scan_done_demo(result))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_progress(self, p: ScanProgress) -> None:
+        pct = int((p.current / max(p.total, 1)) * 100)
+        self.progress["value"] = pct
+        self.phase_var.set(f"Scanning: {p.message} ({p.current}/{p.total})")
+
+    def _scan_failed(self, err: str) -> None:
+        self._scanning = False
+        self.scan_btn.configure(state="normal")
+        self.phase_var.set("Scan failed.")
+        messagebox.showerror("Scan failed", err)
+        self._refresh_status()
+
+    def _fill_findings(self, findings: list) -> None:
+        for f in findings:
+            if isinstance(f, dict):
+                sev = str(f.get("severity", "info"))
+                self.tree.insert(
+                    "",
+                    "end",
+                    values=(
+                        sev.upper(),
+                        f.get("category", ""),
+                        f.get("title", ""),
+                        f.get("recommendation", ""),
+                    ),
+                    tags=(sev,),
+                )
+            else:
+                self.tree.insert(
+                    "",
+                    "end",
+                    values=(f.severity.upper(), f.category, f.title, f.recommendation),
+                    tags=(f.severity,),
+                )
+        for sev, color in SEVERITY_COLORS.items():
+            self.tree.tag_configure(sev, foreground=color)
+
+    def _scan_done_demo(self, result: ScanResult) -> None:
+        self._scanning = False
+        self.scan_btn.configure(state="normal")
+        self.scan_result = result
+        self._last_report_path = ""
+        self.progress["value"] = 100
+        counts = result.summary.get("finding_counts", {})
+        self.phase_var.set(
+            f"Demo scan complete. {result.summary.get('total_findings', 0)} findings — "
+            f"critical {counts.get('critical', 0)}, high {counts.get('high', 0)}, "
+            f"medium {counts.get('medium', 0)}. Buy TriSecure to keep a forever report."
+        )
+        self._fill_findings(result.findings)
+        self._refresh_status()
+
+    def _scan_done_paid(self, result_dict: dict, report_path: str) -> None:
+        self._scanning = False
+        self.scan_btn.configure(state="normal")
+        self._last_report_path = report_path
+        # Store a lightweight ScanResult for export convenience
+        findings_raw = result_dict.get("findings") or []
+        from ..scanner.engine import Finding
+
+        findings = [
+            Finding(
+                category=f.get("category", ""),
+                severity=f.get("severity", "info"),
+                title=f.get("title", ""),
+                detail=f.get("detail", ""),
+                recommendation=f.get("recommendation", ""),
+                action_id=f.get("action_id", ""),
+            )
+            for f in findings_raw
+            if isinstance(f, dict)
+        ]
+        self.scan_result = ScanResult(
+            product=result_dict.get("product", __product__),
+            version=result_dict.get("version", __version__),
+            scanned_at=result_dict.get("scanned_at", ""),
+            platform=result_dict.get("platform", ""),
+            hostname_hash=result_dict.get("hostname_fingerprint", ""),
+            findings=findings,
+            summary=result_dict.get("summary") or {},
+        )
+        self.progress["value"] = 100
+        counts = (result_dict.get("summary") or {}).get("finding_counts", {})
+        total = (result_dict.get("summary") or {}).get("total_findings", len(findings))
+        self.phase_var.set(
+            f"Scan complete. {total} findings — "
+            f"critical {counts.get('critical', 0)}, high {counts.get('high', 0)}, "
+            f"medium {counts.get('medium', 0)}. Report kept forever:\n{report_path}"
+        )
+        self._fill_findings(findings)
+        self._refresh_status()
+
+    def _activate_dialog(self) -> None:
         win = tk.Toplevel(self)
         win.title("Enter purchase code")
         win.configure(bg=COLORS["bg"])
-        win.geometry("560x240")
+        win.geometry("560x260")
         win.transient(self)
         win.grab_set()
-        ttk.Label(win, text="Paste the code from your purchase email", style="Head.TLabel").pack(
+
+        ttk.Label(win, text="Paste the code from your purchase", style="Head.TLabel").pack(
             anchor="w", padx=20, pady=(20, 8)
         )
         ttk.Label(
             win,
-            text="Pay $29.99 once. Get one scan. See results. Keep them forever.",
+            text=f"Pay {PRICE_DISPLAY} once. Get one scan. See results. Keep the report forever.",
             style="Sub.TLabel",
             wraplength=500,
         ).pack(anchor="w", padx=20)
-        text = tk.Text(win, height=4, bg=COLORS["bg2"], fg=COLORS["white"], insertbackground=COLORS["white"], relief="flat")
-        text.pack(fill="x", padx=20, pady=8)
+
+        text = tk.Text(
+            win,
+            height=4,
+            bg=COLORS["bg2"],
+            fg=COLORS["white"],
+            insertbackground=COLORS["white"],
+            relief="flat",
+        )
+        text.pack(fill="x", padx=20, pady=12)
 
         def submit() -> None:
-            info = self.license_mgr.activate(text.get("1.0", "end").strip())
+            token = text.get("1.0", "end").strip()
+            info = self.license_mgr.activate(token)
             if info.ok:
-                messagebox.showinfo("Unlocked", "You are all set. Your one scan is ready.")
-                self._status_license()
+                granted = self.credits.grant_from_license(
+                    info.license_id, label=info.customer_label or "", sweeps=1
+                )
+                if granted:
+                    messagebox.showinfo(
+                        "Unlocked",
+                        "You are all set. Your one scan credit is ready. "
+                        "Run a scan to see findings — the report stays forever.",
+                    )
+                else:
+                    messagebox.showinfo(
+                        "Already used",
+                        "This purchase code was already redeemed. "
+                        f"Buy TriSecure again ({PRICE_DISPLAY}) for another scan. "
+                        "Past reports remain on this computer.",
+                    )
+                self._refresh_status()
                 win.destroy()
             else:
                 messagebox.showerror("Could not unlock", info.message)
 
-        ttk.Button(win, text="Unlock", style="Accent.TButton", command=submit).pack(anchor="e", padx=20, pady=12)
+        ttk.Button(win, text="Unlock", style="Accent.TButton", command=submit).pack(
+            anchor="e", padx=20, pady=(0, 16)
+        )
+
+    def _export(self) -> None:
+        if self._last_report_path:
+            messagebox.showinfo(
+                "Report already saved",
+                f"Your paid report is kept forever at:\n{self._last_report_path}",
+            )
+            return
+        if not self.scan_result:
+            messagebox.showinfo("No report", "Run a scan before exporting.")
+            return
+        path = filedialog.asksaveasfilename(
+            defaultextension=".json",
+            filetypes=[("JSON report", "*.json"), ("All files", "*.*")],
+            initialfile="trisecure-report.json",
+        )
+        if not path:
+            return
+        data = self.scan_result.to_dict()
+        if self.credits.unused_count < 1 and not self.license_mgr.current().ok:
+            data["license_mode"] = "demo"
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2)
+        messagebox.showinfo("Exported", f"Report saved to:\n{path}")
+
+    def _privacy(self) -> None:
+        messagebox.showinfo(
+            "Privacy",
+            "TriSecure is an installable program that scans computers you own.\n\n"
+            "• The scan stays on this computer\n"
+            "• We do not take passwords or personal files\n"
+            "• You see plain findings on what to fix\n"
+            "• After you pay, your purchase code unlocks one scan\n"
+            "• Paid reports stay on this computer forever\n\n"
+            "This is not hacking software and not a script pack.",
+        )
 
 
 def run_app() -> None:
-    TriSecureApp().mainloop()
+    app = TriSecureApp()
+    app.mainloop()

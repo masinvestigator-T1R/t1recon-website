@@ -1,6 +1,10 @@
 # TriSecure Stripe Checkout
 
-Hosted Stripe Checkout for **TriSecure**. Pay **$29.99** once. Get one scan. See results. Keep them forever. No monthly plan. Button: **Buy TriSecure**. Stripe Price ID via `STRIPE_PRICE_ID_TRISECURE` (legacy `STRIPE_PRICE_ID_TOP_TIER` still accepted).
+Hosted Stripe Checkout for **TriSecure**. Pay **$29.99** once. Get one scan on the installable TriSecure program. See findings. Keep the report forever. No monthly plan. Button: **Buy TriSecure**.
+
+For GitHub Pages, prefer a public Stripe **Payment Link** in `assets/trisecure-checkout-config.js` (`paymentLinkUrl`) — no Node server required. Optional: this `checkout/` API creates Checkout Sessions for the same Price.
+
+Price ID env: `STRIPE_PRICE_ID_TRISECURE` (also `STRIPE_PRICE_ID`; legacy `STRIPE_PRICE_ID_TOP_TIER` still accepted).
 
 ## Quick start (test mode)
 
@@ -9,9 +13,11 @@ cd checkout
 cp .env.example .env
 # Fill STRIPE_SECRET_KEY=sk_test_…  STRIPE_PUBLISHABLE_KEY=pk_test_…
 # STRIPE_WEBHOOK_SECRET=whsec_…  STRIPE_PRICE_ID_TRISECURE=price_…  (one-time Price)
+# Optional: STRIPE_PAYMENT_LINK_URL=https://buy.stripe.com/…
 npm install
 npm start
 ```
+
 
 Forward webhooks locally:
 

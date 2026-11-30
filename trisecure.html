@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TriSecure | Fraud awareness &amp; preventative assessment | Tier 1 Recon Corp</title>
-<meta name="description" content="TriSecure from Tier 1 Recon — learn to spot scams, then pay $29.99 once for one computer scan. See your results and keep them forever. No subscription.">
+<title>TriSecure | Installable security scanner | Tier 1 Recon Corp</title>
+<meta name="description" content="TriSecure from Tier 1 Recon — download a real program that scans your computer for susceptibility to hacking and scams. Pay $29.99 once for one scan. Keep the report forever.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="assets/trisecure-checkout-config.js"></script>
 </head>
 <body>
 
@@ -33,15 +34,15 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">Tier 1 Recon &middot; Simple security tools</p>
+      <p class="eyebrow">Tier 1 Recon &middot; Installable program</p>
       <h1>TriSecure</h1>
-      <p class="sub">Learn how to spot scams and fake messages. Then check a computer you own for common weak spots. Pay once. Get one scan. See your results. Keep them forever.</p>
+      <p class="sub">Download a real program. Install and run it. It actively scans a computer you own for common weak spots — susceptibility to hacking and scams — and shows what&#8217;s wrong. Pay once. Get one scan. Keep the report forever.</p>
       <div class="btns" style="margin-top:28px">
         <button type="button" class="btn btn-primary" id="buy-trisecure">Buy TriSecure</button>
-        <a class="btn btn-secondary" href="#includes">What&#8217;s included</a>
+        <a class="btn btn-secondary" href="#download">Download &amp; install</a>
       </div>
-      <p class="small" id="price-display" style="margin-top:16px">Price: <span id="display-amount">$29.99</span> <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
-      <p class="small" style="margin-top:8px">Pay $29.99 once. Get one scan. No monthly plan. No extra tiers.</p>
+      <p class="small" id="price-display" style="margin-top:16px">Price: <span id="display-amount">$29.99</span> <span id="currency-label">CAD</span> <span id="stripe-mode" style="color:var(--grey-1)"></span></p>
+      <p class="small" style="margin-top:8px">Pay $29.99 once. Get one scan. No monthly plan. Not a script pack.</p>
       <p class="small" id="checkout-msg" hidden></p>
     </div>
   </section>
@@ -49,31 +50,38 @@
   <section class="block" id="includes">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Included</p>
-        <h2>Lessons that teach you to spot scams</h2>
+        <p class="eyebrow">What you get</p>
+        <h2>A runnable scanner that shows findings</h2>
       </div>
       <div class="prose">
         <ul class="checks" style="grid-template-columns:1fr">
-          <li>A simple trainer app (Linux) with practice examples</li>
-          <li>Offline lessons you can keep (<code>TriSecure-courseware.zip</code>)</li>
-          <li>Covers fake emails, fake login pages, payment scams, and account-takeover warning signs</li>
-          <li>Pay $29.99 once — get one computer scan; your report is yours to keep forever</li>
+          <li>Installable GUI binary that runs a real local security scan</li>
+          <li>Matching CLI binary for the same scan from a terminal</li>
+          <li>Findings for system, accounts, network, software, sharing, browser, and backup posture</li>
+          <li>Pay $29.99 once — one scan; your report stays on your computer forever</li>
         </ul>
-        <p style="margin-top:20px"><a class="link" href="downloads/trisecure/">Download after you buy</a> · <a class="link" href="products/trisecure-success.html">After-payment page</a></p>
+        <p style="margin-top:20px">TriSecure is <strong style="font-weight:600">not</strong> a script, snippet, or code pack. You download a program, run it, and see results.</p>
       </div>
     </div>
   </section>
 
-  <section class="block light">
+  <section class="block light" id="download">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Also included</p>
-        <h2>One computer scan</h2>
+        <p class="eyebrow">Install</p>
+        <h2>Linux now. Mac &amp; Windows next.</h2>
       </div>
       <div class="prose">
-        <p>TriSecure Assess checks a computer you own and shows plain-language tips to make it safer. The scan stays on your device.</p>
-        <p>Your $29.99 purchase includes <strong style="font-weight:600">one scan</strong>. See the results. Keep the report forever. Buy again only if you want another scan.</p>
-        <p><a class="link" href="products/trisecure-assess.html">Computer scan product page</a> — details and downloads.</p>
+        <p>Current downloads (Linux x86_64). After you buy, the success page links the same packages.</p>
+        <ul>
+          <li><a class="link" href="downloads/trisecure/TriSecure-linux-x86_64">TriSecure-linux-x86_64</a> — desktop app</li>
+          <li><a class="link" href="downloads/trisecure/TriSecure-cli-linux-x86_64">TriSecure-cli-linux-x86_64</a> — command line</li>
+          <li><a class="link" href="downloads/trisecure/INSTALL-linux.txt">INSTALL-linux.txt</a> — how to run it</li>
+          <li><a class="link" href="downloads/trisecure/SHA256SUMS.txt">SHA256SUMS.txt</a></li>
+        </ul>
+        <p>Linux: download → <code>chmod +x TriSecure-linux-x86_64</code> → run → paste purchase code → Run scan.</p>
+        <p>Windows and Mac installers are planned. Contact <a class="mail" href="mailto:info@t1recon.com">info@t1recon.com</a> for platform status.</p>
+        <p style="margin-top:16px"><a class="link" href="products/trisecure-success.html">After-payment page</a> · <a class="link" href="products/trisecure-assess.html">Same engine details</a></p>
       </div>
     </div>
   </section>
@@ -86,10 +94,10 @@
       </div>
       <div class="prose">
         <ol>
-          <li>Click Buy TriSecure. Stripe takes your payment (your card details never touch this website).</li>
+          <li>Click Buy TriSecure. Stripe takes your payment (card details never touch this website).</li>
           <li>Pay $29.99 once. That unlocks one scan. Your report is yours to keep forever.</li>
-          <li>The next page shows your purchase code and download links.</li>
-          <li>If you cancel, you are not charged.</li>
+          <li>Download the GUI or CLI binary, run it, paste your purchase code.</li>
+          <li>Run the scan and read the findings. If you cancel checkout, you are not charged.</li>
         </ol>
       </div>
     </div>
@@ -132,38 +140,40 @@
 
 <script>
 (function () {
+  var cfg = window.TRISECURE_CHECKOUT || {};
   var params = new URLSearchParams(location.search);
-  var API = params.get("api") || localStorage.getItem("trisecureCheckoutApi") || "http://127.0.0.1:4242";
+  var API = params.get("api") || localStorage.getItem("trisecureCheckoutApi") || cfg.checkoutApiUrl || "";
+  var paymentLink = (cfg.paymentLinkUrl || "").trim();
   var msg = document.getElementById("checkout-msg");
   var amountEl = document.getElementById("display-amount");
+  var currencyEl = document.getElementById("currency-label");
   var modeEl = document.getElementById("stripe-mode");
   var buyBtn = document.getElementById("buy-trisecure");
+
+  amountEl.textContent = cfg.displayAmount || "$29.99";
+  currencyEl.textContent = cfg.currencyLabel || "CAD";
 
   if (params.get("canceled") === "1") {
     msg.hidden = false;
     msg.textContent = "Checkout canceled — no charge was made.";
   }
 
-  fetch(API + "/api/config")
-    .then(function (r) { return r.json(); })
-    .then(function (cfg) {
-      if (cfg.displayAmount) amountEl.textContent = cfg.displayAmount;
-      if (cfg.mode) modeEl.textContent = "(" + cfg.mode + " mode)";
-      if (!cfg.priceConfigured) {
-        msg.hidden = false;
-        msg.textContent = "Payments are almost ready — the TriSecure price is not set on the server yet.";
-      }
-    })
-    .catch(function () {
-      modeEl.textContent = "(payment server offline)";
-    });
-
-  buyBtn.addEventListener("click", function () {
+  function startCheckout() {
     buyBtn.disabled = true;
+    if (paymentLink) {
+      window.location.href = paymentLink;
+      return;
+    }
+    if (!API) {
+      msg.hidden = false;
+      msg.textContent = "Stripe Payment Link not configured yet. Set paymentLinkUrl in assets/trisecure-checkout-config.js (same $29.99 Price), or start checkout/ with STRIPE_PRICE_ID_TRISECURE.";
+      buyBtn.disabled = false;
+      return;
+    }
     fetch(API + "/api/checkout/trisecure", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({})
+      body: JSON.stringify({ source: "website" })
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
@@ -177,10 +187,32 @@
       })
       .catch(function () {
         msg.hidden = false;
-        msg.textContent = "Could not reach the payment server at " + API;
+        msg.textContent = "Could not reach checkout API at " + API + ". Prefer setting paymentLinkUrl for GitHub Pages.";
         buyBtn.disabled = false;
       });
-  });
+  }
+
+  if (API) {
+    fetch(API + "/api/config")
+      .then(function (r) { return r.json(); })
+      .then(function (remote) {
+        if (remote.displayAmount) amountEl.textContent = remote.displayAmount;
+        if (remote.currencyLabel) currencyEl.textContent = remote.currencyLabel;
+        if (remote.mode) modeEl.textContent = "(" + remote.mode + " mode)";
+        if (remote.paymentLinkUrl && !paymentLink) paymentLink = remote.paymentLinkUrl;
+        if (!remote.priceConfigured && !paymentLink) {
+          msg.hidden = false;
+          msg.textContent = "Checkout API is up, but the TriSecure Stripe price is not set yet.";
+        }
+      })
+      .catch(function () {
+        if (!paymentLink) modeEl.textContent = "(optional checkout API offline — Payment Link preferred)";
+      });
+  } else if (!paymentLink) {
+    modeEl.textContent = "(awaiting Stripe Payment Link)";
+  }
+
+  buyBtn.addEventListener("click", startCheckout);
 })();
 </script>
 

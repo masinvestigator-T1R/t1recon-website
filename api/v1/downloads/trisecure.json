@@ -3,24 +3,28 @@
   "purchase_model": "one_time",
   "display_amount": "$29.99",
   "scans_per_purchase": 1,
+  "report_expires": false,
   "subscriptions": false,
   "multiple_tiers": false,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "packages": [
     {
       "id": "linux-gui",
       "filename": "TriSecure-linux-x86_64",
-      "path": "/downloads/trisecure/TriSecure-linux-x86_64"
+      "path": "/downloads/trisecure/TriSecure-linux-x86_64",
+      "role": "desktop scanner"
     },
     {
       "id": "linux-cli",
       "filename": "TriSecure-cli-linux-x86_64",
-      "path": "/downloads/trisecure/TriSecure-cli-linux-x86_64"
+      "path": "/downloads/trisecure/TriSecure-cli-linux-x86_64",
+      "role": "CLI scanner"
     },
     {
-      "id": "courseware",
-      "filename": "TriSecure-courseware.zip",
-      "path": "/downloads/trisecure/TriSecure-courseware.zip"
+      "id": "install-linux",
+      "filename": "INSTALL-linux.txt",
+      "path": "/downloads/trisecure/INSTALL-linux.txt",
+      "role": "install instructions"
     },
     {
       "id": "checksums",
@@ -29,9 +33,8 @@
     }
   ],
   "flow": [
-    "Buy TriSecure on /trisecure.html (Stripe Checkout, pay $29.99 once)",
-    "After payment: one scan unlocked; report is yours to keep forever",
-    "Success page shows purchase code + links under /downloads/trisecure/",
-    "Customer pastes purchase code in TriSecure app"
+    "Buy TriSecure on /trisecure.html (Stripe Payment Link or Checkout, pay $29.99 once)",
+    "Download installable GUI or CLI binary under /downloads/trisecure/",
+    "Run the program, paste purchase code, run one scan; report kept forever"
   ]
 }

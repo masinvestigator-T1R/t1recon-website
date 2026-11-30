@@ -104,7 +104,7 @@ class AssessApp(tk.Tk):
                 "Linux-ready secure assessment of your own device. "
                 "Tri-secure posture checks stay local — no passwords, personal files, or secrets are collected. "
                 "Results stay on this computer unless you export the report. "
-                "A matching tri-secure CLI is available for scripted runs."
+                "A matching CLI binary is available for the same local scan."
             ),
             style="Sub.TLabel",
             wraplength=900,
