@@ -20,9 +20,10 @@ window.TRISECURE_CHECKOUT = {
   reportExpires: false,
   subscriptions: false,
   /**
-   * Stripe Payment Link for THIS product/price only (buy.stripe.com/… or
-   * checkout.stripe.com/c/pay/…). Leave empty until the operator pastes the live/test link.
-   * Payment Links are public buy URLs — not secrets.
+   * Stripe Payment Link for THIS $29.99 product/price only (buy.stripe.com/… or
+   * checkout.stripe.com/c/pay/…). Stub stays empty until the operator pastes the
+   * live/test link (same Price as in-app Buy TriSecure). Public buy URL — not a secret.
+   * Never put sk_ / whsec_ here.
    */
   paymentLinkUrl: "",
   /** Optional hosted Checkout API (Node checkout/). Not required when paymentLinkUrl is set. */

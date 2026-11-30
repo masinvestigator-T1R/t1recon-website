@@ -19,7 +19,7 @@ const Stripe = require("stripe");
 const { fulfillCheckoutSession, readFulfillment } = require("./lib/fulfillment");
 
 const PORT = Number(process.env.PORT || 4242);
-const SITE_URL = (process.env.SITE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://t1recon.com").replace(/\/$/, "");
 const MODE = process.env.STRIPE_MODE || "test";
 
 function requireEnv(name) {
@@ -135,6 +135,7 @@ async function createTriSecureCheckout(req, res) {
       throw new Error("Missing required env: STRIPE_PRICE_ID_TRISECURE");
     }
     const email = (req.body && req.body.email) || undefined;
+    const source = (req.body && req.body.source) || "website";
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -144,10 +145,17 @@ async function createTriSecureCheckout(req, res) {
       customer_email: email,
       metadata: {
         product: "trisecure",
+        purchase_model: "one_time_scan",
+        scans: "1",
+        report_expires: "false",
+        source: String(source),
       },
       payment_intent_data: {
         metadata: {
           product: "trisecure",
+          purchase_model: "one_time_scan",
+          scans: "1",
+          source: String(source),
         },
       },
     });
@@ -156,6 +164,8 @@ async function createTriSecureCheckout(req, res) {
       id: session.id,
       url: session.url,
       mode: MODE,
+      amount: trisecureDisplayAmount(),
+      currency: trisecureCurrencyLabel(),
     });
   } catch (err) {
     console.error("Checkout session error:", err.message);
@@ -164,6 +174,7 @@ async function createTriSecureCheckout(req, res) {
 }
 
 app.post("/api/checkout/trisecure", createTriSecureCheckout);
+app.post("/api/checkout/top-tier", createTriSecureCheckout); // compat alias — same $29.99 Price
 
 app.get("/api/fulfillment/:sessionId", (req, res) => {
   const record = readFulfillment(req.params.sessionId);
