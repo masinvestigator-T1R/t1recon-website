@@ -32,7 +32,7 @@
     <div class="wrap">
       <p class="eyebrow">TriSecure</p>
       <h1>Payment received</h1>
-      <p class="sub">Thanks — your $29.99 payment went through. Download the installable TriSecure program, paste your purchase code, run one scan, and keep the report forever.</p>
+      <p class="sub">Thanks — your $29.99 payment went through. Download the installable TriSecure program, paste your purchase code, run one scan, and keep the report forever. Your purchase code appears below once fulfillment finishes.</p>
     </div>
   </section>
   <section class="block light">
@@ -54,17 +54,38 @@
 <script>
 (function () {
   var cfg = window.TRISECURE_CHECKOUT || {};
-  var API = new URLSearchParams(location.search).get("api") || localStorage.getItem("trisecureCheckoutApi") || cfg.checkoutApiUrl || "http://127.0.0.1:4242";
-  var sid = new URLSearchParams(location.search).get("session_id");
+  var params = new URLSearchParams(location.search);
+  var API = params.get("api") || localStorage.getItem("trisecureCheckoutApi") || cfg.checkoutApiUrl || "";
+  var sid = params.get("session_id");
   var status = document.getElementById("status");
   var tokenEl = document.getElementById("token");
+
+  function looksLikeCheckoutSession(id) {
+    return typeof id === "string" && /^cs_(test|live)_/.test(id);
+  }
+
   if (!sid) {
-    status.textContent = "If Stripe redirected you here without a session id, check your email for the purchase code, then download TriSecure below.";
+    status.textContent = "No payment session was found on this page. Open it from the Stripe success redirect after buying TriSecure, or check your email for the purchase code and download below.";
     return;
   }
+
+  if (!looksLikeCheckoutSession(sid)) {
+    status.textContent = "That payment session id is not valid. Start again from Buy TriSecure so Stripe can issue a fresh session.";
+    return;
+  }
+
+  if (!API) {
+    // Static GitHub Pages cannot call Stripe secrets. Operator must host checkout/
+    // or email the purchase code. Still acknowledge a well-formed session id.
+    status.textContent = "Payment session received (" + sid.slice(0, 18) + "…). Automatic purchase-code delivery needs the checkout fulfillment API (checkoutApiUrl) or a support email with this session id. You can still download TriSecure below.";
+    return;
+  }
+
   function poll(n) {
-    fetch(API + "/api/fulfillment/" + encodeURIComponent(sid))
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    fetch(API.replace(/\/$/, "") + "/api/fulfillment/" + encodeURIComponent(sid))
+      .then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+      })
       .then(function (res) {
         if (res.ok && res.j.token) {
           status.textContent = "Ready. Copy this purchase code into TriSecure to unlock your one scan:";
@@ -72,16 +93,21 @@
           tokenEl.textContent = res.j.token;
           return;
         }
+        var err = (res.j && (res.j.message || res.j.error)) || "";
+        if (/session\s*id\s*is\s*invalid|invalid\s*session|no such checkout\.session/i.test(String(err))) {
+          status.textContent = "That payment session is no longer valid. If you were charged, contact support with session " + sid + ". Otherwise click Buy TriSecure again.";
+          return;
+        }
         if (n < 15) {
-          status.textContent = "Waiting for webhook fulfillment… (" + (n + 1) + ")";
+          status.textContent = "Waiting for purchase code… (" + (n + 1) + ")";
           setTimeout(function () { poll(n + 1); }, 1500);
         } else {
-          status.textContent = "Fulfillment not ready yet. If payment succeeded, contact support with session " + sid;
+          status.textContent = "Purchase code not ready yet. If payment succeeded, contact support with session " + sid;
         }
       })
       .catch(function () {
         if (n < 15) setTimeout(function () { poll(n + 1); }, 1500);
-        else status.textContent = "Could not reach fulfillment API. Download TriSecure below and contact support with session " + sid;
+        else status.textContent = "Could not reach the fulfillment server. Download TriSecure below and keep this session id for support: " + sid;
       });
   }
   poll(0);

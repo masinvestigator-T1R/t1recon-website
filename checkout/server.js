@@ -166,7 +166,16 @@ async function createTriSecureCheckout(req, res) {
 app.post("/api/checkout/trisecure", createTriSecureCheckout);
 
 app.get("/api/fulfillment/:sessionId", (req, res) => {
-  const record = readFulfillment(req.params.sessionId);
+  const sessionId = String(req.params.sessionId || "").trim();
+  // Reject obviously bad ids early (avoids "session ID is invalid" style confusion).
+  if (!/^cs_(test|live)_/.test(sessionId)) {
+    return res.status(400).json({
+      error: "session_id_invalid",
+      message:
+        "That payment session id is not valid. Start again from Buy TriSecure for a fresh checkout.",
+    });
+  }
+  const record = readFulfillment(sessionId);
   if (!record) {
     return res.status(404).json({
       error: "not_ready",

@@ -158,19 +158,28 @@
     msg.textContent = "Checkout canceled — no charge was made.";
   }
 
+  function friendlyCheckoutError(raw) {
+    var t = String(raw || "");
+    if (/session\s*id\s*is\s*invalid/i.test(t) || /invalid\s*session/i.test(t) || /no such checkout\.session/i.test(t)) {
+      return "That payment session is no longer valid. Click Buy TriSecure again for a fresh checkout.";
+    }
+    return t || "Could not start payment. Please try again.";
+  }
+
   function startCheckout() {
     buyBtn.disabled = true;
+    // Prefer Payment Link (works on GitHub Pages without a Node server)
     if (paymentLink) {
       window.location.href = paymentLink;
       return;
     }
     if (!API) {
       msg.hidden = false;
-      msg.textContent = "Stripe Payment Link not configured yet. Set paymentLinkUrl in assets/trisecure-checkout-config.js (same $29.99 Price), or start checkout/ with STRIPE_PRICE_ID_TRISECURE.";
+      msg.textContent = "Checkout is almost ready. Paste the Stripe Payment Link into assets/trisecure-checkout-config.js (paymentLinkUrl), or host checkout/ with STRIPE_PRICE_ID_TRISECURE.";
       buyBtn.disabled = false;
       return;
     }
-    fetch(API + "/api/checkout/trisecure", {
+    fetch(API.replace(/\/$/, "") + "/api/checkout/trisecure", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ source: "website" })
@@ -182,12 +191,12 @@
           return;
         }
         msg.hidden = false;
-        msg.textContent = (res.j && res.j.message) || "Could not start payment. Please try again.";
+        msg.textContent = friendlyCheckoutError(res.j && (res.j.message || res.j.error));
         buyBtn.disabled = false;
       })
       .catch(function () {
         msg.hidden = false;
-        msg.textContent = "Could not reach checkout API at " + API + ". Prefer setting paymentLinkUrl for GitHub Pages.";
+        msg.textContent = "Could not reach the payment server. Prefer a Stripe Payment Link in trisecure-checkout-config.js for this static site.";
         buyBtn.disabled = false;
       });
   }
