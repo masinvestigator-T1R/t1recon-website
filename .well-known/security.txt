@@ -1,0 +1,11 @@
+# Tier 1 Recon Corp — security contact (RFC 9116)
+# https://t1recon.com/.well-known/security.txt
+
+Contact: mailto:security@t1recon.com
+Contact: mailto:info@t1recon.com
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://t1recon.com/.well-known/security.txt
+Policy: https://t1recon.com/docs/security-policy.html
+Hiring: mailto:info@t1recon.com
+Acknowledgments: https://t1recon.com/docs/security-acknowledgments.html

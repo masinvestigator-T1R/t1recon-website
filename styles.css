@@ -171,6 +171,8 @@ form.enquiry h2{color:var(--ink);font-size:2rem;margin-bottom:8px}
 .field{margin-bottom:20px}
 .field label,.field legend{display:block;font-family:var(--head);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:6px;padding:0}
 .field .hint{font-size:.85rem;color:var(--ink-2);margin:4px 0 0}
+.field .optional{font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:500;font-size:.85rem;color:var(--ink-2)}
+.field-error{min-height:1.2em;margin:6px 0 0;font-size:.9rem;color:#8a1f1f}
 .field input[type=text],.field input[type=tel],.field input[type=email],.field textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #b9b4a9;background:#fff;color:var(--ink);border-radius:2px}
 .field input:focus,.field textarea:focus{outline:2px solid var(--accent-ink);outline-offset:1px;border-color:var(--accent-ink)}
 .field textarea{min-height:150px;resize:vertical}
