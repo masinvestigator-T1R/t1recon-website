@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maxam Enterprise — Transparency</title>
+  <link rel="stylesheet" href="../src/renderer/styles.css" />
+  <style>@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap'); .app{display:flex!important}</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="../src/assets/brand-mark.svg" alt="" />
+        <div>
+          <div class="brand-name">Maxam Enterprise</div>
+          <div class="brand-sub">Transparency Center</div>
+        </div>
+      </div>
+      <div class="top-actions"><button class="btn ghost">Export logs</button></div>
+    </header>
+    <nav class="nav">
+      <button>Malware & Spyware</button>
+      <button>Protection Health</button>
+      <button class="active">Transparency</button>
+    </nav>
+    <main>
+      <article class="panel">
+        <header><h3>Transparency Center</h3></header>
+        <div class="grid two">
+          <div>
+            <h4>What this app can see & do</h4>
+            <p class="muted">Read-only by default. Never stores or changes passwords. No telemetry. Every action is logged.</p>
+            <ul class="muted"><li>File hashes in folders you choose to scan</li><li>LaunchAgents / TCC grants / listeners</li><li>Quarantine only after your confirmation</li></ul>
+          </div>
+          <div>
+            <h4>Data leaving this Mac</h4>
+            <div class="q-item"><strong>MalwareBazaar hash lookup</strong><div class="muted">Sends SHA-256 only — never file contents</div></div>
+            <div class="q-item"><strong>Local malware & spyware</strong><div class="muted">Stays on this Mac</div></div>
+          </div>
+        </div>
+        <h4>Live activity feed</h4>
+        <div class="feed">
+          <div class="item"><time>2026-12-06T17:28:16Z</time><div><strong>quick_scan_complete</strong> — Quick scan complete — overall threat</div></div>
+          <div class="item"><time>2026-12-06T17:28:10Z</time><div><strong>sentinel_install</strong> — Installed Maxam Sentinel LaunchAgent (bundled)</div></div>
+          <div class="item"><time>2026-12-06T17:28:08Z</time><div><strong>blueprint_check</strong> — CHK-MAC-07: Non-Apple TCC grant reviewed</div></div>
+          <div class="item"><time>2026-12-06T17:28:05Z</time><div><strong>app_launch</strong> — Maxam Enterprise started</div></div>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
