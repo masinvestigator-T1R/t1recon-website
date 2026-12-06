@@ -6,7 +6,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "audit": "npm audit --omit=dev",
+    "test:sanitize": "node --test test/sanitize.test.js"
   },
   "engines": {
     "node": ">=18"
