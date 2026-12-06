@@ -51,9 +51,18 @@ function fulfillCheckoutSession(session) {
 }
 
 function readFulfillment(sessionId) {
-  const file = path.join(fulfillmentDir(), `${sessionId}.json`);
-  if (!fs.existsSync(file)) return null;
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  // Defensive: only allow Stripe Checkout session id shape (no path separators)
+  if (typeof sessionId !== "string" || !/^cs_[a-zA-Z0-9_]+$/.test(sessionId)) {
+    return null;
+  }
+  const dir = fulfillmentDir();
+  const file = path.join(dir, `${sessionId}.json`);
+  const resolved = path.resolve(file);
+  if (!resolved.startsWith(path.resolve(dir) + path.sep)) {
+    return null;
+  }
+  if (!fs.existsSync(resolved)) return null;
+  return JSON.parse(fs.readFileSync(resolved, "utf8"));
 }
 
 module.exports = { fulfillCheckoutSession, readFulfillment, fulfillmentDir };
