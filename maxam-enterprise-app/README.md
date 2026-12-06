@@ -17,7 +17,42 @@ Part of **OPERATION AIR TIGHT**.
 - Network checks are offline-tolerant — you see **“Offline, using cached data”**, never raw connection errors  
 - Core malware/spyware protection works fully offline (heuristics, persistence, TCC, codesign, bundled EICAR self-test)
 
-## Quick start (macOS)
+## Easiest install on your iMac (no Terminal skills needed)
+
+This installer **never** changes passwords and **never** changes macOS security settings. It **never** silently installs Node or Git — if either is missing, it stops and shows plain instructions.
+
+### Option A — Double-click (recommended)
+
+1. Download [`install-mac.command`](https://raw.githubusercontent.com/masinvestigator-T1R/t1recon-website/cursor/maxam-enterprise-app-a523/maxam-enterprise-app/install-mac.command) (or open this repo on GitHub → `maxam-enterprise-app` → `install-mac.command` → **Raw** → save to Desktop).
+2. On your Desktop (or in Finder), **right-click** `install-mac.command` → **Open** (the first time macOS may ask you to confirm — choose Open).
+3. A Terminal window appears and shows each step. If it says Git or Node.js is missing, follow the on-screen link/instructions, then double-click the installer again.
+4. When it finishes you get:
+   - App files in `~/Desktop/t1recon-website/maxam-enterprise-app`
+   - **Maxam Enterprise** launcher (crest icon) on your Desktop
+   - The app opens automatically
+5. Next time: double-click **Maxam Enterprise** on the Desktop.
+
+### Option B — One-line Terminal command (copy & paste)
+
+Open **Terminal** (Spotlight → type Terminal), paste this **entire** line, press Return:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/masinvestigator-T1R/t1recon-website/cursor/maxam-enterprise-app-a523/maxam-enterprise-app/install-mac.sh | bash
+```
+
+Same result as Option A: Desktop clone/update, `npm install`, crest launcher, app launch.
+
+> After this branch is merged to `main`, you can switch the URL path from `cursor/maxam-enterprise-app-a523` to `main` if you prefer the default branch.
+
+### If macOS says the file can’t be opened
+
+- Right-click the `.command` or `.app` → **Open** → confirm.
+- Or: System Settings → Privacy & Security → scroll to the blocked-file message → **Open Anyway**.
+- The installer does not change those settings for you.
+
+---
+
+## Quick start (already have Node + the repo)
 
 ```bash
 cd maxam-enterprise-app
@@ -46,6 +81,8 @@ Tests:
 ```bash
 npm test
 ```
+
+Installer scripts (same folder): `install-mac.command` (double-click) and `install-mac.sh` (one-liner).
 
 ## Build a macOS .dmg
 
