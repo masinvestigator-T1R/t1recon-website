@@ -12,9 +12,9 @@ const SETUP_STEPS = {
   gmail: [
     'Create a Google Cloud OAuth client (Desktop) in your own GCP project.',
     'Enable Gmail API read-only scopes: gmail.metadata, gmail.settings.basic (read).',
-    'Place client id/secret in local env or OS keychain — never commit them.',
-    'Authorize Maxam Enterprise; tokens stay in local app data only.',
-    'Connectors only read forwarding rules, OAuth grants, and login challenge metadata.'
+    'Place client id/secret in local env vars only — never commit them, never write to Keychain from this app.',
+    'Authorize Maxam Enterprise; tokens stay in local app data only. Existing passwords and logins are never changed.',
+    'Connectors only read forwarding rules, OAuth grants, and login challenge metadata (read-only).'
   ],
   drive: [
     'Enable Google Drive API with drive.metadata.readonly.',

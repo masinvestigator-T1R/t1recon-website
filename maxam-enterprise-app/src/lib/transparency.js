@@ -18,7 +18,8 @@ const CAPABILITIES = {
   title: 'What Maxam Enterprise can see and do',
   principles: [
     'Read-only monitoring by default.',
-    'Never stores, requests, or changes passwords.',
+    'Never stores, requests, changes, rotates, or resets passwords, API keys, or account access.',
+    'Never writes to the macOS Keychain and never asks for an administrator (sudo) password.',
     'Never silently deletes files — quarantine is move-to-vault only after you confirm, and always reversible.',
     'No telemetry. Nothing is uploaded except optional lookups you enable (hashes only, never file contents).',
     'Every action is written to this Transparency log.'
@@ -40,7 +41,9 @@ const CAPABILITIES = {
     { id: 'cache', label: 'Cache last-known-good network results locally for offline use' }
   ],
   cannotDo: [
-    { id: 'passwords', label: 'Read, store, request, or change account passwords' },
+    { id: 'passwords', label: 'Read, store, request, change, rotate, or reset account passwords / API keys' },
+    { id: 'keychain', label: 'Write secrets into the macOS Keychain' },
+    { id: 'sudo', label: 'Prompt for or use an administrator (sudo) password' },
     { id: 'lockout', label: 'Anything that could lock you out of an account or device' },
     { id: 'silent_delete', label: 'Delete files or revoke system permissions without you' },
     { id: 'telemetry', label: 'Send usage analytics or file contents to Maxam/T1 servers' }

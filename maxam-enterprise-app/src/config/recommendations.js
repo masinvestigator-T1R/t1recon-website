@@ -47,7 +47,7 @@ const RECOMMENDATIONS = {
     steps: [
       'Open the live site and visually verify content.',
       'Compare the latest deploy / commit against the last known-good version.',
-      'If unauthorized changes are confirmed, restore from a clean backup and rotate hosting credentials (without locking yourself out — keep a second admin session).',
+      'If unauthorized changes are confirmed, restore from a clean backup while keeping your existing logins/sessions intact (do not reset passwords from an untrusted device).',
       'Update the baseline content hash in Maxam Enterprise after confirming the site is clean.'
     ]
   },
