@@ -19,35 +19,41 @@ Part of **OPERATION AIR TIGHT**.
 
 ## Easiest install on your iMac (no Terminal skills needed)
 
-This installer **never** changes passwords and **never** changes macOS security settings. It **never** silently installs Node or Git — if either is missing, it stops and shows plain instructions.
+**Download URL (one file):**  
+https://raw.githubusercontent.com/masinvestigator-T1R/t1recon-website/cursor/maxam-enterprise-app-a523/maxam-enterprise-app/install-mac.command
 
-### Option A — Double-click (recommended)
+This installer **never** asks for an administrator password, **never** uses Homebrew or sudo, **never** changes passwords or macOS security settings. Everything it installs stays under your home folder plus Applications.
 
-1. Download [`install-mac.command`](https://raw.githubusercontent.com/masinvestigator-T1R/t1recon-website/cursor/maxam-enterprise-app-a523/maxam-enterprise-app/install-mac.command) (or open this repo on GitHub → `maxam-enterprise-app` → `install-mac.command` → **Raw** → save to Desktop).
-2. On your Desktop (or in Finder), **right-click** `install-mac.command` → **Open** (the first time macOS may ask you to confirm — choose Open).
-3. A Terminal window appears and shows each step. If it says Git or Node.js is missing, follow the on-screen link/instructions, then double-click the installer again.
-4. When it finishes you get:
-   - App files in `~/Desktop/t1recon-website/maxam-enterprise-app`
-   - **Maxam Enterprise** launcher (crest icon) on your Desktop
-   - The app opens automatically
-5. Next time: double-click **Maxam Enterprise** on the Desktop.
+### Double-click steps (recommended — zero typing)
 
-### Option B — One-line Terminal command (copy & paste)
+1. Open the download URL above in Safari (or GitHub → `maxam-enterprise-app` → `install-mac.command` → **Raw** → save).
+2. Save the file to your **Desktop** as `install-mac.command`.
+3. **Right-click** the file → **Open** (Gatekeeper may ask once — choose Open). Do not rely on a normal double-click the first time.
+4. A Terminal window shows each step. Press **Enter** once to confirm before any download.
+5. When finished you get:
+   - Source under `~/Desktop/t1recon-website/maxam-enterprise-app`
+   - A real **Maxam Enterprise.app** in **/Applications** (or `~/Applications` if `/Applications` is not writable without admin — the script will say so)
+   - Optional secondary Desktop helper: `Open Maxam Enterprise.command`
+6. Next time: open **Maxam Enterprise** from Applications / Launchpad.
 
-Open **Terminal** (Spotlight → type Terminal), paste this **entire** line, press Return:
+If the browser stripped the executable bit and the file will not open, run this **one safe line** in Terminal (no special characters):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/masinvestigator-T1R/t1recon-website/cursor/maxam-enterprise-app-a523/maxam-enterprise-app/install-mac.sh | bash
+bash ~/Desktop/install-mac.command
 ```
 
-Same result as Option A: Desktop clone/update, `npm install`, crest launcher, app launch.
+### What the installer does (no admin)
 
-> After this branch is merged to `main`, you can switch the URL path from `cursor/maxam-enterprise-app-a523` to `main` if you prefer the default branch.
+1. Reuses Node 18+ if present; otherwise downloads the official nodejs.org macOS tarball (arm64/x64 from `uname -m`), verifies SHASUMS256, unpacks to `~/.maxam/node`.
+2. Downloads the branch as a **zip** from GitHub codeload (no git required).
+3. Runs `npm install`, then packages an unsigned `.app` with electron-builder (crest icon when macOS tools allow).
+4. Copies the `.app` into `/Applications` if writable; otherwise falls back to `~/Applications` (never sudo).
+5. Clears the quarantine flag **only** on that locally built copy, with an on-screen explanation.
 
 ### If macOS says the file can’t be opened
 
 - Right-click the `.command` or `.app` → **Open** → confirm.
-- Or: System Settings → Privacy & Security → scroll to the blocked-file message → **Open Anyway**.
+- Or: System Settings → Privacy & Security → **Open Anyway**.
 - The installer does not change those settings for you.
 
 ---
