@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>Maxam Enterprise</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-mark">
+      <img src="../assets/brand-mark.svg" alt="Maxam Enterprise" width="120" height="120" />
+      <h1>Maxam Enterprise</h1>
+      <p>Defensive command center — protection starting…</p>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="../assets/brand-mark.svg" alt="" />
+        <div>
+          <div class="brand-name">Maxam Enterprise</div>
+          <div class="brand-sub">Operation Air Tight · Maxam Scott</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="netPill" class="pill">Checking link…</div>
+        <button id="btnQuick" class="btn ghost">Quick Scan</button>
+        <button id="btnFull" class="btn primary">Full Check</button>
+      </div>
+    </header>
+
+    <section id="threatBanner" class="threat-banner hidden"></section>
+
+    <nav class="nav">
+      <button data-view="protect" class="active">Malware & Spyware</button>
+      <button data-view="health">Protection Health</button>
+      <button data-view="gates">360 Gate</button>
+      <button data-view="phishing">Anti-Phishing</button>
+      <button data-view="hack">Anti-Hack</button>
+      <button data-view="assets">Assets</button>
+      <button data-view="quarantine">Quarantine</button>
+      <button data-view="alerts">Alerts</button>
+      <button data-view="transparency">Transparency</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+
+    <main>
+      <!-- PRIMARY: Malware + Spyware -->
+      <section id="view-protect" class="view">
+        <div class="hero-protect">
+          <div>
+            <p class="eyebrow">Primary protection</p>
+            <h2>Malware & Spyware status</h2>
+            <p class="lede">Local-first scans run at launch and on a schedule. Sentinel keeps watch even when this window is closed.</p>
+          </div>
+          <div id="combinedStatus" class="status-orb unknown">—</div>
+        </div>
+        <div class="grid two">
+          <article class="panel" id="malwarePanel">
+            <header><h3>Anti-Malware</h3><span class="tag">P0</span></header>
+            <div class="status-line" data-mod="malware">Scanning…</div>
+            <ul class="finding-list" id="malwareFindings"></ul>
+          </article>
+          <article class="panel" id="spywarePanel">
+            <header><h3>Anti-Spyware</h3><span class="tag">P0</span></header>
+            <div class="status-line" data-mod="spyware">Scanning…</div>
+            <ul class="finding-list" id="spywareFindings"></ul>
+          </article>
+        </div>
+        <article class="panel">
+          <header><h3>iPhone spyware checklist</h3></header>
+          <div id="iosChecklist" class="checklist"></div>
+        </article>
+      </section>
+
+      <section id="view-health" class="view hidden">
+        <article class="panel">
+          <header>
+            <h3>Protection Health</h3>
+            <button id="btnSelfTest" class="btn ghost">Run self-tests</button>
+          </header>
+          <div id="healthPanel" class="health"></div>
+        </article>
+      </section>
+
+      <section id="view-gates" class="view hidden">
+        <article class="panel">
+          <header><h3>360 Gate</h3><span id="gateSummary" class="muted"></span></header>
+          <div id="gateGrid" class="gate-grid"></div>
+        </article>
+      </section>
+
+      <section id="view-phishing" class="view hidden">
+        <article class="panel">
+          <header><h3>Anti-Phishing</h3></header>
+          <form id="phishForm" class="row">
+            <input id="phishUrl" type="url" placeholder="Paste a URL to analyze" required />
+            <button class="btn primary" type="submit">Analyze</button>
+          </form>
+          <p class="muted">Or drop a .eml file path below (local analysis only).</p>
+          <form id="emlForm" class="row">
+            <input id="emlPath" type="text" placeholder="/path/to/message.eml" />
+            <button class="btn ghost" type="submit">Analyze .eml</button>
+          </form>
+          <pre id="phishOut" class="code"></pre>
+        </article>
+      </section>
+
+      <section id="view-hack" class="view hidden">
+        <article class="panel">
+          <header><h3>Anti-Hack</h3></header>
+          <div id="hackPanel" class="muted">Run Full Check to refresh ports, firewall, connectors, breach exposure.</div>
+        </article>
+      </section>
+
+      <section id="view-assets" class="view hidden">
+        <article class="panel">
+          <header><h3>Asset registry</h3><button id="btnSaveAssets" class="btn ghost">Save</button></header>
+          <textarea id="assetsEditor" class="code editor" spellcheck="false"></textarea>
+        </article>
+      </section>
+
+      <section id="view-quarantine" class="view hidden">
+        <article class="panel">
+          <header><h3>Quarantine Vault</h3></header>
+          <p class="muted">Move-only, user-confirmed, always reversible. Never deletes.</p>
+          <div id="quarantineList"></div>
+        </article>
+      </section>
+
+      <section id="view-alerts" class="view hidden">
+        <article class="panel">
+          <header><h3>Alerts</h3></header>
+          <div id="alertsList"></div>
+          <div id="explainBox" class="explain hidden"></div>
+        </article>
+      </section>
+
+      <section id="view-transparency" class="view hidden">
+        <article class="panel">
+          <header>
+            <h3>Transparency Center</h3>
+            <button id="btnExportLogs" class="btn ghost">Export logs</button>
+          </header>
+          <div class="grid two">
+            <div>
+              <h4>What this app can see & do</h4>
+              <div id="capsBox"></div>
+            </div>
+            <div>
+              <h4>Data leaving this Mac</h4>
+              <div id="flowsBox"></div>
+            </div>
+          </div>
+          <h4>Scheduled jobs</h4>
+          <div id="schedBox"></div>
+          <h4>Live activity feed</h4>
+          <div id="feedBox" class="feed"></div>
+        </article>
+      </section>
+
+      <section id="view-settings" class="view hidden">
+        <article class="panel">
+          <header><h3>Settings</h3></header>
+          <label class="check"><input type="checkbox" id="mockToggle" /> Mock data mode (full UI demo without OAuth)</label>
+          <div id="connectorSetup" class="setup"></div>
+          <p class="muted">ClamAV (optional): <code>brew install clamav && freshclam</code></p>
+          <p class="muted">Optional env keys (never commit): <code>VIRUSTOTAL_API_KEY</code>, <code>HIBP_API_KEY</code></p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

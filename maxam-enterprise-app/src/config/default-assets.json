@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "owner": "Maxam Scott",
+  "appName": "Maxam Enterprise",
+  "mockMode": true,
+  "recheckIntervalMinutes": 15,
+  "websites": [
+    {
+      "id": "web-t1recon",
+      "name": "T1 Recon",
+      "url": "https://t1recon.com",
+      "enabled": true
+    },
+    {
+      "id": "web-maxamtv",
+      "name": "MaxamTV",
+      "url": "https://maxamtv.com",
+      "enabled": true
+    }
+  ],
+  "domains": [
+    {
+      "id": "dom-t1recon",
+      "name": "t1recon.com",
+      "domain": "t1recon.com",
+      "dkimSelector": "google",
+      "enabled": true
+    },
+    {
+      "id": "dom-maxamtv",
+      "name": "maxamtv.com",
+      "domain": "maxamtv.com",
+      "dkimSelector": "google",
+      "enabled": true
+    }
+  ],
+  "emailAccounts": [
+    {
+      "id": "mail-mas-investigator",
+      "label": "Primary Cursor identity",
+      "address": "mas.investigator@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-maxam-enterprise",
+      "label": "Maxam Enterprise",
+      "address": "maxam.enterprise@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-max123scott",
+      "label": "Personal",
+      "address": "max123scott@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-archangel",
+      "label": "Archangel Investigators",
+      "address": "archangel.investigators@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-tier1recon",
+      "label": "Tier1 Recon Gmail",
+      "address": "tier1recon.ca@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-reception",
+      "label": "Reception",
+      "address": "t1r.reception@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-model",
+      "label": "Maxam Model",
+      "address": "maxamscott.model@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-father",
+      "label": "Father",
+      "address": "m.scott.father@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-youtube",
+      "label": "MaxamTV YouTube",
+      "address": "maxamtvyoutube@gmail.com",
+      "provider": "gmail",
+      "enabled": true
+    },
+    {
+      "id": "mail-maxamtv-info",
+      "label": "MaxamTV Info",
+      "address": "info@maxamtv.com",
+      "provider": "gmail",
+      "domain": "maxamtv.com",
+      "enabled": true
+    }
+  ],
+  "socialAccounts": [
+    {
+      "id": "social-x",
+      "platform": "x",
+      "handle": "@maxamscott",
+      "url": "https://x.com/maxamscott",
+      "enabled": true,
+      "notes": "Configure real handle in Settings"
+    },
+    {
+      "id": "social-youtube",
+      "platform": "youtube",
+      "handle": "MaxamTV",
+      "url": "https://youtube.com/@MaxamTV",
+      "enabled": true,
+      "notes": "Configure real channel in Settings"
+    }
+  ],
+  "driveAccounts": [
+    {
+      "id": "drive-primary",
+      "label": "Primary Google Drive",
+      "email": "mas.investigator@gmail.com",
+      "enabled": true
+    }
+  ]
+}

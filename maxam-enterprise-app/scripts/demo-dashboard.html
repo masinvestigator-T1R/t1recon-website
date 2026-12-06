@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maxam Enterprise — Demo Dashboard</title>
+  <link rel="stylesheet" href="../src/renderer/styles.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+    body { min-height: 100vh; }
+    .app { display: flex !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="../src/assets/brand-mark.svg" alt="" />
+        <div>
+          <div class="brand-name">Maxam Enterprise</div>
+          <div class="brand-sub">Operation Air Tight · Maxam Scott</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="pill online">Online</div>
+        <button class="btn ghost">Quick Scan</button>
+        <button class="btn primary">Full Check</button>
+      </div>
+    </header>
+    <section class="threat-banner">Threat detected — review Malware & Spyware findings. Quarantine is reversible and never deletes.</section>
+    <nav class="nav">
+      <button class="active">Malware & Spyware</button>
+      <button>Protection Health</button>
+      <button>360 Gate</button>
+      <button>Anti-Phishing</button>
+      <button>Anti-Hack</button>
+      <button>Transparency</button>
+    </nav>
+    <main>
+      <section class="view">
+        <div class="hero-protect">
+          <div>
+            <p class="eyebrow">Primary protection</p>
+            <h2>Malware & Spyware status</h2>
+            <p class="lede">Local-first scans run at launch and on a schedule. Sentinel keeps watch even when this window is closed.</p>
+          </div>
+          <div class="status-orb threat">threat</div>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <header><h3>Anti-Malware</h3><span class="tag">P0</span></header>
+            <div class="status-line threat">Status: threat</div>
+            <ul class="finding-list">
+              <li><div class="code-id">CHK-MAC-09 / malware_clamav_missing</div><div><strong>warning</strong> — ClamAV not installed — brew install clamav && freshclam</div></li>
+              <li><div class="code-id">malware_unsigned_persistence</div><div><strong>threat</strong> — Unsigned/adhoc persistence binary flagged</div></li>
+              <li><div class="code-id">CHK-MAC-04</div><div><strong>warning</strong> — Persistence inventory captured for review</div></li>
+            </ul>
+          </article>
+          <article class="panel">
+            <header><h3>Anti-Spyware</h3><span class="tag">P0</span></header>
+            <div class="status-line threat">Status: threat</div>
+            <ul class="finding-list">
+              <li><div class="code-id">CHK-MAC-07</div><div><strong>threat</strong> — Unknown app has kTCCServiceAccessibility</div></li>
+              <li><div class="code-id">spyware_hidden_agent</div><div><strong>threat</strong> — Hidden RunAtLoad agent (spyware pattern)</div></li>
+              <li><div class="code-id">spyware_browser_extension</div><div><strong>warning</strong> — Chrome extension with powerful permissions</div></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

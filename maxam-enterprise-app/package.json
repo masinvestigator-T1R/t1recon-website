@@ -1,0 +1,79 @@
+{
+  "name": "maxam-enterprise",
+  "version": "1.0.0",
+  "description": "Maxam Enterprise — defensive security command center for Maxam Scott",
+  "main": "src/main.js",
+  "author": "Maxam Scott / T1 Recon",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --mock",
+    "headless": "node src/cli.js",
+    "headless:mock": "node src/cli.js --mock",
+    "selftest": "node src/cli.js --mock --selftest",
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --mac dmg",
+    "dist:dir": "electron-builder --mac dir"
+  },
+  "build": {
+    "appId": "com.maxam.enterprise",
+    "productName": "Maxam Enterprise",
+    "copyright": "Copyright © Maxam Scott / T1 Recon",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/.bin"
+    ],
+    "extraResources": [
+      {
+        "from": "src/sentinel",
+        "to": "sentinel"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.svg",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "Maxam Enterprise",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

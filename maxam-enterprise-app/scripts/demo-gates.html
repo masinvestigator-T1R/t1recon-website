@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maxam Enterprise — 360 Gate</title>
+  <link rel="stylesheet" href="../src/renderer/styles.css" />
+  <style>@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap'); .app{display:flex!important}</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="avatar" src="../src/assets/brand-mark.svg" alt="" />
+        <div>
+          <div class="brand-name">Maxam Enterprise</div>
+          <div class="brand-sub">360 Gate · perimeter</div>
+        </div>
+      </div>
+      <div class="top-actions"><div class="pill offline">Offline, using cached data</div><button class="btn primary">Full Check</button></div>
+    </header>
+    <nav class="nav">
+      <button>Malware & Spyware</button>
+      <button>Protection Health</button>
+      <button class="active">360 Gate</button>
+      <button>Transparency</button>
+    </nav>
+    <main>
+      <article class="panel">
+        <header><h3>360 Gate</h3><span class="muted">2 guarded · 3 open · 1 breached · 6 gaps</span></header>
+        <div class="gate-grid">
+          <div class="gate open"><div class="state">open</div><h4>t1recon.com</h4><p>Uptime + TLS + headers + content hash</p><p>Last verified: just now</p></div>
+          <div class="gate guarded"><div class="state">guarded</div><h4>maxamtv.com</h4><p>Uptime + TLS + headers + content hash</p></div>
+          <div class="gate breached"><div class="state">breached</div><h4>t1recon.com DNS</h4><p>SPF/DKIM/DMARC — SPF missing</p></div>
+          <div class="gate gap"><div class="state">gap</div><h4>maxam.enterprise@gmail.com</h4><p>No verified control (gap)</p></div>
+          <div class="gate gap"><div class="state">gap</div><h4>iPhone</h4><p>Complete CHK-IOS-01 checklist</p></div>
+          <div class="gate guarded"><div class="state">guarded</div><h4>Open ports</h4><p>CHK-MAC-11 listener inventory</p></div>
+          <div class="gate open"><div class="state">open</div><h4>iMac (endpoint)</h4><p>Anti-malware + anti-spyware</p></div>
+          <div class="gate open"><div class="state">open</div><h4>Downloads</h4><p>Download watch + scan</p></div>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
