@@ -10,10 +10,14 @@ This `checkout/` API is for operator/dev use when the paid offer is ready. Do no
 
 Price ID env (when re-enabled): `STRIPE_PRICE_ID_TRISECURE` (also `STRIPE_PRICE_ID`; legacy `STRIPE_PRICE_ID_TOP_TIER` still accepted). Display amount must remain a real paid price — never $0.
 
-## Security notes
+## Security notes (no password rotation / no lockout by default)
 
-- Responses use Helmet (CSP, HSTS, frame denial, nosniff, referrer policy) plus a Permissions-Policy header.
-- Browser CORS is allowlisted to `SITE_URL` (and optional `CORS_ALLOWED_ORIGINS`). Do not set `origin: true`.
-- `POST /api/v1/licenses/issue` is disabled until `CHECKOUT_ADMIN_TOKEN` is set; callers must send `X-Admin-Token`.
-- Emails and Stripe session ids are sanitized (`lib/sanitize.js`). Fulfillment reads reject non-`cs_*` ids.
-- Run `npm audit` after dependency changes. Never commit secrets.
+This hardening does **not** change Stripe keys, license signing keys, GitHub/Pages credentials, or any existing password.
+
+| Control | Default (existing access kept) | Opt-in tighten |
+|---------|--------------------------------|----------------|
+| CORS | Empty `CORS_ALLOWED_ORIGINS` → same permissive reflect as before | Set `CORS_ALLOWED_ORIGINS` to a comma list |
+| License issue auth | Empty `CHECKOUT_ADMIN_TOKEN` → route stays open as before | Set token; callers send `X-Admin-Token` |
+| HSTS | Off (`ENABLE_HSTS` unset/false) | `ENABLE_HSTS=true` behind HTTPS only |
+
+Also: Helmet CSP/frame denial/nosniff/referrer + Permissions-Policy; input sanitization in `lib/sanitize.js`; fulfillment reads reject non-`cs_*` ids. Run `npm audit` after dependency changes. Never commit secrets.

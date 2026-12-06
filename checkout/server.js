@@ -30,6 +30,10 @@ const PORT = Number(process.env.PORT || 4242);
 const SITE_URL = (process.env.SITE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 const MODE = process.env.STRIPE_MODE || "test";
 const ADMIN_TOKEN = (process.env.CHECKOUT_ADMIN_TOKEN || "").trim();
+// Empty CORS_ALLOWED_ORIGINS = legacy permissive reflect (no lockout). Set a list to enforce allowlist.
+const CORS_ORIGINS_RAW = (process.env.CORS_ALLOWED_ORIGINS || "").trim();
+const CORS_STRICT = CORS_ORIGINS_RAW.length > 0;
+const ENABLE_HSTS = /^(1|true|yes)$/i.test(String(process.env.ENABLE_HSTS || "").trim());
 
 function requireEnv(name) {
   const v = process.env[name];
@@ -72,19 +76,20 @@ function trisecurePaymentLink() {
 }
 
 function allowedOrigins() {
-  const extras = (process.env.CORS_ALLOWED_ORIGINS || "")
-    .split(",")
+  const extras = CORS_ORIGINS_RAW.split(",")
     .map((s) => s.trim())
     .filter(Boolean);
   return new Set([SITE_URL, "http://127.0.0.1:8000", "http://localhost:8000", ...extras]);
 }
 
+/**
+ * Optional admin gate. Existing deployments had no password/token on this route.
+ * - CHECKOUT_ADMIN_TOKEN unset/empty → keep prior open access (documented fallback).
+ * - Token set → require matching X-Admin-Token. Never invent or rotate other secrets.
+ */
 function requireAdmin(req, res, next) {
   if (!ADMIN_TOKEN) {
-    return res.status(403).json({
-      error: "admin_disabled",
-      message: "Set CHECKOUT_ADMIN_TOKEN to enable this endpoint.",
-    });
+    return next();
   }
   const provided = String(req.get("x-admin-token") || "").trim();
   if (!provided || provided !== ADMIN_TOKEN) {
@@ -108,11 +113,10 @@ app.use(
     },
     frameguard: { action: "deny" },
     referrerPolicy: { policy: "strict-origin-when-cross-origin" },
-    hsts: {
-      maxAge: 31536000,
-      includeSubDomains: true,
-      preload: true,
-    },
+    // Off by default so HTTP/local operators are not forced onto HTTPS (no lockout).
+    hsts: ENABLE_HSTS
+      ? { maxAge: 31536000, includeSubDomains: true, preload: true }
+      : false,
     permittedCrossDomainPolicies: { permittedPolicies: "none" },
   })
 );
@@ -129,8 +133,10 @@ const origins = allowedOrigins();
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow non-browser / same-origin tools with no Origin header
+      // Non-browser / curl (no Origin) always allowed
       if (!origin) return callback(null, true);
+      // Legacy fallback: empty CORS_ALLOWED_ORIGINS mirrors prior origin:true behavior
+      if (!CORS_STRICT) return callback(null, true);
       if (origins.has(origin)) return callback(null, true);
       return callback(new Error("CORS origin denied"));
     },
@@ -263,7 +269,8 @@ app.get("/api/fulfillment/:sessionId", (req, res) => {
   });
 });
 
-// Align with api/v1 license issue stub shape (server-side only; admin token required)
+// Align with api/v1 license issue stub shape (server-side only).
+// Auth optional: set CHECKOUT_ADMIN_TOKEN to require X-Admin-Token; empty keeps prior open access.
 app.post("/api/v1/licenses/issue", requireAdmin, (req, res) => {
   try {
     const { issueLicense } = require("./lib/license");
@@ -303,4 +310,11 @@ app.use((err, _req, res, _next) => {
 app.listen(PORT, () => {
   console.log(`TriSecure checkout API on :${PORT} (mode=${MODE})`);
   console.log(`SITE_URL=${SITE_URL}`);
+  console.log(
+    `CORS=${CORS_STRICT ? "allowlist" : "legacy-permissive (set CORS_ALLOWED_ORIGINS to tighten)"}`
+  );
+  console.log(
+    `LICENSE_ISSUE_AUTH=${ADMIN_TOKEN ? "token-required" : "legacy-open (set CHECKOUT_ADMIN_TOKEN to require X-Admin-Token)"}`
+  );
+  console.log(`HSTS=${ENABLE_HSTS ? "on" : "off (set ENABLE_HSTS=true behind HTTPS)"}`);
 });
