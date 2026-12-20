@@ -1,0 +1,26 @@
+name: Site health
+
+on:
+  schedule:
+    # 00:17, 06:17, 12:17, and 18:17 UTC. Scheduled runs use the default branch.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check public sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check homepages and certificates
+        run: python3 scripts/check_sites.py
