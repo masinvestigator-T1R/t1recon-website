@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Intake | Tier 1 Recon Corp, Toronto Private Investigators</title>
+<meta name="description" content="Submit a confidential client intake to Tier 1 Recon Corp, a licensed Ontario private investigation agency in Toronto. Ontario PSIS Agency Licence #30000595.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="intake-page">
+
+<header class="site">
+  <div class="wrap head-inner">
+    <a href="index.html" class="brand" aria-label="Tier 1 Recon, home"><img src="assets/logo.png" alt="Tier 1 Recon, Investigative Solutions" width="1019" height="430"></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="rates.html">Rates</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="licensing.html">Licensing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Client intake</p>
+      <h1>Confidential case intake</h1>
+      <p class="sub">Share the details we need to review a new matter. This form is for businesses, lawyers, insurers and individuals seeking lawful investigative services in Ontario.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap contact-grid intake-grid">
+      <div>
+        <p class="eyebrow">Before you submit</p>
+        <ul class="contact-list">
+          <li><span>Email</span><span><a class="mail" href="mailto:info@t1recon.com">info@t1recon.com</a></span></li>
+          <li><span>Hours</span><span>By appointment</span></li>
+          <li><span>Location</span><span>Toronto, Ontario</span></li>
+          <li><span>Licence</span><span>Ontario PSIS Agency Licence #30000595</span></li>
+        </ul>
+        <h2 style="font-size:2rem;margin-bottom:24px">What this form does</h2>
+        <ol class="next-list">
+          <li><strong>We review your intake in confidence</strong> and keep the details private.</li>
+          <li><strong>We contact you</strong> by your preferred method and callback window.</li>
+          <li><strong>If we can help, you receive a written plan and quote</strong> before any work begins.</li>
+          <li><strong>Work starts only after a signed retainer</strong> and written confirmation.</li>
+        </ol>
+        <p class="intake-side-note">A shorter enquiry is also available on the <a class="link" href="contact.html">contact page</a>.</p>
+      </div>
+
+      <div>
+        <form class="enquiry" id="intake-form" action="mailto:info@t1recon.com" method="get" novalidate>
+          <h2>Client intake form</h2>
+          <p class="form-note">Fields are validated and cleaned in your browser. Submitting prepares a structured email to <a class="mail" href="mailto:info@t1recon.com">info@t1recon.com</a>. You can also copy or print the intake summary.</p>
+
+          <p class="intake-section">1. Client contact</p>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="organization">Company, law firm or insurer <span class="optional">(optional)</span></label>
+            <input type="text" id="organization" name="organization" autocomplete="organization" maxlength="160">
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+              <p class="field-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" required>
+              <p class="field-error" role="alert"></p>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Preferred contact method</legend>
+            <div class="radios">
+              <label><input type="radio" name="preferred" value="Email" checked> Email</label>
+              <label><input type="radio" name="preferred" value="Phone"> Phone</label>
+            </div>
+            <p class="field-error" role="alert"></p>
+          </fieldset>
+          <div class="field">
+            <label for="callback">Preferred callback window</label>
+            <select id="callback" name="callback" required>
+              <option value="">Select a window</option>
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+              <option value="Anytime">Anytime</option>
+            </select>
+            <p class="field-error" role="alert"></p>
+          </div>
+
+          <p class="intake-section">2. Service requested</p>
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="Corporate Surveillance">Corporate Surveillance</option>
+              <option value="Skip Tracing">Skip Tracing</option>
+              <option value="Difficult Process Serving">Difficult Process Serving</option>
+              <option value="Undercover Surveillance for Businesses">Undercover Surveillance for Businesses</option>
+              <option value="Mobile &amp; Static Surveillance">Mobile &amp; Static Surveillance</option>
+            </select>
+            <p class="hint">Please choose only from these listed services.</p>
+            <p class="field-error" role="alert"></p>
+          </div>
+
+          <p class="intake-section">3. Matter details</p>
+          <div class="field">
+            <label for="objective">Brief objective or summary</label>
+            <textarea id="objective" name="objective" rows="5" maxlength="4000" required></textarea>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="area">General area or city</label>
+            <input type="text" id="area" name="area" maxlength="120" placeholder="e.g. GTA / Ontario" required>
+            <p class="hint">A city or region is enough, for example GTA or Ontario.</p>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="deadline">Target start date or deadline</label>
+              <input type="text" id="deadline" name="deadline" maxlength="120" placeholder="e.g. week of 12 January, or as soon as practical" required>
+              <p class="field-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="urgency">Urgency level</label>
+              <select id="urgency" name="urgency" required>
+                <option value="">Select urgency</option>
+                <option value="Standard">Standard</option>
+                <option value="Soon">Soon</option>
+                <option value="Time-sensitive">Time-sensitive</option>
+              </select>
+              <p class="field-error" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="budget">Estimated budget range</label>
+            <select id="budget" name="budget" required>
+              <option value="">Select a range</option>
+              <option value="To be discussed">To be discussed</option>
+              <option value="Under $2,000 CAD">Under $2,000 CAD</option>
+              <option value="$2,000–$5,000 CAD">$2,000–$5,000 CAD</option>
+              <option value="$5,000–$10,000 CAD">$5,000–$10,000 CAD</option>
+              <option value="Over $10,000 CAD">Over $10,000 CAD</option>
+            </select>
+            <p class="hint">A range helps us prepare for a consultation. It is not a quote.</p>
+            <p class="field-error" role="alert"></p>
+          </div>
+
+          <p class="intake-section">4. Subject basics <span class="optional">(optional)</span></p>
+          <div class="callout intake-notice">
+            <p>High-level notes only. Do <strong>not</strong> enter SINs, banking or payment information, or restricted government or MTO records.</p>
+          </div>
+          <div class="field">
+            <label for="subject">Optional high-level notes</label>
+            <textarea id="subject" name="subject" rows="4" maxlength="2000" placeholder="General description only. No identification numbers, payment details or restricted records."></textarea>
+            <p class="field-error" role="alert"></p>
+          </div>
+
+          <p class="intake-section">5. Confidentiality and legal scope</p>
+          <div class="field ack-field">
+            <label class="ack-label" for="ack">
+              <input type="checkbox" id="ack" name="ack" value="yes" required>
+              <span>I understand that inquiries are treated as confidential; that Tier 1 Recon Corp operates strictly within Ontario PSISA regulations; that submitting this form does not create a retainer or guarantee outcomes or court admissibility; and that work begins only after a signed retainer and written confirmation.</span>
+            </label>
+            <p class="field-error" role="alert"></p>
+          </div>
+
+          <div class="intake-actions">
+            <button type="submit" class="btn btn-dark">Prepare intake email</button>
+          </div>
+        </form>
+
+        <section class="intake-summary" id="intake-summary" hidden tabindex="-1" aria-labelledby="intake-summary-heading">
+          <h2 id="intake-summary-heading">Intake summary</h2>
+          <p class="form-note">Review the cleaned summary below. Open the email draft, copy the text, or print this page. If your email client does not open, paste the summary into a message to <a class="mail" href="mailto:info@t1recon.com">info@t1recon.com</a>.</p>
+          <pre id="intake-summary-text"></pre>
+          <div class="intake-actions">
+            <a class="btn btn-dark" id="intake-mailto" href="mailto:info@t1recon.com">Open email draft</a>
+            <button type="button" class="btn btn-secondary intake-light-btn" id="intake-copy">Copy summary</button>
+            <button type="button" class="btn btn-secondary intake-light-btn" id="intake-print">Print summary</button>
+          </div>
+          <p class="field-error" id="intake-copy-status" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="assets/logo.png" alt="Tier 1 Recon, Investigative Solutions" width="1019" height="430">
+        <p>Tier 1 Recon Corp<br>Licensed private investigation agency<br>Toronto, Ontario</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Email: <a class="mail" href="mailto:info@t1recon.com">info@t1recon.com</a></li>
+          <li>Hours: By appointment</li>
+          <li>Toronto, Ontario</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li><li><a href="rates.html">Rates</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="licensing.html">Licensing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="intake.html">Intake</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Licensed private investigation agency, Ontario. Ontario PSIS Agency Licence #30000595, issued to Tier 1 Recon Corp., valid Nov 18 2026 to Nov 18 2029</span>
+      <span>&copy; 2026 Tier 1 Recon Corp. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/intake.js" integrity="sha384-jR4jXWZ3XdnoCiOehcQ8Z0QcxJGZIao0UM/su0AUJur6GDrAXVSmVtXYHnduJ3XS" crossorigin="anonymous"></script>
+</body>
+</html>
