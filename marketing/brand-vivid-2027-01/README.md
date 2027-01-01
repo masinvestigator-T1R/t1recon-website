@@ -31,7 +31,7 @@ Do not recolour, crop or redraw these files. Place them with one size constraint
 
 ## Deliverables
 
-Print PDFs are in `pdf/`. PNG previews are in `png/`. The owner review deck is `presentation/proposal-presentation.pdf`. The Instagram set for @t1recon is in `instagram/`. The Google Business Profile kit is in `google-business/`.
+Print PDFs are in `pdf/`. PNG previews are in `png/`. The owner review deck is `presentation/proposal-presentation.pdf`. The Instagram set for @t1recon is in `instagram/`. The Google Business Profile kit is in `google-business/`. The LinkedIn kit for Maxam Scott and the Company Page is in `linkedin/`.
 
 Placeholders still open on the print and Instagram pieces: **PHONE PENDING** and **LICENCE LINE PENDING**. The Google Business Profile description uses PSISA licence #30000595, as supplied for that kit. That kit has no street address and no phone number.
 

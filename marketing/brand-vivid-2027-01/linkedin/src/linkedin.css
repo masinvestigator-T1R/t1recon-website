@@ -1,0 +1,377 @@
+/* LinkedIn kit — Brand Vivid 2027-01.
+   Logos keep native aspect ratio: one size constraint, object-fit contain. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+}
+
+:root {
+  --ink: #07090d;
+  --graphite: #141a22;
+  --slate: #243040;
+  --mist: #d5dce2;
+  --paper: #f3efe6;
+  --ivory: #fbfaf7;
+  --teal: #00c2a8;
+  --gold: #f0b429;
+  --head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111; }
+img { display: block; }
+
+img.logo-lockup,
+img.logo-mark {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  flex: 0 0 auto;
+}
+
+.board {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--body);
+}
+
+/* ---------- Personal banner 1584×396 ----------
+   Key type sits to the right of x=640 so the profile photo
+   (desktop and mobile overlap) does not cover it. */
+.banner {
+  width: 1584px;
+  height: 396px;
+  background: var(--ink);
+  color: #fff;
+}
+.banner .wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 90% at 88% 42%, rgba(0, 194, 168, 0.14), transparent 62%),
+    radial-gradient(ellipse 36% 70% at 72% 110%, rgba(240, 180, 41, 0.08), transparent 58%),
+    linear-gradient(105deg, #07090d 0%, #10161e 46%, #0b1016 100%);
+}
+.banner .grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(213, 220, 226, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 220, 226, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 100%);
+}
+.banner .hairline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 8%, rgba(240, 180, 41, 0.55), rgba(0, 194, 168, 0.45), transparent 92%);
+}
+.banner .hairline.top { top: 0; }
+.banner .hairline.bot { bottom: 0; }
+.banner .rule-v {
+  position: absolute;
+  left: 628px;
+  top: 72px;
+  bottom: 72px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(240, 180, 41, 0.55), rgba(0, 194, 168, 0.4), transparent);
+}
+.banner .safe {
+  position: absolute;
+  left: 668px;
+  right: 72px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+}
+.banner img.logo-lockup { max-height: 88px; }
+.banner .gold-rule {
+  width: 92px;
+  height: 2px;
+  margin: 18px 0 16px;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+}
+.banner h1 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 46px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #fff;
+}
+.banner .line {
+  margin-top: 12px;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.banner .licence {
+  margin-top: 14px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--mist);
+}
+
+/* ---------- Company logo 400×400 ---------- */
+.company-logo {
+  width: 400px;
+  height: 400px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.company-logo .frame {
+  width: 332px;
+  height: 332px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 10px solid var(--ink);
+  box-shadow: inset 0 0 0 6px var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.company-logo img.logo-mark { max-height: 196px; }
+
+/* ---------- Company cover 1128×191 ----------
+   Company logo overlaps the lower-left; keep type to the right of x=280. */
+.company-cover {
+  width: 1128px;
+  height: 191px;
+  background: var(--ink);
+  color: #fff;
+}
+.company-cover .wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 120% at 90% 40%, rgba(0, 194, 168, 0.16), transparent 60%),
+    linear-gradient(100deg, #07090d 0%, #121820 55%, #0a0e14 100%);
+}
+.company-cover .hairline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 180, 41, 0.5), rgba(0, 194, 168, 0.4), transparent);
+}
+.company-cover .hairline.top { top: 0; }
+.company-cover .hairline.bot { bottom: 0; }
+.company-cover .safe {
+  position: absolute;
+  left: 292px;
+  right: 40px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.company-cover img.logo-lockup { max-height: 84px; }
+.company-cover .copy { display: flex; flex-direction: column; gap: 6px; }
+.company-cover h1 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.company-cover .line {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.company-cover .licence {
+  font-size: 11px;
+  color: var(--mist);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Profile preview mock ---------- */
+.preview {
+  width: 1128px;
+  min-height: 1680px;
+  background: #f4f2ee;
+  color: rgba(0, 0, 0, 0.9);
+  font-family: var(--body);
+}
+.preview .nav {
+  height: 52px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+}
+.preview .nav .in {
+  width: 34px;
+  height: 34px;
+  background: #0a66c2;
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.preview .nav .search {
+  flex: 1;
+  max-width: 280px;
+  height: 34px;
+  background: #eef3f8;
+  border-radius: 4px;
+}
+.preview .wrap {
+  width: 792px;
+  margin: 24px auto 40px;
+}
+.preview .card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.preview .banner-slot {
+  position: relative;
+  width: 792px;
+  height: 198px;
+  background: var(--ink);
+}
+.preview .banner-slot img.cover {
+  width: 792px;
+  height: 198px;
+  object-fit: cover;
+  object-position: center;
+}
+.preview .avatar {
+  position: absolute;
+  left: 24px;
+  bottom: -76px;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: #d9dde3;
+  overflow: hidden;
+}
+.preview .avatar svg { width: 100%; height: 100%; display: block; }
+.preview .intro {
+  padding: 88px 24px 20px;
+}
+.preview .intro h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgba(0, 0, 0, 0.9);
+}
+.preview .intro .headline {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.9);
+}
+.preview .intro .meta {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+}
+.preview .intro .meta a { color: #0a66c2; text-decoration: none; font-weight: 600; }
+.preview .intro .company {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.preview .intro .company img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.preview .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.preview .btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+.preview .btn.primary { background: #0a66c2; color: #fff; }
+.preview .btn.ghost { border: 1px solid #0a66c2; color: #0a66c2; }
+.preview .btn.more { border: 1px solid rgba(0,0,0,0.6); color: rgba(0,0,0,0.6); }
+.preview .about {
+  padding: 16px 24px 24px;
+}
+.preview .about h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.preview .about p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.9);
+  margin-bottom: 12px;
+}
+.preview .about p:last-child { margin-bottom: 0; }
+.preview .caption {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #5c6570;
+  text-align: center;
+}
