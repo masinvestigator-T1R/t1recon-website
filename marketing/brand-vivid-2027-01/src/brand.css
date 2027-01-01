@@ -58,8 +58,21 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #2a2a2a; }
 img { display: block; max-width: 100%; }
-.logo-lockup { height: 0.72in; width: auto; }
-.logo-mark { height: 0.62in; width: auto; }
+/* Logos: one constraint only, native aspect ratio, never stretched by flex. */
+img.logo-lockup,
+img.logo-mark,
+img.lock,
+img.mark {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  align-self: flex-start;
+  flex: 0 0 auto;
+}
+.logo-lockup { max-height: 0.72in; }
+.logo-mark { max-height: 0.62in; }
 
 .pending {
   display: inline-block;
@@ -410,7 +423,7 @@ h1.display {
   flex-direction: column;
   justify-content: space-between;
 }
-.cover .logo-lockup { height: 0.95in; }
+.cover .logo-lockup { max-height: 0.95in; }
 .cover h1 {
   font-family: var(--head);
   text-transform: uppercase;
@@ -507,7 +520,7 @@ h1.display {
   flex-direction: column;
   justify-content: space-between;
 }
-.card-front .logo-lockup { height: 0.58in; }
+.card-front .logo-lockup { max-height: 0.58in; }
 .card-front h1 {
   font-family: var(--head);
   text-transform: uppercase;
@@ -541,7 +554,7 @@ h1.display {
   height: 0.06in;
   background: linear-gradient(90deg, var(--teal), var(--cobalt), var(--ember));
 }
-.card-back .logo-mark { height: 0.58in; }
+.card-back .logo-mark { max-height: 0.58in; }
 .card-back h2 {
   font-family: var(--head);
   text-transform: uppercase;
@@ -572,8 +585,8 @@ h1.display {
 .tile.story { width: 1080px; height: 1920px; page: story; }
 .tile .pad { position: absolute; inset: 72px; display: flex; flex-direction: column; }
 .tile.story .pad { inset: 96px 80px; }
-.tile .logo-lockup { height: 118px; }
-.tile.story .logo-lockup { height: 140px; }
+.tile .logo-lockup { max-height: 118px; }
+.tile.story .logo-lockup { max-height: 140px; }
 .tile h1 {
   font-family: var(--head);
   text-transform: uppercase;
@@ -718,7 +731,7 @@ h1.display {
   font-family: var(--body);
 }
 .slide .pad { position: absolute; inset: 0.48in 0.55in; display: flex; flex-direction: column; }
-.slide .logo-lockup { height: 0.72in; }
+.slide .logo-lockup { max-height: 0.72in; }
 .slide h1 {
   font-family: var(--head);
   text-transform: uppercase;
@@ -798,8 +811,8 @@ h1.display {
 }
 .pair-slides .box.dark { background: #05070a; border: 1px solid #243040; }
 .pair-slides .box.light { background: var(--paper); color: var(--ink); }
-.pair-slides img.lock { height: 1.15in; width: auto; }
-.pair-slides img.mark { height: 1.05in; width: auto; }
+.pair-slides img.lock { max-height: 1.15in; }
+.pair-slides img.mark { max-height: 1.05in; }
 .pair-slides h3 {
   font-family: var(--head);
   text-transform: uppercase;

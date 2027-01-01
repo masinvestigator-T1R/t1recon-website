@@ -10,7 +10,7 @@ Unchanged copies of the repository logos:
 - `assets/logo-mark-dark.png` — mark for light fields
 - `assets/favicon.png` — mark variant already in the repo
 
-Do not recolour, crop or redraw these files.
+Do not recolour, crop or redraw these files. Place them with one size constraint only (`max-height` plus `width: auto`, `object-fit: contain`) so the native aspect ratio is preserved: `logo.png` is 1019×430 and `logo-mark-dark.png` is 396×376.
 
 ## Palette
 
