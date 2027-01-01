@@ -1,0 +1,110 @@
+[
+  {
+    "num": "01",
+    "slug": "brand-intro",
+    "title": "Brand intro",
+    "duration_s": 24.0,
+    "reel": "reels/01-brand-intro.mp4",
+    "web": "web/01-brand-intro.mp4",
+    "cover": "covers/01-brand-intro.png",
+    "music": "music/01-brand-intro.wav",
+    "reel_duration": 24.0,
+    "web_duration": 24.0
+  },
+  {
+    "num": "02",
+    "slug": "surveillance",
+    "title": "Corporate and undercover surveillance",
+    "duration_s": 24.0,
+    "reel": "reels/02-surveillance.mp4",
+    "web": "web/02-surveillance.mp4",
+    "cover": "covers/02-surveillance.png",
+    "music": "music/02-surveillance.wav",
+    "reel_duration": 24.0,
+    "web_duration": 24.0
+  },
+  {
+    "num": "03",
+    "slug": "court-ready-documentation",
+    "title": "Court-ready documentation",
+    "duration_s": 24.0,
+    "reel": "reels/03-court-ready-documentation.mp4",
+    "web": "web/03-court-ready-documentation.mp4",
+    "cover": "covers/03-court-ready-documentation.png",
+    "music": "music/03-court-ready-documentation.wav",
+    "reel_duration": 24.0,
+    "web_duration": 24.0
+  },
+  {
+    "num": "04",
+    "slug": "locates-skip-tracing",
+    "title": "Locates / skip tracing",
+    "duration_s": 22.0,
+    "reel": "reels/04-locates-skip-tracing.mp4",
+    "web": "web/04-locates-skip-tracing.mp4",
+    "cover": "covers/04-locates-skip-tracing.png",
+    "music": "music/04-locates-skip-tracing.wav",
+    "reel_duration": 22.0,
+    "web_duration": 22.0
+  },
+  {
+    "num": "05",
+    "slug": "process-serving",
+    "title": "Process serving",
+    "duration_s": 24.0,
+    "reel": "reels/05-process-serving.mp4",
+    "web": "web/05-process-serving.mp4",
+    "cover": "covers/05-process-serving.png",
+    "music": "music/05-process-serving.wav",
+    "reel_duration": 24.0,
+    "web_duration": 24.0
+  },
+  {
+    "num": "06",
+    "slug": "law-firms-insurers",
+    "title": "Law firms and insurers",
+    "duration_s": 24.0,
+    "reel": "reels/06-law-firms-insurers.mp4",
+    "web": "web/06-law-firms-insurers.mp4",
+    "cover": "covers/06-law-firms-insurers.png",
+    "music": "music/06-law-firms-insurers.wav",
+    "reel_duration": 24.0,
+    "web_duration": 24.0
+  },
+  {
+    "num": "07",
+    "slug": "drone-services",
+    "title": "Drone services",
+    "duration_s": 22.0,
+    "reel": "reels/07-drone-services.mp4",
+    "web": "web/07-drone-services.mp4",
+    "cover": "covers/07-drone-services.png",
+    "music": "music/07-drone-services.wav",
+    "reel_duration": 22.0,
+    "web_duration": 22.0
+  },
+  {
+    "num": "08",
+    "slug": "how-it-works",
+    "title": "How it works",
+    "duration_s": 26.0,
+    "reel": "reels/08-how-it-works.mp4",
+    "web": "web/08-how-it-works.mp4",
+    "cover": "covers/08-how-it-works.png",
+    "music": "music/08-how-it-works.wav",
+    "reel_duration": 26.0,
+    "web_duration": 26.0
+  },
+  {
+    "num": "09",
+    "slug": "confidential-inquiry",
+    "title": "Confidential inquiry",
+    "duration_s": 22.0,
+    "reel": "reels/09-confidential-inquiry.mp4",
+    "web": "web/09-confidential-inquiry.mp4",
+    "cover": "covers/09-confidential-inquiry.png",
+    "music": "music/09-confidential-inquiry.wav",
+    "reel_duration": 22.0,
+    "web_duration": 22.0
+  }
+]
