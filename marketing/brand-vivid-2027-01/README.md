@@ -1,0 +1,44 @@
+# TIER 1 RECON CORP. — Brand vivid 2027-01
+
+Marketing proposal set. Live website pages are unchanged.
+
+## Logo
+
+Unchanged copies of the repository logos:
+
+- `assets/logo.png` — lockup for dark fields
+- `assets/logo-mark-dark.png` — mark for light fields
+- `assets/favicon.png` — mark variant already in the repo
+
+Do not recolour, crop or redraw these files.
+
+## Palette
+
+| Name | Hex | Role |
+| --- | --- | --- |
+| Ink | `#07090D` | Primary dark field |
+| Graphite | `#141A22` | Secondary dark |
+| Slate | `#243040` | Rules and captions |
+| Logo grey | `#6C6C6C` | Sampled from the lockup |
+| Mark dark | `#1C1C1C` | Sampled from the dark mark |
+| Mist | `#D5DCE2` | Text on dark fields |
+| Paper | `#F3EFE6` | Warm light field |
+| Ivory | `#FBFAF7` | Page ground |
+| Signal teal | `#00C2A8` | Primary accent |
+| Cobalt | `#1F6BFF` | Secondary accent |
+| Ember | `#FF5A1F` | Energy accent |
+| Gold | `#F0B429` | Highlight accent |
+
+## Deliverables
+
+Print PDFs are in `pdf/`. PNG previews are in `png/`. The owner review deck is `presentation/proposal-presentation.pdf`.
+
+Placeholders still open: **PHONE PENDING** and **LICENCE LINE PENDING**.
+
+## Rebuild
+
+```bash
+python3 src/build.py
+```
+
+Requires Google Chrome and `pdftoppm`.
