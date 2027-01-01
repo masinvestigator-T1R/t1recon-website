@@ -31,7 +31,7 @@ Do not recolour, crop or redraw these files. Place them with one size constraint
 
 ## Deliverables
 
-Print PDFs are in `pdf/`. PNG previews are in `png/`. The owner review deck is `presentation/proposal-presentation.pdf`.
+Print PDFs are in `pdf/`. PNG previews are in `png/`. The owner review deck is `presentation/proposal-presentation.pdf`. The Instagram set for @t1recon is in `instagram/`.
 
 Placeholders still open: **PHONE PENDING** and **LICENCE LINE PENDING**.
 
@@ -39,6 +39,7 @@ Placeholders still open: **PHONE PENDING** and **LICENCE LINE PENDING**.
 
 ```bash
 python3 src/build.py
+python3 instagram/src/build.py
 ```
 
 Requires Google Chrome and `pdftoppm`.
