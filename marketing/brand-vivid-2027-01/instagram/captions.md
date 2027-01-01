@@ -3,8 +3,8 @@
 Account: **T1 Recon** · handle **@t1recon**  
 Legal name on every piece: **TIER 1 RECON CORP.**
 
-Placeholders still open: **PHONE PENDING** and **LICENCE LINE PENDING**.  
-Replace those lines before publishing. Keep contact limited to t1recon.com, info@t1recon.com, and the phone placeholder. Do not add a street address, fees, client quotes, or outcome promises.
+Credential: **Licensed PI Agency, Ontario PSISA Licence #30000595**.  
+Contact is t1recon.com and info@t1recon.com. Do not add a street address, fees, client quotes, or outcome promises.
 
 ## Suggested bio
 
@@ -39,7 +39,7 @@ TIER 1 RECON CORP. is a licensed private investigation agency in Toronto, Ontari
 Discreet work for businesses, HR, law firms and insurers. Court-ready documentation. Detailed, time-stamped reports and video footage.
 
 All services are provided under a signed retainer agreement.
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 Follow @t1recon
 t1recon.com
@@ -70,8 +70,7 @@ Start with a confidential inquiry.
 
 t1recon.com
 info@t1recon.com
-PHONE PENDING
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 All services are provided under a signed retainer agreement. No work starts before that retainer is signed.
 
@@ -167,7 +166,7 @@ Drone services.
 Aerial observation and documentation where lawful and within applicable aviation rules. Footage is time-stamped and delivered with a written report.
 
 TIER 1 RECON CORP. · Follow @t1recon
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 #T1Recon #DroneServices #AerialDocumentation #PrivateInvestigation #OntarioPI #TorontoPI #LawfulInvestigation #CourtReadyDocumentation #TIER1RECON #TimeStampedReports #SignedRetainer #FollowT1Recon
 ```
@@ -188,8 +187,7 @@ This carousel is general information, not legal advice.
 
 t1recon.com
 info@t1recon.com
-PHONE PENDING
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 Follow @t1recon
 
@@ -206,7 +204,7 @@ Facts, gathered lawfully.
 
 TIER 1 RECON CORP. · Toronto, Ontario.
 Court-ready documentation and detailed, time-stamped reports and video footage.
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 Follow @t1recon
 
@@ -222,7 +220,7 @@ Six services, in order:
 Corporate surveillance. Undercover surveillance for business owners and corporations. Combined mobile and static surveillance. Locates (skip tracing). Difficult process serving, including court summonses. Drone services.
 
 All services are provided under a signed retainer agreement.
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 Follow @t1recon
 
@@ -252,8 +250,7 @@ Contact TIER 1 RECON CORP. in confidence.
 
 t1recon.com
 info@t1recon.com
-PHONE PENDING
-LICENCE LINE PENDING
+Licensed PI Agency, Ontario PSISA Licence #30000595
 
 Follow @t1recon
 
@@ -270,7 +267,7 @@ Upload each 1080×1920 file as a highlight cover. Instagram crops the centre, wh
 - FAQ — `highlights/04-faq.png`
 - Contact — `highlights/05-contact.png`
 
-Suggested FAQ highlight notes, if you add frames later: licensed agency; signed retainer required; court-ready documentation; no particular outcome promised; contact via t1recon.com, info@t1recon.com, PHONE PENDING; LICENCE LINE PENDING.
+FAQ highlight notes: licensed agency; signed retainer required; court-ready documentation; no particular outcome promised; contact via t1recon.com and info@t1recon.com; Licensed PI Agency, Ontario PSISA Licence #30000595.
 
 ## Three-week posting schedule
 

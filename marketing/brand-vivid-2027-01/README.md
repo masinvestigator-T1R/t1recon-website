@@ -1,6 +1,6 @@
 # TIER 1 RECON CORP. — Brand vivid 2027-01
 
-Marketing proposal set. Live website pages are unchanged.
+Marketing set for TIER 1 RECON CORP. Live website pages are unchanged.
 
 ## Logo
 
@@ -31,9 +31,9 @@ Do not recolour, crop or redraw these files. Place them with one size constraint
 
 ## Deliverables
 
-Print PDFs are in `pdf/`. PNG previews are in `png/`. The owner review deck is `presentation/proposal-presentation.pdf`. The Instagram set for @t1recon is in `instagram/`. The Google Business Profile kit is in `google-business/`.
+Print PDFs are in `pdf/`. PNG previews are in `png/`. The presentation deck is `presentation/proposal-presentation.pdf`. The Instagram set for @t1recon is in `instagram/`. The Google Business Profile kit is in `google-business/`.
 
-Placeholders still open on the print and Instagram pieces: **PHONE PENDING** and **LICENCE LINE PENDING**. The Google Business Profile description uses PSISA licence #30000595, as supplied for that kit. That kit has no street address and no phone number.
+Credential on the pieces: **Licensed PI Agency, Ontario PSISA Licence #30000595**. Contact is t1recon.com and info@t1recon.com. There is no street address and no phone number.
 
 ## Rebuild
 
