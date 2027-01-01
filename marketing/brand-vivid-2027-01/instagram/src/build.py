@@ -176,7 +176,7 @@ def grid_preview() -> None:
     bio = "Licensed PI agency. Lawful investigations. Court-ready documentation."
     draw.text((36, 230), bio, fill=(213, 220, 226), font=font(22))
     draw.text((36, 266), "Follow @t1recon  ·  t1recon.com", fill=(240, 180, 41), font=font(22, True))
-    draw.text((36, 304), "LICENCE LINE PENDING", fill=(255, 225, 74), font=font(18, True))
+    draw.text((36, 304), "Licensed PI Agency, Ontario PSISA Licence #30000595", fill=(240, 180, 41), font=font(16, True))
 
     hx = 36
     for path, label in zip(highlights, labels):
