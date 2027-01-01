@@ -174,9 +174,9 @@ def draw_process(cv: Canvas, t: float) -> None:
     )
     # attempt log
     attempts = [
-        ("ATTEMPT 01", "DATE  ·  TIME  ·  METHOD"),
-        ("ATTEMPT 02", "DATE  ·  TIME  ·  METHOD"),
-        ("ATTEMPT 03", "DATE  ·  TIME  ·  METHOD"),
+        ("ATTEMPT 01", "Date, time and method recorded"),
+        ("ATTEMPT 02", "Date, time and method recorded"),
+        ("ATTEMPT 03", "Date, time and method recorded"),
     ]
     y = cv.h * (0.58 if cv.portrait else 0.62)
     for i, (title, meta) in enumerate(attempts):

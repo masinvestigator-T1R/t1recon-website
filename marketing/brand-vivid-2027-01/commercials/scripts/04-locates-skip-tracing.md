@@ -18,7 +18,7 @@ Start the read at about **1.5 s**. This spot is 22 seconds, so keep the read com
 
 > Locates, also called skip tracing. Lawful research to locate a person whose current whereabouts are unknown. You receive a written summary of the findings and the sources relied on. A signed retainer is required before any work begins. Visit t1recon.com today.
 
-Tone: careful. Do not say the person will be found.
+Tone: careful, with no promise that the person will be located.
 
 ## Timed shot list
 

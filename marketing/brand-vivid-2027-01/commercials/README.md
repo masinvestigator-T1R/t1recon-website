@@ -8,7 +8,7 @@ Site: **t1recon.com**
 Email: **info@t1recon.com**  
 Licence line on every end card: **Licensed PI Agency, Ontario PSISA Licence #30000595**
 
-No street address. No phone number. No prices. No promised outcomes. All services are provided under a signed retainer agreement.
+Contact on every piece is t1recon.com, info@t1recon.com, and @t1recon. No street address. No prices. No promised outcomes. All services are provided under a signed retainer agreement.
 
 ## Contact sheet
 

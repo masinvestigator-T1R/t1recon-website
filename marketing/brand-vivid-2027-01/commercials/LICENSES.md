@@ -27,13 +27,13 @@ Each `music/<NN-slug>.wav` file is **self-synthesized** by `src/music.py`. The b
 | `music/08-how-it-works.wav` | 26.0 s | 55.00 Hz | 88 |
 | `music/09-confidential-inquiry.wav` | 22.0 s | 43.65 Hz | 99 |
 
-Format: 48 kHz, 16-bit PCM, stereo. Peak is held near −15 dBFS so the bed can sit under a later voiceover.
+Format: 48 kHz, 16-bit PCM, stereo. Peak is held near −15 dBFS so the bed can sit under the voiceover.
 
 These WAVs are original and may be used commercially with the matching picture. They are **not** mixed into the MP4s. The picture files are silent.
 
 ## Voiceover
 
-No voiceover is rendered in this folder. Scripts in `scripts/` are written for a later ElevenLabs session.
+Picture files are silent. Voiceover scripts are in `scripts/` for the ElevenLabs mix.
 
 ## Stock footage
 

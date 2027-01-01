@@ -18,7 +18,7 @@ Start the read at about **1.5 s**. Finish before the end card hold.
 
 > Surveillance, done lawfully. Corporate surveillance. Undercover surveillance for business owners and corporations. Combined mobile and static surveillance. Where footage can be obtained lawfully, low-light colour cameras with clear timestamps support the written record. All services are provided under a signed retainer agreement. Follow @t1recon. Visit t1recon.com.
 
-Tone: calm, factual. Do not imply police powers or a promised result.
+Tone: calm, factual, with no promise of a result.
 
 ## Timed shot list
 

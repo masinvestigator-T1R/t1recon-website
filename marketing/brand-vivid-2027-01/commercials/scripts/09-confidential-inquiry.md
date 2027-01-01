@@ -18,7 +18,7 @@ Start the read at about **1.5 s**. Read the email slowly enough to be clear.
 
 > Start with a confidential inquiry. Visit t1recon.com, or write to info at t1recon dot com. Share what you need, in confidence, today. No work starts before a signed retainer agreement. TIER 1 RECON CORP. Licensed PI agency in Ontario. Follow @t1recon.
 
-Tone: discreet, welcoming. Do not add a phone number.
+Tone: discreet, welcoming. Contact is t1recon.com and info@t1recon.com.
 
 ## Timed shot list
 

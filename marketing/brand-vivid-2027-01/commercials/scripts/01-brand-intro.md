@@ -47,4 +47,4 @@ Tone: calm, confident, Canadian English. No rush on the legal name.
 
 ## Mix notes
 
-Picture is silent. Lay the ElevenLabs VO first, then the separate music bed underneath at a low level. Do not add a phone number or street address.
+Picture is silent. Lay the ElevenLabs voiceover first, then the separate music bed underneath at a low level. Contact on this spot is t1recon.com and @t1recon.
