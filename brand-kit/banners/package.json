@@ -1,0 +1,12 @@
+{
+  "name": "t1recon-brand-banners",
+  "private": true,
+  "type": "module",
+  "description": "Render TIER 1 RECON CORP. marketing banners to PNG",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
