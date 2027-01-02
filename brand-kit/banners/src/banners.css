@@ -1,0 +1,591 @@
+/* TIER 1 RECON CORP. — marketing banner kit
+   Uses the site's self-hosted Barlow Condensed + Inter and the exact brand PNGs. */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("../../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lwz3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("../../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("../../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("../../../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../../../assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("../../../assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("../../../assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+}
+
+:root {
+  --navy: #0b1220;
+  --navy-2: #101a2c;
+  --charcoal: #0b0a0a;
+  --ink: #121111;
+  --steel: #9fb3bf;
+  --silver: #c8cdd2;
+  --gold: #c4b08a;
+  --gold-dim: #8d7d5c;
+  --cream: #f1efea;
+  --cream-2: #e6e3dc;
+  --logo-grey: #6c6c6c;
+  --white: #f2f2f2;
+  --muted: #8a8a8a;
+  --head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: #000;
+  overflow: hidden;
+}
+img { display: block; }
+.banner {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared type */
+.kicker {
+  font-family: var(--head);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.name {
+  font-family: var(--head);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.95;
+}
+.tag {
+  font-family: var(--head);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.url {
+  font-family: var(--body);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+}
+.rule {
+  background: var(--gold);
+  height: 1px;
+  border: 0;
+}
+.vrule {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+/* Fine decorative lines */
+.hair-top, .hair-bot {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  opacity: 0.7;
+}
+.hair-top { top: 0; }
+.hair-bot { bottom: 0; }
+
+/* ========== 01 LinkedIn 1584x396 ========== */
+.b-li {
+  width: 1584px;
+  height: 396px;
+  background:
+    radial-gradient(ellipse 50% 80% at 88% 40%, rgba(159,179,191,0.08), transparent 60%),
+    linear-gradient(180deg, #0d1524 0%, #0b1220 100%);
+}
+.b-li .inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 88px 0 280px; /* left clearance for LinkedIn company logo overlap */
+  gap: 48px;
+}
+.b-li .logo { height: 228px; width: auto; }
+.b-li .vrule { height: 168px; }
+.b-li .copy { display: flex; flex-direction: column; gap: 14px; }
+.b-li .kicker { font-size: 15px; }
+.b-li .name { font-size: 52px; letter-spacing: 0.1em; }
+.b-li .tag { font-size: 22px; }
+.b-li .url { font-size: 16px; margin-top: 4px; }
+
+/* ========== 02 X / Twitter 1500x500 ========== */
+.b-x {
+  width: 1500px;
+  height: 500px;
+  background: #0b0a0a;
+}
+.b-x .grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(196,176,138,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196,176,138,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
+}
+.b-x .mark-lg {
+  position: absolute;
+  right: 72px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 340px;
+  width: auto;
+  opacity: 0.92;
+}
+.b-x .copy {
+  position: absolute;
+  left: 96px;
+  top: 118px;
+  max-width: 820px;
+}
+.b-x .kicker { font-size: 16px; margin-bottom: 18px; }
+.b-x .name { font-size: 72px; letter-spacing: 0.06em; }
+.b-x .rule { width: 120px; margin: 22px 0 20px; }
+.b-x .tag { font-size: 24px; }
+.b-x .url { font-size: 18px; margin-top: 28px; }
+.b-x .safe-note { display: none; }
+
+/* ========== 03 Facebook 1640x624 ========== */
+.b-fb {
+  width: 1640px;
+  height: 624px;
+  display: grid;
+  grid-template-columns: 620px 1fr;
+  background: var(--navy);
+}
+.b-fb .panel-l {
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.b-fb .panel-l::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 48px; bottom: 48px;
+  width: 1px;
+  background: var(--gold-dim);
+}
+.b-fb .mark-dark { width: 280px; height: auto; }
+.b-fb .panel-r {
+  padding: 88px 80px 72px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 80% at 100% 0%, rgba(159,179,191,0.07), transparent 55%),
+    var(--navy);
+}
+.b-fb .kicker { font-size: 16px; margin-bottom: 16px; }
+.b-fb .name { font-size: 58px; letter-spacing: 0.07em; }
+.b-fb .rule { width: 88px; margin: 22px 0 26px; }
+.b-fb ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.b-fb li {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.b-fb li span {
+  color: var(--gold);
+  margin-right: 14px;
+  font-weight: 500;
+}
+.b-fb .url { font-size: 17px; margin-top: 32px; }
+
+/* ========== 04 Website hero 1920x600 ========== */
+.b-hero {
+  width: 1920px;
+  height: 600px;
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 40%, rgba(159,179,191,0.07), transparent 65%),
+    linear-gradient(180deg, #0c0b0b 0%, #0b0a0a 100%);
+}
+.b-hero .frame {
+  position: absolute;
+  inset: 28px;
+  border: 1px solid rgba(196,176,138,0.28);
+  pointer-events: none;
+}
+.b-hero .inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 8px;
+}
+.b-hero .logo { height: 196px; width: auto; margin-bottom: 20px; }
+.b-hero .name { font-size: 54px; letter-spacing: 0.16em; }
+.b-hero .rule { width: 160px; margin: 18px auto 16px; }
+.b-hero .tag { font-size: 22px; }
+.b-hero .meta {
+  margin-top: 18px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--steel);
+}
+
+/* ========== 05 YouTube 2560x1440, safe 1546x423 ========== */
+.b-yt {
+  width: 2560px;
+  height: 1440px;
+  background:
+    radial-gradient(ellipse 40% 35% at 50% 50%, rgba(16,26,44,0.9), transparent 70%),
+    #070b12;
+}
+.b-yt .field {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(159,179,191,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159,179,191,0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.b-yt .safe {
+  position: absolute;
+  left: 507px; /* (2560-1546)/2 */
+  top: 508.5px; /* (1440-423)/2 */
+  width: 1546px;
+  height: 423px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+.b-yt .logo { height: 250px; width: auto; }
+.b-yt .vrule { height: 180px; }
+.b-yt .copy { display: flex; flex-direction: column; gap: 12px; }
+.b-yt .kicker { font-size: 16px; }
+.b-yt .name { font-size: 52px; letter-spacing: 0.1em; }
+.b-yt .tag { font-size: 22px; }
+.b-yt .url { font-size: 18px; margin-top: 6px; }
+
+/* ========== 06 Email signature 600x150 ========== */
+.b-em {
+  width: 600px;
+  height: 150px;
+  background: #0b0a0a;
+  display: flex;
+  align-items: center;
+  padding: 0 22px 0 18px;
+  gap: 18px;
+}
+.b-em .logo { height: 112px; width: auto; }
+.b-em .vrule { height: 86px; background: var(--gold-dim); }
+.b-em .copy { display: flex; flex-direction: column; gap: 5px; }
+.b-em .name { font-size: 22px; letter-spacing: 0.08em; }
+.b-em .tag { font-size: 11px; letter-spacing: 0.16em; color: var(--gold); }
+.b-em .url { font-size: 12px; letter-spacing: 0.04em; }
+.b-em .mail { font-size: 12px; color: var(--silver); letter-spacing: 0.02em; }
+
+/* ========== 07 Google Business Profile 1080x608 ========== */
+.b-gbp {
+  width: 1080px;
+  height: 608px;
+  background: var(--navy);
+  display: grid;
+  grid-template-rows: 1fr 148px;
+}
+.b-gbp .top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 45%, rgba(159,179,191,0.08), transparent 70%),
+    var(--navy);
+}
+.b-gbp .logo { height: 168px; width: auto; margin-bottom: 18px; }
+.b-gbp .name { font-size: 42px; letter-spacing: 0.14em; }
+.b-gbp .tag { font-size: 18px; margin-top: 12px; }
+.b-gbp .bot {
+  background: var(--cream);
+  color: #1c1c1c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+}
+.b-gbp .bot .loc {
+  font-family: var(--head);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 18px;
+  color: #3d5664;
+}
+.b-gbp .bot .contact {
+  text-align: right;
+  font-size: 16px;
+  color: #1c1c1c;
+  line-height: 1.45;
+}
+.b-gbp .bot .contact strong {
+  display: block;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ========== 08 Corporate Surveillance 1200x628 ========== */
+.b-svc1 {
+  width: 1200px;
+  height: 628px;
+  background: #0b0a0a;
+}
+.b-svc1 .scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 11px,
+    rgba(159,179,191,0.035) 11px 12px
+  );
+}
+.b-svc1 .rail {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 10px;
+  background: var(--gold);
+}
+.b-svc1 .logo {
+  position: absolute;
+  top: 40px;
+  right: 48px;
+  height: 92px;
+  width: auto;
+}
+.b-svc1 .copy {
+  position: absolute;
+  left: 64px;
+  top: 168px;
+  max-width: 820px;
+}
+.b-svc1 .kicker { font-size: 16px; margin-bottom: 16px; }
+.b-svc1 h1 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 78px;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.b-svc1 .rule { width: 96px; margin: 26px 0 20px; }
+.b-svc1 .sub {
+  font-size: 18px;
+  color: var(--silver);
+  letter-spacing: 0.02em;
+  max-width: 28em;
+  line-height: 1.45;
+}
+.b-svc1 .foot {
+  position: absolute;
+  left: 64px;
+  right: 48px;
+  bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.b-svc1 .foot .name { font-size: 22px; letter-spacing: 0.12em; }
+.b-svc1 .foot .url { font-size: 16px; }
+
+/* ========== 09 Skip Tracing 1200x628 ========== */
+.b-svc2 {
+  width: 1200px;
+  height: 628px;
+  background: var(--cream);
+  color: #1c1c1c;
+}
+.b-svc2 .coords {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(28,28,28,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28,28,28,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.b-svc2 .mark-dark {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 250px;
+  height: auto;
+}
+.b-svc2 .copy {
+  position: absolute;
+  left: 64px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 720px;
+}
+.b-svc2 .kicker {
+  font-size: 15px;
+  color: #3d5664;
+  margin-bottom: 14px;
+}
+.b-svc2 h1 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 70px;
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+.b-svc2 .rule { width: 88px; margin: 24px 0 18px; background: #3d5664; }
+.b-svc2 .sub {
+  font-size: 18px;
+  color: #4a4845;
+  max-width: 26em;
+  line-height: 1.45;
+}
+.b-svc2 .foot {
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  display: flex;
+  gap: 28px;
+  align-items: baseline;
+}
+.b-svc2 .foot .name {
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: #1c1c1c;
+}
+.b-svc2 .foot .url { font-size: 15px; color: #3d5664; }
+
+/* ========== 10 Process Serving 1200x628 ========== */
+.b-svc3 {
+  width: 1200px;
+  height: 628px;
+  background: linear-gradient(135deg, #101a2c 0%, #0b1220 55%, #0b0a0a 100%);
+}
+.b-svc3 .docs {
+  position: absolute;
+  right: 70px;
+  top: 90px;
+  width: 280px;
+  height: 360px;
+}
+.b-svc3 .sheet {
+  position: absolute;
+  width: 220px;
+  height: 300px;
+  border: 1px solid rgba(196,176,138,0.35);
+  background: rgba(241,239,234,0.04);
+}
+.b-svc3 .sheet.s1 { right: 40px; top: 0; }
+.b-svc3 .sheet.s2 { right: 20px; top: 24px; }
+.b-svc3 .sheet.s3 {
+  right: 0; top: 48px;
+  background: rgba(241,239,234,0.07);
+  border-color: rgba(196,176,138,0.55);
+}
+.b-svc3 .sheet.s3 .ln {
+  position: absolute;
+  left: 28px; right: 28px;
+  height: 1px;
+  background: rgba(200,205,210,0.28);
+}
+.b-svc3 .logo {
+  position: absolute;
+  top: 40px;
+  left: 56px;
+  height: 88px;
+  width: auto;
+}
+.b-svc3 .copy {
+  position: absolute;
+  left: 56px;
+  top: 200px;
+  max-width: 740px;
+}
+.b-svc3 .kicker { font-size: 16px; margin-bottom: 14px; }
+.b-svc3 h1 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 68px;
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.b-svc3 .rule { width: 96px; margin: 24px 0 18px; }
+.b-svc3 .sub {
+  font-size: 18px;
+  color: var(--silver);
+  max-width: 26em;
+  line-height: 1.45;
+}
+.b-svc3 .foot {
+  position: absolute;
+  left: 56px;
+  bottom: 40px;
+}
+.b-svc3 .foot .name { font-size: 20px; letter-spacing: 0.12em; }
+.b-svc3 .foot .url { font-size: 15px; margin-top: 6px; }
