@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920" role="img">
+  <title>TIER 1 RECON CORP. — 02-instagram-story-1080x1920.svg</title>
+  <desc>Investigative Solutions. Precision. Stealth. Results.</desc>
+  <defs>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00C2A8"/>
+      <stop offset="0.72" stop-color="#00C2A8"/>
+      <stop offset="0.72" stop-color="#F0B429"/>
+      <stop offset="0.9" stop-color="#F0B429"/>
+      <stop offset="0.9" stop-color="#FF5A1F"/>
+      <stop offset="1" stop-color="#FF5A1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#07090D"/>
+  <image xlink:href="../../assets/logo.png" x="72" y="120" width="398" height="168" preserveAspectRatio="xMidYMid meet"/>
+  <image xlink:href="../assets/mark-standing-grey.png" x="267" y="430" width="546" height="520" preserveAspectRatio="xMidYMid meet" opacity="0.92"/>
+  <rect x="72" y="1040" width="220" height="4" fill="url(#rule)"/>
+  <text x="72" y="1136" font-family="Barlow Condensed, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">TIER 1 RECON CORP.</text>
+  <text x="72" y="1192" font-family="Inter, sans-serif" font-size="28" font-weight="500" fill="#F0B429">Investigative Solutions. Precision. Stealth. Results.</text>
+  <text x="72" y="1572" font-family="Inter, sans-serif" font-size="24" font-weight="500" fill="#D5DCE2">Licensed PI Agency, Ontario PSISA Licence #30000595</text>
+  <text x="72" y="1632" font-family="Barlow Condensed, sans-serif" font-size="40" font-weight="600" fill="#00C2A8">t1recon.com</text>
+</svg>

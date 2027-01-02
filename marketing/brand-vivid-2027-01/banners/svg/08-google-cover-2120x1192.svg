@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2120" height="1192" viewBox="0 0 2120 1192" role="img">
+  <title>TIER 1 RECON CORP. — 08-google-cover-2120x1192.svg</title>
+  <desc>Investigative Solutions. Precision. Stealth. Results.</desc>
+  <defs>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00C2A8"/>
+      <stop offset="0.72" stop-color="#00C2A8"/>
+      <stop offset="0.72" stop-color="#F0B429"/>
+      <stop offset="0.9" stop-color="#F0B429"/>
+      <stop offset="0.9" stop-color="#FF5A1F"/>
+      <stop offset="1" stop-color="#FF5A1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="2120" height="1192" fill="#07090D"/>
+  <image xlink:href="../../assets/logo.png" x="665" y="143" width="789" height="333" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="966" y="572" width="188" height="4" fill="url(#rule)"/>
+  <text x="1060" y="691" text-anchor="middle" font-family="Inter, sans-serif" font-size="45" font-weight="500" fill="#F0B429">Investigative Solutions. Precision. Stealth. Results.</text>
+  <text x="1060" y="858" text-anchor="middle" font-family="Inter, sans-serif" font-size="38" font-weight="500" fill="#D5DCE2">Licensed PI Agency, Ontario PSISA Licence #30000595</text>
+  <text x="1060" y="1001" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="65" font-weight="600" fill="#00C2A8">t1recon.com</text>
+</svg>
